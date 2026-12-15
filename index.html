@@ -1,15 +1,17 @@
-<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Blocavento Local 2.1</title>
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MirandaARQ Studio 1.0 RC1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#121417;color:#f0f2f6;font:14px/1.45 'Segoe UI',sans-serif;color-scheme:dark}button,input,textarea,select{color:inherit;background:#202329;border:1px solid #363940;border-radius:7px;padding:8px 10px;font:inherit;min-width:0}button,summary,select{cursor:pointer}button:hover,.active,button:focus-visible{background:#313047;border-color:#ad9cff;color:#e1dbff}button:disabled{opacity:.4}button.primary{background:#beafff;color:#15122b;font-weight:650}header,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:12px 16px;border-bottom:1px solid #2b2e35}header b{font-size:19px;letter-spacing:-.7px;margin-right:12px}header b:before{content:'◩';color:#bcafff;margin-right:8px}small{margin-right:auto;color:#9fdcc4}main{display:grid;grid-template-columns:232px minmax(300px,1fr) 290px;height:calc(100dvh - 65px)}aside{overflow:auto;padding:15px;scrollbar-width:thin}article{background:radial-gradient(#36383f 1px,transparent 1px) 0 0/16px 16px,#1b1d22;overflow:auto;padding:0 14px 14px}nav{justify-content:center;padding:12px 0}iframe{border:0;display:block;margin:auto;background:white;border-radius:8px;height:calc(100dvh - 155px);width:100%}h3{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#a7abba;margin:18px 0 8px}label{display:block;font-size:13px;color:#bcbfce;margin:8px 0}input,select,textarea{display:block;width:100%;color:#f1effa;margin:3px 0}textarea{resize:vertical}input[type=color]{height:35px;padding:4px}aside>button,#layers button,details>button{width:100%;margin:3px 0}#layers button{text-align:left;cursor:grab}#layers span{color:#b4a5f8;margin-right:8px;font-size:12px}p{color:#bac0cb;font-size:13px}details{border-top:1px solid #32353b;padding:12px 0}summary{color:#c9bdff;font-weight:600}dialog{width:540px;max-height:85vh;border:1px solid #434550;border-radius:14px;padding:22px;background:#17191f;color:white;overflow-wrap:anywhere}dialog::backdrop{background:#000a}dialog h2{margin:0 0 10px}dialog button{margin:3px}dialog .close{float:right}#report{font-size:13px}.warn{color:#ffcc99}.pass{color:#9fe1c7}#guide{background:#262338;padding:10px;border-radius:8px}#guide:empty{display:none}.row label{flex:1}a{color:#d0bfff}@media(max-width:990px){main{grid-template-columns:190px 1fr 235px}aside{padding:8px}header{font-size:12px}}@media(max-width:740px){main{display:flex;flex-direction:column;height:auto}aside{overflow:visible}article{order:-1}iframe{height:48vh}header{padding:8px}}
 #course:not([hidden]){display:grid;grid-template-columns:212px 1fr 270px;gap:20px;align-items:center;padding:14px 18px;border-block:1px solid #51496b;background:linear-gradient(110deg,#272238,#1c1c27);font-size:13px}#course strong{font-size:11px;color:#cabcff;letter-spacing:.07em}#course b{font-size:17px}#course select{margin:8px 0}#course p{margin:4px 0;color:#eeeaf7}#course .hint{color:#beb5dc}#course progress{width:100%;accent-color:#ac9aff}#course .row{margin-top:6px}#course button{padding:7px 9px}#condition{font-size:12px}.spot{outline:2px solid #b5a2ff;outline-offset:2px;scroll-margin:10px}
 @media(min-width:741px){main{height:calc(100dvh - var(--top,65px));min-height:370px}iframe{height:max(296px,calc(100dvh - var(--top,65px) - 84px))}}
 @media(max-width:970px){#course:not([hidden]){grid-template-columns:1fr;gap:6px}}
+header b{color:#72edca}button.primary{background:#305cd5;color:white}#message{overflow-wrap:anywhere}.finding{border-top:1px solid #40485a;padding:12px 0}.finding small,#message strong{color:#72edca}#message form label{display:block;margin:12px 0}
+@media(max-width:740px){body{min-width:0;overflow:auto}header{position:static;flex-wrap:wrap}main{display:flex;flex-direction:column;height:auto}main>*{min-width:0;width:100%;box-sizing:border-box}aside{max-height:none;overflow:visible}nav{flex-wrap:wrap}dialog{max-width:94vw;box-sizing:border-box}button,input,select{min-height:44px}article{overflow:auto}}
 </style>
-<header><b>Blocavento <i style="font:12px Segoe UI;color:#b6a7ff">LOCAL</i></b><small id="state">Abrindo…</small>
+<header><b>MirandaARQ <i style="font:12px Segoe UI;color:#b6a7ff">STUDIO</i></b><small id="state">Abrindo…</small>
 <button onclick="library()">Projetos</button><button onclick="pick.click()">Importar</button><input id="pick" type=file accept=".html,.htm,.json" hidden style="display:none">
 <button onclick="undo(-1)" title="Desfazer" id="prev">↶</button><button onclick="undo(1)" title="Refazer" id="next">↷</button>
 <button class="active" onclick="guide()">Tutorial</button><button onclick="review()">Fiscal</button><button onclick="download('projeto.bv.json',JSON.stringify(p))">Salvar editável</button><button class=primary onclick="exportsMenu()">Exportar ↗</button><button onclick="settings()">Dados</button><button onclick="stopApp()">Encerrar</button></header><section hidden id=course></section>
-<main inert><aside><div id=guideBox></div><label>Nome do negócio<input id=brand onchange="set('name',this.value,true)"></label>
+<main inert><aside><button class=primary onclick="studio()">＋ Projeto web</button><button onclick="inspectSite()">Tutor · Verificar entrega</button><button onclick="sourceBlock()">Código do bloco</button><div id=guideBox></div><label>Nome do projeto<input id=brand onchange="set('name',this.value,true)"></label>
 <button onclick="library('Modelo')">Modelos e versões</button>
 <h3>Estrutura</h3><div id=layers></div><select aria-label="Adicionar seção" id=add onchange="insert(make(this.value))"></select>
 <button onclick="library('Bloco')">Meus componentes</button>
@@ -115,7 +117,7 @@ async function settings(){
 async function backupAll(){
  try{await queue;if(failed)throw Error('Resolva o erro de gravação antes do backup.')
  let rows=await api('itens')
- download('Blocavento-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'BV2',rows}))
+ download('MirandaARQ-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'BV2',rows}))
  }catch(e){alert(e.message)}
 }
 async function recover(file){
@@ -134,10 +136,10 @@ async function recover(file){
  }catch(e){alert('Não foi possível concluir. Confira as cópias já importadas. '+e.message)}
 }
 async function stopApp(){
- if(!confirm('Encerrar o Blocavento neste computador? Todas as abas perderão a conexão.'))return
+ if(!confirm('Encerrar o MirandaARQ neste computador? Todas as abas perderão a conexão.'))return
  await queue
  if(failed){alert('Salve uma cópia editável antes de fechar.');return}
- try{await courseQueue;await api('encerrar');document.body.innerHTML='<main style="display:block;padding:10%"><h1>Blocavento encerrado</h1><p>Pode fechar esta aba. Para voltar, abra Blocavento.exe.</p></main>'}catch(e){notify(e.message)}
+ try{await courseQueue;await api('encerrar');document.body.innerHTML='<main style="display:block;padding:10%"><h1>MirandaARQ encerrado</h1><p>Pode fechar esta aba. Para voltar, abra Iniciar.cmd.</p></main>'}catch(e){notify(e.message)}
 }
 async function persist(kind='Projeto'){
 let token=++revision
@@ -160,60 +162,7 @@ return walk(parse(s))}
 function lum(hex){return hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
 function ratio(a,b){let x=(lum(a)+.05)/(lum(b)+.05);return Math.max(x,1/x)}
 const art=`<svg aria-hidden="true" viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg"><path fill="#ddd7c4" d="M0 0h480v420H0z"/><circle cx="332" cy="110" r="66" fill="var(--a)"/><path fill="#9ea592" d="M0 238L105 126l182 148 193-101v247H0z"/><path fill="#b9a086" d="M100 420V128l180-60v352"/><path fill="#faf0d4" d="M280 68l82 53v299h-82"/><path fill="#2a4038" d="M0 282l250-84v222H0z"/><path fill="#6d7766" d="M250 198l230 79v143H250z"/><path fill="#1d302b" d="M145 420v-90a50 50 0 01100 0v90"/><path fill="#e6d5b9" d="M156 420l158-60 166 41v19"/><path stroke="#e6d5b9" stroke-width="7" d="M320 222v156m20-153v152m20-146v150m20-142v148m20-140v140"/></svg>`
-function generate(){
-const css=`.bv{--bg:${p.bg};--fg:${p.ink};--a:${p.accent};--btn:${lum(p.accent)>.179?'#000':'#fff'};font:18px/1.55 "${p.font}",sans-serif;background:var(--bg);color:var(--fg);overflow-wrap:anywhere}
-.bv *{box-sizing:border-box}.bv :where(section,footer){padding:var(--pad) 7%;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}.bv h1,.bv h2{line-height:1.02;font-weight:500;letter-spacing:-.045em;margin:.35em 0;text-wrap:balance}.bv h1{font-size:clamp(40px,6.8vw,108px)}.bv h2,.bv summary{font-size:clamp(28px,4vw,58px)}.bv p{white-space:pre-line;max-width:65ch}.bv small,.bv .btn,.bv .items{font:600 15px/1.5 Arial}.bv small{letter-spacing:.12em;text-transform:uppercase}.bv small:before{content:"";display:inline-block;background:var(--a);width:13px;height:13px;border-radius:50%;margin-right:10px}.bv .items{display:flex;flex-wrap:wrap;gap:18px;list-style:none;padding:0}.bv .items li{flex:1 1 145px;border-top:3px solid var(--a);padding-top:16px}.bv img,.bv svg{width:100%;max-height:75vh;object-fit:contain}.bv a{color:inherit}.bv .btn{display:inline-block;text-decoration:none;padding:14px 23px;background:var(--a);color:var(--btn);border-radius:32px}.bv summary{cursor:pointer}.bv .l1{text-align:center}.bv .l1 p{margin-inline:auto}.bv .l3{border:1px solid currentColor;margin:3%;border-radius:18px}.bv .l4{background:var(--fg);color:var(--bg)}.bv .l5{border-left:9px solid var(--a);font-style:italic}.bv .l5 :is(h1,h2){text-transform:uppercase}.bv blockquote{margin:1em 0;font-size:1.25em}.bv .links{display:grid;gap:12px}
-@media(min-width:680px){.bv .l2,.bv .hero.l0:has(svg,img){display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}.bv .l2>*,.bv .hero>*{min-width:0}.bv .l2:has(img,svg) .content{order:2}.bv .l2 h1,.bv .hero.l0:has(svg,img) h1{font-size:clamp(40px,5.7vw,104px)}}
-@media(prefers-reduced-motion:no-preference){.bv .m1{animation:bvFade .55s}.bv .m2{animation:bvUp .6s}.bv .m3{animation:bvSlide .6s}}
-@keyframes bvFade{from{opacity:0}}@keyframes bvUp{from{transform:translateY(18px);opacity:0}}@keyframes bvSlide{from{transform:translateX(-18px);opacity:0}}
-${safeCSS(p.css)}`
-const html='<div class="bv">'+p.blocks.map((b,i)=>{
-let t=E(b.title),text=E(b.body),hero=b.type==='Capa',tag=b.type==='Rodapé'?'footer':'section',h=hero?'h1':'h2',lines=b.body.split('\n').map(x=>x.trim()).filter(Boolean)
-let heading=(hero?'<small>'+E(p.name)+'</small>':'')+'<'+h+'>'+(b.icon?'<span aria-hidden="true">'+b.icon+' </span>':'')+t+'</'+h+'>'
-let body='<p>'+text+'</p>'
-if(['Serviços','Benefícios','Processo','Planos','Agenda','Horários'].includes(b.type))body='<ul class="items">'+lines.map((s,j)=>'<li>'+(b.type==='Processo'?j+1+'. ':'')+E(s)+'</li>').join('')+'</ul>'
-if(b.type==='Links')body='<div class="links">'+lines.map(s=>{let [n,l]=s.split('|').map(z=>z.trim());return url(l||'')?'<a href="'+E(l)+'">'+E(n)+'</a>':E(n)}).join('')+'</div>'
-if(b.type==='Perguntas'){body='<details><summary>'+t+'</summary>'+body+'</details>';heading=''}
-if(b.type==='Depoimento')body='<blockquote>'+text+'</blockquote>'
-if(b.type==='HTML')body=clean(b.body)
-let href=b.type==='Contato'?(validPhone(b)?'https://wa.me/'+phone(b):''):url(b.link)
-if(href&&b.button.trim())body+='<a class="btn" href="'+E(href)+'">'+E(b.button)+'</a>'
-let media=b.photo?'<img loading="'+(hero?'eager':'lazy')+'" alt="'+E(b.alt)+'" src="'+b.photo+'">':hero&&b.art?art:''
-let content=b.layout===2&&!media?'<div>'+heading+'</div><div>'+body+'</div>':'<div class="content">'+heading+body+'</div>'+media
-return '<'+tag+' class="'+(hero?'hero ':'')+'l'+b.layout+' m'+b.motion+'" style="--pad:'+b.pad+'vw">'+content+'</'+tag+'>'}).join('\n')+'</div>'
-let full='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="'+E(p.description)+'"><title>'+E(p.seo||p.name)+'</title><style>body{margin:0}'+css+'</style></head><body>'+html+'</body></html>'
-return {css,html,full}}
-function audit(){
-let a=[],warn=(s,i=-1)=>a.push([s,i]),c=ratio(p.bg,p.ink)
-if(c<4.5)warn('Contraste de '+c.toFixed(2)+':1. Ajuste texto ou fundo até 4,5:1.')
-if(!p.name.trim())warn('Informe o nome do negócio.')
-if(!p.seo.trim()||p.seo.length>65)warn('SEO • Sugestão de título específico com até 65 caracteres.')
-if(p.description.length<50||p.description.length>165)warn('SEO • Resuma a oferta em cerca de 50 a 165 caracteres.')
-if(p.blocks.filter(b=>b.type==='Capa').length!==1)warn('Use uma única capa para ter um título principal.')
-if(p.blocks[0].type!=='Capa')warn('Considere iniciar com uma capa.')
-if(!p.blocks.some(b=>b.type==='Contato'||b.link&&b.button))warn('Inclua um botão de contato ou uma ação principal.')
-if(safeCSS(p.css)!==p.css)warn('CSS descartado. Remova links, importações, comentários e escapes.')
-let titles=new Set(),bytes=0
-p.blocks.forEach((b,i)=>{
-let w=s=>warn(s,i),t=b.title.trim().toLowerCase()
-if(!t)w('Preencha o título.')
-if(titles.has(t))w('Título repetido. Diferencie as seções.')
-titles.add(t)
-if(b.photo&&!b.alt.trim())w('Descreva a foto para leitores de tela.')
-if(b.photo.length>680000)w('Foto acima de aproximadamente 500 KB. Considere reduzi-la.')
-bytes+=b.photo.length
-if(b.type==='Portfólio'&&!b.photo)w('Inclua uma foto autorizada.')
-if(b.type==='Contato'&&(!validPhone(b)||!b.button.trim()))w('Botão inativo. Confira o WhatsApp com país e DDD e o rótulo.')
-if(b.type!=='Contato'&&(b.link||b.button)&&(!url(b.link)||!b.button.trim()))w('Botão incompleto. Use URL completa e rótulo.')
-if(b.type==='Links'&&b.body.split('\n').some(x=>x.trim()&&(!url(x.split('|')[1]?.trim()||'')||!x.split('|')[0].trim())))w('Revise os links no formato Nome | https://site.com.')
-if(!b.body.trim()&&!['Capa','Rodapé','Portfólio','Contato'].includes(b.type))w('Preencha o conteúdo da seção.')
-if(b.type==='Rodapé'&&i!==p.blocks.length-1)w('Mova o rodapé para o fim.')
-if(b.type==='HTML'&&clean(b.body)!==b.body)w('O HTML foi normalizado. Confira a prévia antes de exportar.')
-if(b.title===groups[b.type][0]&&['Capa','Rodapé','Sobre'].includes(b.type))w('Confira se o texto de exemplo foi substituído.')
-})
-if(bytes>3000000)warn('As imagens incorporadas passam de 3 MB. Revise o peso.')
-return a}
-function notes(a){return a.map(([s,i])=>'<p>'+(i>=0?'<button onclick="modal.close();selectBlock('+i+')">Seção '+(i+1)+'</button> ':'')+E(s)+'</p>').join('')||'<p class=pass>Nenhum alerta nas regras básicas.</p>'}
+/*ENGINE*/function notes(a){return a.map(([s,i])=>'<p>'+(i>=0?'<button onclick="modal.close();selectBlock('+i+')">Seção '+(i+1)+'</button> ':'')+E(s)+'</p>').join('')||'<p class=pass>Nenhum alerta nas regras básicas.</p>'}
 async function review(){
 let html=generate().full,rows=[]
 show('<h2>Fiscal de qualidade</h2><p>Medindo a página…</p>')
@@ -385,7 +334,7 @@ let h=new Uint8Array([80,75,3,4,...common,...n]);data.push(h,v)
 directory.push(80,75,1,2,20,0,...common,0,0,0,0,0,0,0,0,0,0,...u32(offset),...n);offset+=h.length+v.length}
 let count=Object.keys(files).length
 return new Blob([...data,new Uint8Array(directory),new Uint8Array([80,75,5,6,0,0,0,0,...u16(count),...u16(count),...u32(directory.length),...u32(offset),0,0])])}
-function exportsMenu(){show(`<h2>Exportar</h2><p>${audit().length} alerta(s) no fiscal. O arquivo editável é separado para preservar as informações do cliente.</p>
+function exportsMenu(){show(`<h2>Exportar</h2><button class=primary onclick="inspectSite()">Verificar e gerar ZIP com relatório</button><h3>Exportações diretas · sem bloqueio</h3><p>${audit().length} alerta(s) no fiscal. O arquivo editável é separado para preservar as informações do cliente.</p>
 <button onclick="sendFile(0)">HTML</button><button onclick="sendFile(1)">ZIP do site</button><button onclick="sendFile(2)">Prévia para aprovação</button>
 <h3>Entrega ao cliente</h3><button onclick="sendFile(5)">Visualizador</button><button class=primary onclick="sendFile(6)">Entrega completa</button><p>O visualizador abre sem o editor e permite baixar observações. O pacote inclui site/index.html, visualizador e instruções. Mantenha o JSON privado.</p><h3>Componentes para desenvolvimento</h3><button onclick="sendFile(3)">React</button><button onclick="sendFile(4)">Next.js</button><p>Use em um projeto já configurado. O CSS personalizado pode afetar outras páginas.</p>
 <h3>Publicação manual</h3><p>Para hospedagem estática, extraia o ZIP e envie o index.html à raiz do serviço escolhido. Uma opção para avaliar é <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>. Confira as condições de uso e o acesso público antes de publicar. O aplicativo não envia arquivos.</p>`)}
@@ -403,7 +352,7 @@ try{
  let rows=await api('itens'),last=rows.find(x=>x.kind==='Projeto')
  if(last){p=normalize(last.data);p.id=last.id;versions.set(last.id,last.rev);notify('Salvo neste PC')}else await persist()
  draw();$('main').inert=false
-}catch{notify('Abra pelo Blocavento.exe');show('<h2>Conexão local indisponível</h2><p>Inicie o Blocavento.exe e use a aba aberta pelo aplicativo.</p>')}
+}catch{notify('Abra pelo Iniciar.cmd');show('<h2>Conexão local indisponível</h2><p>Inicie o Iniciar.cmd e use a aba aberta pelo aplicativo.</p>')}
 }
 start()
 </script></html>

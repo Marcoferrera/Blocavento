@@ -13,7 +13,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as w:
  else:
   appdir=Path(tmp)/'app'
   appdir.mkdir()
-  for name in ['index.html','servidor.py']:
+  for name in ['index.html','servidor.py','core.js','studio.js']:
    shutil.copy(root/name,appdir)
   command=[sys.executable,str(appdir/'servidor.py')]
  def boot():

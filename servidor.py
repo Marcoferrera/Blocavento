@@ -1,4 +1,4 @@
-"""Blocavento Local. Servidor restrito ao computador, sem dependências de execução."""
+"""MirandaARQ Studio. Servidor restrito ao computador, sem dependências de execução."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -52,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get('Host')!=self.server.host:
             return self.reply({},403)
         if urlsplit(self.path).path=='/':
-            return self.reply((ROOT/'index.html').read_bytes().replace(b'__KEY__',KEY.encode()))
+            return self.reply((ROOT/'index.html').read_bytes().replace(b'/*ENGINE*/', (ROOT/'core.js').read_bytes()+b'\n'+(ROOT/'studio.js').read_bytes()).replace(b'__KEY__',KEY.encode()))
         if self.path=='/favicon.ico':
             return self.reply(b'',204)
         self.reply({},404)
@@ -121,7 +121,7 @@ def main():
         server.host='127.0.0.1:'+str(server.server_port)
         address='http://'+server.host+'/'
         print(address,flush=True)
-        print('Blocavento Local 2.1 | Mantenha esta janela aberta.')
+        print('MirandaARQ Studio 1.0 RC1 | Mantenha esta janela aberta.')
         print('Para sair, use o botao Encerrar no aplicativo ou Ctrl+C aqui.')
         if not testing:
             threading.Timer(.45,webbrowser.open,args=[address]).start()

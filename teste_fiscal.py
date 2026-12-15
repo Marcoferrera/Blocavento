@@ -35,7 +35,7 @@ BASE = """() => {
 
 def test():
     with TemporaryDirectory() as tmp, sync_playwright() as pw:
-        for name in ('servidor.py', 'index.html'):
+        for name in ('servidor.py', 'index.html','core.js','studio.js'):
             shutil.copy(ROOT/name, tmp)
         server = subprocess.Popen([sys.executable, 'servidor.py', '--teste'],
                                   cwd=tmp, stdout=subprocess.PIPE, text=True)
@@ -62,7 +62,7 @@ def test():
             for change, message, section in CASES:
                 assert page.evaluate(BASE)==[], 'Controle com alertas'
                 found = page.evaluate('()=>{'+change+';return audit()}')
-                assert any(message in text and idx==section for text,idx in found), found
+                assert any(message in text and idx==section for text,idx,rule in found), found
             for css, expected in [('', 'sem alerta de layout'),
                                   ('.bv{min-width:1500px}', 'largura excedida'),
                                   ('.bv p{font-size:10px}', 'texto pequeno'),
