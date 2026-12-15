@@ -4,9 +4,17 @@
 
 Do briefing ao HTML, com revisão de estrutura, contraste e layout. O Tutor explica os alertas e permite desfazer correções. O editor funciona sem conta, chave de API ou modelo de IA.
 
-[Baixar edição web](https://github.com/Marcoferrera/Blocavento/raw/refs/heads/release/mirandaarq-1.0/MirandaARQ.html) · [Guia técnico em PDF](docs/MirandaARQ-Guia.pdf) · [Marcos](ROADMAP.md) · [Testes](docs/TESTES.md)
+[Baixar HTML portátil](https://github.com/Marcoferrera/MirandaARQ/raw/refs/heads/main/MirandaARQ.html) · [Guia técnico em PDF](docs/MirandaARQ-Guia.pdf) · [Marcos](ROADMAP.md) · [Testes](docs/TESTES.md)
 
-> Candidata à primeira versão do MirandaARQ. A validação integrada em Chrome está pendente. O repositório preserva o histórico do [Blocavento 2.1](https://github.com/Marcoferrera/Blocavento/tree/9a7553cebb04c14b376e0051c37302fe3e6f8cec).
+> Candidata à primeira versão do MirandaARQ. As três suítes passaram no Chrome em Windows. Consulte os [resultados e limites](docs/TESTES.md) para reproduzir a avaliação. O repositório preserva o histórico do [Blocavento 2.1](https://github.com/Marcoferrera/MirandaARQ/tree/9a7553cebb04c14b376e0051c37302fe3e6f8cec).
+
+## Technical overview
+
+MirandaARQ builds a static page from ordered sections. [Core](core.js) generates HTML and CSS and evaluates 21 structural rules. [Fiscal and Tutor](studio.js) measure rendered pages at four widths, suggest reversible edits and compare SHA-256 digests of two exports. The [integration test](teste_studio.py) also compares the downloaded ZIPs byte for byte.
+
+**Review the implementation** · [Rule tests](teste_fiscal.py) · [Reproducibility test](teste_studio.py) · [MIT license](LICENSE.txt) · [Roadmap](ROADMAP.md)
+
+The current rules are written in JavaScript. A declarative language, contradiction detection and minimum-cost repair search are proposed extensions.
 
 ## Experimente em três minutos
 
@@ -18,7 +26,7 @@ Do briefing ao HTML, com revisão de estrutura, contraste e layout. O Tutor expl
 
 ## Trabalhe com SQLite
 
-Extraia o [código completo](https://github.com/Marcoferrera/Blocavento/archive/refs/heads/release/mirandaarq-1.0.zip) e use Python 3.10 ou posterior. Não há dependências externas para executar o servidor.
+Extraia o [código completo](https://github.com/Marcoferrera/MirandaARQ/archive/refs/heads/main.zip) e use Python 3.10 ou posterior. Não há dependências externas para executar o servidor.
 
 ```sh
 python servidor.py
@@ -54,6 +62,6 @@ Revise teclado, foco, links, imagens, dados reais e leitura no aparelho. A verif
 
 ## Desenvolvimento
 
-Leia [Core](docs/CORE.md), [Fiscal](docs/FISCAL.md) e [como reproduzir os testes](docs/TESTES.md). Ao alterar o editor, execute `python build_web.py` e inclua a edição portátil atualizada. Ao [relatar uma falha](https://github.com/Marcoferrera/Blocavento/issues/new), informe navegador, edição, passos, resultado esperado e observado. Use dados fictícios.
+Leia [Core](docs/CORE.md), [Fiscal](docs/FISCAL.md) e [como reproduzir os testes](docs/TESTES.md). Ao alterar o editor, execute `python build_web.py` e inclua a edição portátil atualizada. Ao [relatar uma falha](https://github.com/Marcoferrera/MirandaARQ/issues/new), informe navegador, edição, passos, resultado esperado e observado. Use dados fictícios.
 
 [Licença MIT](LICENSE.txt)

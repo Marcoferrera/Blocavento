@@ -18,7 +18,13 @@ python teste_studio.py
 | teste_fiscal.py | Controle limpo, 12 mutações e quatro cenários de layout |
 | teste_studio.py | Briefing em 390 px, correções, desfazer, ZIP, SHA-256 e erros por largura |
 
-Na reconstrução da RC1 foram executados em V8 o controle, 12 mutações, três pares de contraste e a comparação do HTML em duas gerações. O script do HTML portátil passou pela análise sintática. A execução completa das suítes acima na RC1 continua pendente.
+## Resultados da RC1 · 15/12/2026
+
+As três suítes passaram em Windows com Chrome e Playwright na [revisão 5bb7df6](https://github.com/Marcoferrera/MirandaARQ/commit/5bb7df6ec25a7fdf64bfb880d28923bb89a71a6b). O controle não gerou alertas. As 12 mutações acionaram as mensagens esperadas nas seções previstas. O teste de layout incluiu o controle, excesso de largura, texto pequeno e alvo de toque baixo em quatro larguras.
+
+No exemplo Tempo, o HTML teve 3.573 bytes e o excesso horizontal foi zero nas quatro larguras. O teste abriu o ZIP, conferiu o conteúdo, verificou o SHA-256 contra o relatório e comparou diretamente os bytes de dois downloads do mesmo modelo.
+
+Esses resultados são locais e limitados aos cenários testados. Ainda faltam validação cruzada entre navegadores, testes em dispositivos físicos e uma referência independente de contraste. Este registro atualiza a situação dos testes descrita no PDF da RC1.
 
 ## Roteiro manual
 
