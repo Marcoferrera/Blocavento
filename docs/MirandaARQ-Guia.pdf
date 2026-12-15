@@ -1,0 +1,346 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 8 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2701 >>
+stream
+0.05 0.12 0.20 rg 0 702 595 140 re f
+0.15 0.79 0.65 rg 45 716 62 4 re f
+0.46 0.95 0.81 rg BT /F2 10 Tf 45 808 Td (MIRANDA ARQ    /    STUDIO     +     WEB     /     1.0 RC1) Tj ET
+1 1 1 rg BT /F2 28 Tf 45 764 Td (MirandaARQ) Tj ET
+0.84 0.9 1 rg BT /F1 13 Tf 45 737 Td (Guia de engenharia web para vibe coders) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 662 Td (01) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 662 Td (O que você vai construir) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 639 Td (Neste exercício, você vai apresentar o Tempo, um projeto fictício de estudos de ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 623 Td (bateria. A página explica o resultado esperado, lista recursos e leva o visitante a ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 607 Td (uma demonstração. Use o exemplo para entender como o editor transforma decisões de ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 591 Td (produto em HTML. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 552 Td (02) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 552 Td (Duas formas de começar) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 529 Td (Para experimentar, baixe MirandaARQ.html e abra a cópia no Chrome ou Edge. O ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 513 Td (navegador precisa permitir armazenamento local. Para trabalhar com SQLite, extraia o ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 497 Td (repositório, instale Python 3.10 ou superior e abra Iniciar.cmd. Acesse ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 481 Td (http://127.0.0.1:8791/ enquanto o servidor estiver ativo. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 442 Td (03) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 442 Td (O que sai do editor) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 419 Td (Salvar editável preserva a estrutura para outra sessão. O ZIP verificado contém ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 403 Td (index.html. O relatório fiscal.json é baixado à parte e permite conferir o arquivo ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 387 Td (entregue. Guarde o editável em local privado, pois pode conter dados de trabalho. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 348 Td (04) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 348 Td (Como explicar em uma apresentação) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 325 Td (O usuário descreve a página. O Core gera o site, o Fiscal verifica regras e o Tutor ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 309 Td (orienta a próxima edição. A aprovação automática cobre apenas os critérios ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 293 Td (programados. A pessoa responsável decide se a entrega atende ao público. ) Tj ET
+0.09 0.16 0.24 rg BT /F2 9 Tf 45 30 Td (GUIA DE ENGENHARIA    /    MIRANDAARQ) Tj ET
+0.09 0.16 0.24 rg BT /F2 10 Tf 492 30 Td (01   /   08) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2579 >>
+stream
+0.05 0.12 0.20 rg 0 702 595 140 re f
+0.15 0.79 0.65 rg 45 716 62 4 re f
+0.46 0.95 0.81 rg BT /F2 10 Tf 45 808 Td (MIRANDA ARQ    /    STUDIO     +     WEB     /     1.0 RC1) Tj ET
+1 1 1 rg BT /F2 28 Tf 45 764 Td (O primeiro projeto) Tj ET
+0.84 0.9 1 rg BT /F1 13 Tf 45 737 Td (Uma página de demonstração em cinco minutos) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 662 Td (01) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 662 Td (01   Defina o objetivo) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 639 Td (Escolha + Projeto web. Use Tempo como nome e Estude bateria no seu ritmo como título. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 623 Td (No resumo, escreva uma frase de 50 a 165 caracteres. Exemplo: Aprenda ritmos ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 607 Td (brasileiros com exercícios de bateria para praticar todos os dias. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 568 Td (02) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 568 Td (02   Transforme a ideia em blocos) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 545 Td (Preencha os recursos, um por linha. Experimente Metrônomo, Exercícios por nível e ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 529 Td (Registro de estudo. Use Ver demonstração como ação. Durante o treino, use ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 513 Td (https://example.org. Antes da entrega, troque pelo destino real e abra o link no HTML ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 497 Td (exportado. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 458 Td (03) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 458 Td (03   Leia o resultado) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 435 Td (Construir e revisar gera Capa, Benefícios e Rodapé. Feche a revisão, escolha a capa e ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 419 Td (abra Código do bloco. Localize h1, parágrafo e link. Mude o título e compare o HTML. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 403 Td (Veja como uma edição visual afeta o código sem exigir que você reescreva a página. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 364 Td (04) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 364 Td (04   Teste uma falha) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 341 Td (No CSS do site, digite .bv p { font-size: 10px }. Abra Tutor e procure TEXT. Troque ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 325 Td (10px por 16px, rode de novo e confirme que o alerta sumiu. Observe também a quebra de ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 309 Td (linhas em 320 px. Salve o projeto editável. ) Tj ET
+0.09 0.16 0.24 rg BT /F2 9 Tf 45 30 Td (GUIA DE ENGENHARIA    /    MIRANDAARQ) Tj ET
+0.09 0.16 0.24 rg BT /F2 10 Tf 492 30 Td (02   /   08) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2888 >>
+stream
+0.05 0.12 0.20 rg 0 702 595 140 re f
+0.15 0.79 0.65 rg 45 716 62 4 re f
+0.46 0.95 0.81 rg BT /F2 10 Tf 45 808 Td (MIRANDA ARQ    /    STUDIO     +     WEB     /     1.0 RC1) Tj ET
+1 1 1 rg BT /F2 28 Tf 45 764 Td (Dentro do Core) Tj ET
+0.84 0.9 1 rg BT /F1 13 Tf 45 737 Td (Da estrutura editável ao documento estático) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 662 Td (01) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 662 Td (O modelo p) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 639 Td (O objeto p registra nome, título de busca, descrição, cores, fonte, CSS e uma lista ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 623 Td (ordenada chamada blocks. Cada bloco tem tipo, título, corpo e opções de apresentação. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 607 Td (O campo version do formato de dados pode continuar em 2 mesmo na versão 1.0 do ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 591 Td (produto. São controles diferentes. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 552 Td (02) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 552 Td (Como generate\(model\) trabalha) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 529 Td (O gerador monta o CSS e percorre os blocos na ordem informada. A capa produz um h1. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 513 Td (Outros blocos normalmente usam h2. Benefícios transforma linhas em itens de lista. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 497 Td (Perguntas usa details e summary. O rodapé usa footer. A estrutura recebe a classe bv ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 481 Td (para concentrar os estilos. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 442 Td (03) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 442 Td (Como o conteúdo vira HTML) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 419 Td (E converte caracteres especiais de texto para que sinais como < não sejam ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 403 Td (interpretados como marcação. A função url filtra formatos aceitos e clean trata ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 387 Td (blocos de HTML. safeCSS descarta padrões como importações e referências externas. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 371 Td (Esses filtros não substituem uma revisão de código importado. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 332 Td (04) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 332 Td (Três saídas da função) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 309 Td (css reúne estilos, html contém a estrutura e full representa o documento com ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 293 Td (cabeçalho, metadados e corpo. A prévia e o exportador usam o mesmo gerador. O módulo ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 277 Td (core.js ainda depende de funções do editor, inclusive do navegador para tratar HTML ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 261 Td (personalizado. ) Tj ET
+0.09 0.16 0.24 rg BT /F2 9 Tf 45 30 Td (GUIA DE ENGENHARIA    /    MIRANDAARQ) Tj ET
+0.09 0.16 0.24 rg BT /F2 10 Tf 492 30 Td (03   /   08) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 2936 >>
+stream
+0.05 0.12 0.20 rg 0 702 595 140 re f
+0.15 0.79 0.65 rg 45 716 62 4 re f
+0.46 0.95 0.81 rg BT /F2 10 Tf 45 808 Td (MIRANDA ARQ    /    STUDIO     +     WEB     /     1.0 RC1) Tj ET
+1 1 1 rg BT /F2 28 Tf 45 764 Td (Fiscal estrutural) Tj ET
+0.84 0.9 1 rg BT /F1 13 Tf 45 737 Td (21 identificadores para revisar o modelo) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 662 Td (01) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 662 Td (Identidade e organização) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 639 Td (NAME pede um nome. HERO exige uma única capa. FIRST verifica a posição inicial. FOOT ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 623 Td (sinaliza rodapé fora do fim. TITLE identifica títulos vazios. BODY encontra conteúdo ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 607 Td (obrigatório ausente. REPEAT compara títulos sem espaços nas extremidades e sem ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 591 Td (distinguir maiúsculas. SAMPLE procura textos de exemplo em alguns tipos. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 552 Td (02) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 552 Td (Busca e estilo) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 529 Td (SEO sinaliza título ausente ou acima de 65 caracteres. DESC sinaliza descrição fora ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 513 Td (de 50 a 165. São limites editoriais. COLOR examina as cores globais. CSS indica ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 497 Td (estilo descartado. HTML indica alteração do conteúdo pelo normalizador. Confira o ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 481 Td (trecho final antes de entregar. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 442 Td (03) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 442 Td (Ações e imagens) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 419 Td (CTA procura contato ou uma ação. PHONE revisa número e rótulo do contato. LINK ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 403 Td (identifica botão incompleto. LINKS verifica linhas no formato Nome | URL. ALT exige ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 387 Td (descrição de foto. PORT aponta portfólio sem foto. IMAGE alerta acima de 680 mil ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 371 Td (caracteres e WEIGHT acima de 3 milhões no total das imagens incorporadas. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 332 Td (04) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 332 Td (Como ler uma ocorrência) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 309 Td (audit devolve mensagem, índice de seção e identificador. O índice começa em zero. O ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 293 Td (valor -1 representa uma condição global. A tela traduz o índice zero para Seção 1. O ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 277 Td (relatório distingue erro de aviso. SEO, DESC, IMAGE, WEIGHT, SAMPLE, REPEAT e HTML ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 261 Td (são avisos. ) Tj ET
+0.09 0.16 0.24 rg BT /F2 9 Tf 45 30 Td (GUIA DE ENGENHARIA    /    MIRANDAARQ) Tj ET
+0.09 0.16 0.24 rg BT /F2 10 Tf 492 30 Td (04   /   08) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 2799 >>
+stream
+0.05 0.12 0.20 rg 0 702 595 140 re f
+0.15 0.79 0.65 rg 45 716 62 4 re f
+0.46 0.95 0.81 rg BT /F2 10 Tf 45 808 Td (MIRANDA ARQ    /    STUDIO     +     WEB     /     1.0 RC1) Tj ET
+1 1 1 rg BT /F2 28 Tf 45 764 Td (Contraste e layout) Tj ET
+0.84 0.9 1 rg BT /F1 13 Tf 45 737 Td (O que cada medida realmente prova) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 662 Td (01) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 662 Td (Luz relativa) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 639 Td (O editor converte cada canal hexadecimal em um número entre 0 e 1. Para um canal c ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 623 Td (até 0,04045, divide por 12,92. Acima disso, eleva \(\(c + 0,055\) / 1,055\) à potência ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 607 Td (2,4. A luminância é 0,2126 R + 0,7152 G + 0,0722 B, com os canais já convertidos. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 568 Td (02) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 568 Td (O limiar de contraste) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 545 Td (Divida a luminância mais alta acrescida de 0,05 pela menor também acrescida de 0,05. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 529 Td (Preto e branco dão 21. Em fundo branco, #777777 resulta em 4,478 e falha. #767676 ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 513 Td (resulta em 4,542 e passa. A decisão usa o valor antes do arredondamento. CSS ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 497 Td (adicional pode alterar as cores efetivamente exibidas. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 458 Td (03) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 458 Td (O navegador como instrumento) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 435 Td (measurePage abre o HTML em uma moldura isolada de 850 px de altura. Repete a leitura ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 419 Td (em 320, 390, 768 e 1280 px. WIDTH indica transbordamento horizontal superior a 1 px. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 403 Td (TEXT procura p ou li abaixo de 14 px. TOUCH mede a altura de links e summary abaixo ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 387 Td (de 24 px. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 348 Td (04) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 348 Td (Limites importantes) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 325 Td (Os limites de layout são escolhas do projeto. Um botão pode ser alto e estreito. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 309 Td (Texto pode ser ilegível sobre fotos. Um componente pode cortar conteúdo sem ampliar a ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 293 Td (página. Teste teclado, zoom, foco, cores locais e aparelho real. Não há certificação ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 277 Td (automática de acessibilidade. ) Tj ET
+0.09 0.16 0.24 rg BT /F2 9 Tf 45 30 Td (GUIA DE ENGENHARIA    /    MIRANDAARQ) Tj ET
+0.09 0.16 0.24 rg BT /F2 10 Tf 492 30 Td (05   /   08) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 2876 >>
+stream
+0.05 0.12 0.20 rg 0 702 595 140 re f
+0.15 0.79 0.65 rg 45 716 62 4 re f
+0.46 0.95 0.81 rg BT /F2 10 Tf 45 808 Td (MIRANDA ARQ    /    STUDIO     +     WEB     /     1.0 RC1) Tj ET
+1 1 1 rg BT /F2 28 Tf 45 764 Td (Tutor e correções) Tj ET
+0.84 0.9 1 rg BT /F1 13 Tf 45 737 Td (Da causa provável à confirmação da mudança) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 662 Td (01) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 662 Td (Escolha pelo impacto) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 639 Td (Abra Tutor e priorize os erros. Um aviso pode ser aceitável se houver uma razão ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 623 Td (documentada. Por exemplo, uma descrição curta pode ser deliberada. O Tutor usa ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 607 Td (recomendações escritas para cada situação e uma orientação geral para os demais ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 591 Td (casos. Funciona offline e não consulta um modelo de IA. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 552 Td (02) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 552 Td (Correções reversíveis) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 529 Td (COLOR compara preto e branco com o fundo e aplica a combinação de maior contraste. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 513 Td (FIRST move a única capa para o início. FOOT move o único rodapé para o fim. Se houver ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 497 Td (duplicatas, revise manualmente qual bloco manter. Cada correção passa pelo histórico ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 481 Td (do editor e dispara nova análise. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 442 Td (03) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 442 Td (Como validar o desfazer) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 419 Td (Iguale as cores de fundo e texto. Rode o Tutor e verifique COLOR. Aplique Ajustar ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 403 Td (contraste. Feche o painel, use a seta de desfazer e repita o teste. O alerta deve ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 387 Td (voltar. A seta de refazer recupera a mudança. O histórico da sessão guarda até 50 ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 371 Td (estados anteriores. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 332 Td (04) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 332 Td (Quando a decisão é sua) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 309 Td (Para ALT, descreva a informação que a foto transmite. Para LINK, escolha um rótulo ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 293 Td (que antecipe o destino. Para WIDTH, procure um componente com largura fixa. Mude uma ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 277 Td (coisa por vez. Uma verificação sem alertas não determina se a mensagem convence o ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 261 Td (visitante. ) Tj ET
+0.09 0.16 0.24 rg BT /F2 9 Tf 45 30 Td (GUIA DE ENGENHARIA    /    MIRANDAARQ) Tj ET
+0.09 0.16 0.24 rg BT /F2 10 Tf 492 30 Td (06   /   08) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 2775 >>
+stream
+0.05 0.12 0.20 rg 0 702 595 140 re f
+0.15 0.79 0.65 rg 45 716 62 4 re f
+0.46 0.95 0.81 rg BT /F2 10 Tf 45 808 Td (MIRANDA ARQ    /    STUDIO     +     WEB     /     1.0 RC1) Tj ET
+1 1 1 rg BT /F2 28 Tf 45 764 Td (Entrega verificável) Tj ET
+0.84 0.9 1 rg BT /F1 13 Tf 45 737 Td (Como demonstrar repetibilidade e rastrear o arquivo) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 662 Td (01) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 662 Td (Cópia estável) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 639 Td (checkBuild recebe uma cópia do projeto, gera o documento e monta um ZIP com ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 623 Td (index.html. A rotina usa uma ordem fixa e não inclui o relógio da máquina no arquivo. ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 607 Td (A segunda montagem parte de outra cópia dos mesmos dados. O navegador calcula SHA-256 ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 591 Td (para os dois pacotes. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 552 Td (02) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 552 Td (O que bloqueia) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 529 Td (Se os resumos diferirem, BUILD impede a entrega verificada. Qualquer erro também ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 513 Td (desabilita esse botão. Avisos continuam visíveis. O menu de exportação direta permite ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 497 Td (criar rascunhos sem esse bloqueio. Use o caminho do Tutor para a entrega revisada. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 458 Td (03) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 458 Td (Como conferir no Windows) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 435 Td (Baixe o JSON e o ZIP da mesma revisão. No PowerShell, na pasta de downloads, execute ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 419 Td (Get-FileHash .\\site-verificado.zip -Algorithm SHA256. Compare a coluna Hash com ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 403 Td (sha256 do JSON, ignorando maiúsculas. Se diferirem, confirme se você pegou o par ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 387 Td (correto antes de enviar. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 348 Td (04) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 348 Td (O que guardar) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 325 Td (Arquive a versão editável, o ZIP original e fiscal.json. O relatório inclui engine, ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 309 Td (htmlBytes, contrast, screens, findings e errors. O hash vincula o relatório àqueles ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 293 Td (bytes. Duas compilações iguais no mesmo navegador não provam que toda plataforma ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 277 Td (produzirá o mesmo resultado. ) Tj ET
+0.09 0.16 0.24 rg BT /F2 9 Tf 45 30 Td (GUIA DE ENGENHARIA    /    MIRANDAARQ) Tj ET
+0.09 0.16 0.24 rg BT /F2 10 Tf 492 30 Td (07   /   08) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 2917 >>
+stream
+0.05 0.12 0.20 rg 0 702 595 140 re f
+0.15 0.79 0.65 rg 45 716 62 4 re f
+0.46 0.95 0.81 rg BT /F2 10 Tf 45 808 Td (MIRANDA ARQ    /    STUDIO     +     WEB     /     1.0 RC1) Tj ET
+1 1 1 rg BT /F2 28 Tf 45 764 Td (Validação e evolução) Tj ET
+0.84 0.9 1 rg BT /F1 13 Tf 45 737 Td (Critérios para aceitar a primeira versão) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 662 Td (01) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 662 Td (Evidências e testes pendentes) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 639 Td (Na reconstrução da candidata, o JavaScript passou pelo controle sem alertas e por 12 ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 623 Td (defeitos isolados. O HTML foi idêntico em duas gerações do controle. A execução ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 607 Td (integrada do pacote reconstruído em Chrome ainda precisa ser concluída. Não confunda ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 591 Td (esses resultados com cobertura total. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 552 Td (02) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 552 Td (Rotina de regressão) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 529 Td (Use Python com Playwright instalado e Chrome disponível. Execute teste.py, ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 513 Td (teste_fiscal.py e teste_studio.py separadamente. O último exercita o formulário, ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 497 Td (bloqueios, alterações reversíveis, hash, conteúdo do ZIP e quatro larguras. Uma falha ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 481 Td (exige correção e nova execução antes da versão estável. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 442 Td (03) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 442 Td (Persistência e privacidade) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 419 Td (O servidor Python escuta apenas em 127.0.0.1 e usa Dados/blocavento.sqlite3 para ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 403 Td (compatibilidade. A edição HTML usa armazenamento do navegador e mantém até três ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 387 Td (cópias anteriores por projeto. Mover o HTML, trocar o navegador ou limpar dados pode ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 371 Td (interromper o acesso. Faça backup do editável. ) Tj ET
+0.03 0.44 0.39 rg BT /F2 11 Tf 45 332 Td (04) Tj ET
+0.09 0.16 0.24 rg BT /F2 15 Tf 76 332 Td (Próximos marcos) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 309 Td (1.1 amplia testes e mensagens. 1.2 propõe múltiplas páginas. A edição PC deverá abrir ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 293 Td (sem instalar Python e preservar backups. Android exigirá uma camada própria para ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 277 Td (arquivos e testes de toque em dispositivos físicos. Esses marcos são propostas e ) Tj ET
+0.09 0.16 0.24 rg BT /F1 11 Tf 76 261 Td (ainda não têm data. ) Tj ET
+0.09 0.16 0.24 rg BT /F2 9 Tf 45 30 Td (GUIA DE ENGENHARIA    /    MIRANDAARQ) Tj ET
+0.09 0.16 0.24 rg BT /F2 10 Tf 492 30 Td (08   /   08) Tj ET
+endstream
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000162 00000 n 
+0000000259 00000 n 
+0000000361 00000 n 
+0000000497 00000 n 
+0000003249 00000 n 
+0000003385 00000 n 
+0000006015 00000 n 
+0000006152 00000 n 
+0000009092 00000 n 
+0000009230 00000 n 
+0000012218 00000 n 
+0000012356 00000 n 
+0000015207 00000 n 
+0000015345 00000 n 
+0000018273 00000 n 
+0000018411 00000 n 
+0000021238 00000 n 
+0000021376 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R >>
+startxref
+24345
+%%EOF

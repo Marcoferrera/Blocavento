@@ -1,64 +1,59 @@
-# Blocavento
+# MirandaARQ Studio
 
-**Monte uma página de serviços no navegador, revise o resultado e entregue o site ao cliente.** O editor roda no seu computador e salva os projetos em SQLite. Você pode trabalhar sem internet, conta, IA ou API externa.
+**Engenharia de páginas web para vibe coders** · 1.0 RC1 · MIT · interface em português
 
-[**Baixar código ZIP**](https://github.com/Marcoferrera/Blocavento/archive/refs/heads/main.zip) · [Primeiro site](#primeiro-site) · [Motor de criação](docs/CORE.md) · [Fiscal de qualidade](docs/FISCAL.md) · [Testes](docs/TESTES.md) · [Licença MIT](LICENSE.txt)
+Do briefing ao HTML, com revisão de estrutura, contraste e layout. O Tutor explica os alertas e permite desfazer correções. O editor funciona sem conta, chave de API ou modelo de IA.
 
-![Editor com a lista de seções à esquerda, a prévia do site no centro e os campos de edição à direita](docs/editor.jpg)
+[Baixar edição web](https://github.com/Marcoferrera/Blocavento/raw/refs/heads/release/mirandaarq-1.0/MirandaARQ.html) · [Guia técnico em PDF](docs/MirandaARQ-Guia.pdf) · [Marcos](ROADMAP.md) · [Testes](docs/TESTES.md)
 
-## Como abrir
+> Candidata à primeira versão do MirandaARQ. A validação integrada em Chrome está pendente. O repositório preserva o histórico do [Blocavento 2.1](https://github.com/Marcoferrera/Blocavento/tree/9a7553cebb04c14b376e0051c37302fe3e6f8cec).
 
-Você precisa de **[Python 3.10 ou superior](https://www.python.org/downloads/)** e de um navegador moderno. O editor usa a biblioteca padrão do Python. Não é preciso instalar pacotes com pip para criar sites.
+## Experimente em três minutos
 
-1. Baixe o ZIP acima e extraia a pasta inteira em um local onde você possa salvar arquivos.
-2. **Windows** — dê dois cliques em [Iniciar.cmd](Iniciar.cmd). Também pode executar `py -3 servidor.py` no terminal da pasta. **Linux ou macOS** — execute `python3 servidor.py`. O ambiente testado foi Windows com Chrome.
-3. O navegador abre em [127.0.0.1:8791](http://127.0.0.1:8791/). Se a aba não aparecer, abra esse endereço no mesmo computador. Mantenha o terminal aberto.
-4. Espere o indicador **Salvo neste PC** e use **Encerrar** para fechar o servidor.
+1. Baixe [MirandaARQ.html](MirandaARQ.html) e abra a cópia no Chrome ou Edge com armazenamento local permitido. O arquivo é o editor completo para experimentação.
+2. Em **＋ Projeto web**, descreva o resultado que a página oferece e liste um recurso por linha. Informe o rótulo e o destino HTTPS do botão.
+3. Escolha **Construir e revisar**. Abra **Código do bloco** para comparar a estrutura com a prévia.
+4. No CSS do site, experimente `.bv p { font-size: 10px }`. Em **Tutor · Verificar entrega**, procure TEXT. Troque para 16px e confira novamente.
+5. Salve o editável antes de sair. O navegador pode limitar ou limpar o armazenamento local. Mover o HTML pode mudar o acesso aos dados.
 
-O arquivo `index.html` deste repositório é a interface do editor e depende do servidor local. Já o HTML que você exportar para o cliente abre sozinho.
+## Trabalhe com SQLite
 
-## Primeiro site
+Extraia o [código completo](https://github.com/Marcoferrera/Blocavento/archive/refs/heads/release/mirandaarq-1.0.zip) e use Python 3.10 ou posterior. Não há dependências externas para executar o servidor.
 
-Clique em **Tutorial → Começar treino separado**. Você vai montar uma página para um eletricista fictício em Barretos. São 26 etapas, do planejamento à entrega. O treino cria um projeto independente. Para continuar depois, abra o mesmo projeto e escolha **Tutorial → Retomar**.
+```sh
+python servidor.py
+```
 
-![Tutorial aberto na etapa de serviços, com a instrução acima da página e o campo de conteúdo destacado](docs/tutorial.jpg)
+No Windows, a alternativa é abrir **Iniciar.cmd**. O servidor escuta em [127.0.0.1:8791](http://127.0.0.1:8791/). Encerre a instância anterior antes de iniciar uma nova. Mantenha a pasta gravável e faça backup de Dados/blocavento.sqlite3. O arquivo index.html do repositório é um modelo servido pelo Python.
 
-| Etapa | O que fazer | Como conferir |
-|---|---|---|
-| Planejar | Defina público, cidade e objetivo da página | O visitante sabe o que pedir? |
-| Montar | Escolha seções, arraste para ordenar e preencha os campos | Nome, fotos, títulos e serviços correspondem ao cliente? |
-| Personalizar | Ajuste o estilo, as cores, a tipografia e os layouts | O conteúdo continua legível no celular? |
-| Revisar | Abra o Fiscal e clique nos alertas de seção | Corrija os problemas e rode a revisão novamente |
-| Aprovar | Exporte o visualizador e peça comentários | O cliente pode devolver um TXT com os ajustes |
-| Entregar | Gere a entrega completa após a aprovação | Abra o HTML final, teste os links e confira o WhatsApp |
+As duas edições usam armazenamentos independentes. Transfira projetos usando **Salvar editável** e **Importar**. Preserve uma cópia fora da pasta do programa.
 
-## Qual arquivo enviar?
+## Arquitetura
 
-| Opção | Destino | Conteúdo |
-|---|---|---|
-| **Visualizador** | Cliente durante a aprovação | HTML independente com modos celular, tablet e computador. As anotações podem ser baixadas em TXT e enviadas manualmente. |
-| **Entrega completa** | Cliente após aprovação | ZIP com `site/index.html`, visualizador e instruções |
-| **ZIP do site** | Hospedagem | Apenas a página publicável, com imagens incorporadas |
-| **Salvar editável** | Seu arquivo privado | JSON com o projeto, as imagens e o campo interno de cliente |
-| **Dados → Backup** | Seu arquivo privado | Projetos, modelos, versões manuais e blocos |
+| Componente | Responsabilidade | Código |
+| --- | --- | --- |
+| Editor | Blocos, modelos, histórico, tutorial e prévia | [index.html](index.html) |
+| Core | Geração de HTML e CSS a partir do modelo e análise estrutural | [core.js](core.js) |
+| Fiscal e Tutor | Medições no navegador, diagnósticos, correções e verificação de ZIP | [studio.js](studio.js) |
+| Persistência | SQLite, revisões e controle de conflitos | [servidor.py](servidor.py) |
+| Edição portátil | Adaptador localStorage e construção do HTML autocontido | [browser.js](browser.js) · [build_web.py](build_web.py) |
 
-A publicação é manual. Envie à hospedagem apenas o conteúdo da pasta `site`. O visualizador também contém uma cópia do site. Compartilhe-o somente com as pessoas autorizadas.
+O Core ainda compartilha funções auxiliares com o editor. O formato de projeto mantém a versão interna 2. O nome histórico do banco é intencional.
 
-## Como o aplicativo funciona
+## O que significa “verificado”
 
-O [motor](docs/CORE.md) transforma uma lista de seções em HTML e CSS. A prévia e os arquivos exportados usam a mesma função de geração. O [Fiscal](docs/FISCAL.md) examina os dados do projeto e mede a página renderizada em quatro larguras. Cada alerta explica o que revisar.
+O fluxo do Tutor coleta 21 regras estruturais, mede 320, 390, 768 e 1280 px e compara o SHA-256 de dois ZIPs gerados a partir do mesmo modelo. Erros bloqueiam **ZIP verificado**. Avisos permitem revisão editorial. As exportações diretas continuam disponíveis para rascunhos.
 
-![Relatório do Fiscal com resultados por largura e botões para acessar as seções](docs/fiscal.jpg)
+| Saída | Uso |
+| --- | --- |
+| site-verificado.zip | Contém index.html para hospedagem estática |
+| fiscal.json | Registra medidas, alertas, versão e hash do ZIP |
+| projeto.bv.json | Continua a edição. Guarde em local privado |
 
-## Dados e limites
+Revise teclado, foco, links, imagens, dados reais e leitura no aparelho. A verificação automática não certifica acessibilidade. Esta versão produz uma página estática por projeto. Não hospeda serviços de login, pagamentos ou formulários.
 
-- O servidor escuta em `127.0.0.1` para uso pessoal. Não exponha a porta à internet. O banco em `Dados/blocavento.sqlite3` fica sem criptografia própria.
-- Antes de atualizar, faça backup em **Dados**, encerre o programa e guarde uma cópia da pasta Dados. O histórico automático e o progresso do tutorial ficam no banco e não acompanham o backup JSON.
-- O foco são páginas estáticas únicas. Loja, login, pagamentos e processamento de formulários exigem serviços adicionais. WhatsApp e links externos precisam de conexão.
-- A importação de HTML recupera conteúdo parcial. Para continuar editando com fidelidade, use o JSON. Os componentes React e Next.js exigem integração em projetos já configurados.
+## Desenvolvimento
 
-## Para quem desenvolve
+Leia [Core](docs/CORE.md), [Fiscal](docs/FISCAL.md) e [como reproduzir os testes](docs/TESTES.md). Ao alterar o editor, execute `python build_web.py` e inclua a edição portátil atualizada. Ao [relatar uma falha](https://github.com/Marcoferrera/Blocavento/issues/new), informe navegador, edição, passos, resultado esperado e observado. Use dados fictícios.
 
-[Interface e geração](index.html) · [Servidor e banco](servidor.py) · [Teste de integração](teste.py) · [Teste do Fiscal](teste_fiscal.py) · [Como reproduzir os testes e gerar o executável](docs/TESTES.md)
-
-Encontrou um problema? [Abra uma issue](https://github.com/Marcoferrera/Blocavento/issues/new) com os passos, o resultado esperado e o observado. Use exemplos fictícios e remova dados privados.
+[Licença MIT](LICENSE.txt)

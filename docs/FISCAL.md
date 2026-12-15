@@ -1,50 +1,59 @@
-[← Início](../README.md) · [Motor](CORE.md) · [Testes](TESTES.md)
+# Fiscal estrutural
 
-# Como o Fiscal encontra problemas
+21 identificadores para revisar o modelo
 
-O Fiscal cruza duas fontes de evidência. Primeiro lê a estrutura do projeto. Depois pede ao navegador que monte o HTML de entrega e mede o resultado. Uma página pode ter todos os campos preenchidos e ainda ultrapassar a largura do celular. Por isso as duas verificações são complementares.
+## Identidade e organização
 
-![Captura do relatório com quatro larguras e alertas de conteúdo](fiscal.jpg)
+NAME pede um nome. HERO exige uma única capa. FIRST verifica a posição inicial. FOOT sinaliza rodapé fora do fim. TITLE identifica títulos vazios. BODY encontra conteúdo obrigatório ausente. REPEAT compara títulos sem espaços nas extremidades e sem distinguir maiúsculas. SAMPLE procura textos de exemplo em alguns tipos.
 
-## 1. Regras sobre os dados
+## Busca e estilo
 
-Em [index.html](../index.html), `audit()` percorre o projeto e retorna pares de mensagem e índice. O valor −1 representa a página inteira. Os demais índices identificam a seção, contando a partir de zero. A interface mostra o número a partir de um para que você possa clicar no alerta e editar o bloco.
+SEO sinaliza título ausente ou acima de 65 caracteres. DESC sinaliza descrição fora de 50 a 165. São limites editoriais. COLOR examina as cores globais. CSS indica estilo descartado. HTML indica alteração do conteúdo pelo normalizador. Confira o trecho final antes de entregar.
 
-| Verificação | Quando avisa | Como agir |
-|---|---|---|
-| Estrutura | Quantidade de capas diferente de uma, primeira seção sem capa, rodapé fora do fim | Reordene ou remova duplicações |
-| Conteúdo | Nome ou título ausente, títulos repetidos após retirar espaços das pontas e converter para minúsculas, alguns textos padrão | Substitua exemplos e revise seções vazias |
-| Contraste | Relação entre as cores globais de texto e fundo abaixo de 4,5 para 1 | Altere uma das cores e confira o resultado |
-| Busca | Título SEO ausente ou acima de 65 caracteres, descrição fora de 50–165 | Revise a mensagem. Esses comprimentos são sugestões do editor |
-| Imagens | Foto sem descrição, portfólio sem foto, uma imagem acima de 680.000 caracteres ou conjunto acima de 3.000.000 | Descreva a imagem ou reduza seu tamanho |
-| Contato | Número ou rótulo inválido, botão sem URL adequada, linha de links incompleta | Corrija o campo e confirme o destinatário no HTML exportado |
-| Código manual | CSS descartado ou bloco HTML transformado durante a filtragem | Compare a prévia com o resultado pretendido |
+## Ações e imagens
 
-**Exemplo de diagnóstico.** Se a terceira seção for Contato com telefone `123`, `validPhone()` rejeita o valor. O Fiscal acusa um botão inativo na seção 3. O gerador não cria o link do WhatsApp. Depois da correção, a regra aceita uma sequência de 10 a 15 dígitos iniciada por 1–9. O teste não confirma se o número existe ou pertence ao cliente.
+CTA procura contato ou uma ação. PHONE revisa número e rótulo do contato. LINK identifica botão incompleto. LINKS verifica linhas no formato Nome | URL. ALT exige descrição de foto. PORT aponta portfólio sem foto. IMAGE alerta acima de 680 mil caracteres e WEIGHT acima de 3 milhões no total das imagens incorporadas.
 
-**Como o contraste é calculado.** A função `lum()` transforma os canais sRGB em valores lineares e combina vermelho, verde e azul com pesos 0,2126, 0,7152 e 0,0722. A relação é (luminância maior + 0,05) dividida por (luminância menor + 0,05). Preto sobre branco resulta em 21 para 1. Cores idênticas resultam em 1 para 1. A regra verifica a paleta global. Não mede todos os elementos após sobrescritas de CSS.
+## Como ler uma ocorrência
 
-## 2. Medições no navegador
+audit devolve mensagem, índice de seção e identificador. O índice começa em zero. O valor -1 representa uma condição global. A tela traduz o índice zero para Seção 1. O relatório distingue erro de aviso. SEO, DESC, IMAGE, WEIGHT, SAMPLE, REPEAT e HTML são avisos.
 
-Quando você clica em **Fiscal**, `review()` chama `generate()` uma vez e carrega o documento em quadros isolados, um por vez, com 850 px de altura e larguras de **320, 390, 768 e 1280 px**. O navegador calcula o layout real em cada quadro.
+# Contraste e layout
 
-| Alerta | Condição medida | Limite da análise |
-|---|---|---|
-| Largura excedida | Largura rolável do documento maior que a largura de teste mais 1 px | Conteúdo cortado por CSS pode passar despercebido |
-| Alvo de toque pequeno | Altura de um link ou resumo expansível menor que 24 px | Não avalia distância entre controles nem largura do alvo |
-| Texto pequeno | Tamanho de fonte calculado abaixo de 14 px em parágrafos ou itens de lista | Outros elementos não entram nessa regra |
+O que cada medida realmente prova
 
-O peso geral do HTML é calculado pelos bytes do documento divididos por 1.024 e arredondados. Já os avisos individuais de foto usam o comprimento do texto codificado. Esses números não equivalem a uma medição de tempo de carregamento.
+## Luz relativa
 
-## 3. Como interpretar o relatório
+O editor converte cada canal hexadecimal em um número entre 0 e 1. Para um canal c até 0,04045, divide por 12,92. Acima disso, eleva ((c + 0,055) / 1,055) à potência 2,4. A luminância é 0,2126 R + 0,7152 G + 0,0722 B, com os canais já convertidos.
 
-“Sem alerta de layout” significa que as três condições geométricas não dispararam naquela largura. Ainda pode haver avisos de conteúdo. O usuário decide quando exportar. A revisão não bloqueia a entrega.
+## O limiar de contraste
 
-1. Clique nos alertas de seção, corrija os dados e rode novamente o Fiscal.
-2. Use **Baixar relatório** para arquivar o TXT da revisão.
-3. Teste o site exportado com teclado e celular real. Confirme links, direitos das imagens e informações comerciais.
-4. Gere outra prévia depois das mudanças. Arquivos já baixados permanecem na versão anterior.
+Divida a luminância mais alta acrescida de 0,05 pela menor também acrescida de 0,05. Preto e branco dão 21. Em fundo branco, #777777 resulta em 4,478 e falha. #767676 resulta em 4,542 e passa. A decisão usa o valor antes do arredondamento. CSS adicional pode alterar as cores efetivamente exibidas.
 
-## Evidência e limitações
+## O navegador como instrumento
 
-O [teste do Fiscal](../teste_fiscal.py) parte de uma página de controle sem alertas, introduz um defeito por vez e confere mensagem e localização. Outros cenários aplicam CSS para provocar problemas de layout. A bateria verifica comportamentos específicos. Não mede a precisão do Fiscal em sites reais e não certifica acessibilidade, desempenho ou posição nos buscadores.
+measurePage abre o HTML em uma moldura isolada de 850 px de altura. Repete a leitura em 320, 390, 768 e 1280 px. WIDTH indica transbordamento horizontal superior a 1 px. TEXT procura p ou li abaixo de 14 px. TOUCH mede a altura de links e summary abaixo de 24 px.
+
+## Limites importantes
+
+Os limites de layout são escolhas do projeto. Um botão pode ser alto e estreito. Texto pode ser ilegível sobre fotos. Um componente pode cortar conteúdo sem ampliar a página. Teste teclado, zoom, foco, cores locais e aparelho real. Não há certificação automática de acessibilidade.
+
+# Tutor e correções
+
+Da causa provável à confirmação da mudança
+
+## Escolha pelo impacto
+
+Abra Tutor e priorize os erros. Um aviso pode ser aceitável se houver uma razão documentada. Por exemplo, uma descrição curta pode ser deliberada. O Tutor usa recomendações escritas para cada situação e uma orientação geral para os demais casos. Funciona offline e não consulta um modelo de IA.
+
+## Correções reversíveis
+
+COLOR compara preto e branco com o fundo e aplica a combinação de maior contraste. FIRST move a única capa para o início. FOOT move o único rodapé para o fim. Se houver duplicatas, revise manualmente qual bloco manter. Cada correção passa pelo histórico do editor e dispara nova análise.
+
+## Como validar o desfazer
+
+Iguale as cores de fundo e texto. Rode o Tutor e verifique COLOR. Aplique Ajustar contraste. Feche o painel, use a seta de desfazer e repita o teste. O alerta deve voltar. A seta de refazer recupera a mudança. O histórico da sessão guarda até 50 estados anteriores.
+
+## Quando a decisão é sua
+
+Para ALT, descreva a informação que a foto transmite. Para LINK, escolha um rótulo que antecipe o destino. Para WIDTH, procure um componente com largura fixa. Mude uma coisa por vez. Uma verificação sem alertas não determina se a mensagem convence o visitante.

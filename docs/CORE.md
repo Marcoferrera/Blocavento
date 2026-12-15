@@ -1,70 +1,39 @@
-[← Início](../README.md) · [Fiscal](FISCAL.md) · [Testes](TESTES.md)
+# Dentro do Core
 
-# O motor do Blocavento
+Da estrutura editável ao documento estático
 
-A fonte de verdade do editor é um objeto JavaScript chamado `p`. Ele descreve o negócio, as escolhas visuais e uma lista ordenada de seções. O HTML é um resultado dessa descrição. Por isso é possível trocar a ordem de duas seções, salvar o projeto e gerar de novo a página sem editar o HTML à mão.
+## O modelo p
 
-## Da edição à entrega
+O objeto p registra nome, título de busca, descrição, cores, fonte, CSS e uma lista ordenada chamada blocks. Cada bloco tem tipo, título, corpo e opções de apresentação. O campo version do formato de dados pode continuar em 2 mesmo na versão 1.0 do produto. São controles diferentes.
 
-```mermaid
-flowchart TD
- A["Edição ou importação JSON"] --> B["Projeto em memória"]
- B --> C["draw atualiza o editor"]
- B --> D["persist enfileira a gravação"]
- D --> E["Servidor Python"]
- E --> F[("SQLite local")]
- F -->|Reabertura| B
- C --> G["audit examina campos e relações"]
- C --> H["generate monta HTML e CSS"]
- H --> I["Prévia no navegador"]
- H --> J["review mede quatro larguras"]
- H --> K["HTML, visualizador e entrega ZIP"]
- B --> L["JSON privado"]
-```
+## Como generate(model) trabalha
 
-## Exemplo de transformação
+O gerador monta o CSS e percorre os blocos na ordem informada. A capa produz um h1. Outros blocos normalmente usam h2. Benefícios transforma linhas em itens de lista. Perguntas usa details e summary. O rodapé usa footer. A estrutura recebe a classe bv para concentrar os estilos.
 
-Trecho ilustrativo do projeto, incompleto para importação.
+## Como o conteúdo vira HTML
 
-```json
-{
-  "name": "Oficina Azul",
-  "client": "Referência interna",
-  "blocks": [
-    {"type": "Serviços", "title": "O que fazemos", "body": "Reparos\nInstalações", "layout": 2}
-  ]
-}
-```
+E converte caracteres especiais de texto para que sinais como < não sejam interpretados como marcação. A função url filtra formatos aceitos e clean trata blocos de HTML. safeCSS descarta padrões como importações e referências externas. Esses filtros não substituem uma revisão de código importado.
 
-1. O usuário confirma o campo de conteúdo. `set()` passa a alteração para `commit()`, que guarda o estado anterior, copia os blocos e altera o bloco selecionado.
-2. `draw()` atualiza o editor e chama `audit()`. A lista lateral mostra os primeiros alertas. A revisão completa é acionada pelo usuário.
-3. `generate()` identifica o tipo Serviços. Divide o texto pelas quebras de linha, descarta linhas vazias, escapa os textos e cria dois itens de lista. O índice 2 seleciona o layout Colunas. Outras regras tratam tipos como Perguntas, que usa elementos HTML expansíveis.
-4. A prévia recebe o documento gerado em um iframe. O editor bloqueia a abertura dos links nessa prévia. No arquivo de entrega, os links funcionam normalmente.
-5. `persist()` agenda a escrita em disco. A interface pode se atualizar antes do fim da gravação. Espere o indicador **Salvo neste PC** antes de fechar.
+## Três saídas da função
 
-## Regras de composição
+css reúne estilos, html contém a estrutura e full representa o documento com cabeçalho, metadados e corpo. A prévia e o exportador usam o mesmo gerador. O módulo core.js ainda depende de funções do editor, inclusive do navegador para tratar HTML personalizado.
 
-- `groups` define os 18 tipos, conteúdos iniciais e orientações. `make()` cria um bloco. Os seis layouts são estilos compartilhados, totalizando 108 pares possíveis. São combinações de tipo e layout, não 108 modelos desenhados individualmente.
-- `palette()` aplica uma combinação predefinida. As cores e a fonte continuam editáveis. `photo()` limita o maior lado a 1.600 pixels e converte a foto em WebP no navegador.
-- `normalize()` reconstrói projetos importados em JSON, valida tipos, índices, cores e formatos e adapta campos antigos. Importar um HTML é um processo diferente, com recuperação parcial do conteúdo.
-- O conteúdo textual passa por escape. O bloco HTML usa uma lista limitada de elementos. O CSS personalizado passa por filtragem básica. Revise conteúdo de terceiros antes de utilizá-lo.
+# Entrega verificável
 
-## Persistência, conflitos e recuperação
+Como demonstrar repetibilidade e rastrear o arquivo
 
-| Situação | Mecanismo | Limite |
-|---|---|---|
-| Desfazer uma edição | Pilhas de estados na aba | Até 50 alterações na sessão |
-| Reabrir após fechar | Tabela SQLite `items` | Último projeto salvo |
-| Recuperar uma edição anterior | Tabela `history` | Até cinco estados anteriores por item |
-| Preservar uma aprovação | Versão manual em `items` | Abre como cópia independente |
-| Retomar o tutorial | Tabela `curso` por ID | Fica no banco local |
+## Cópia estável
 
-O servidor recebe a revisão que a aba conhece. Dentro de uma transação SQLite, compara esse número ao que está gravado. Se duas abas leram a revisão 7 e a primeira gravou a 8, a segunda ainda envia 7. O servidor responde com HTTP 409 e conserva a 8. Salve o JSON da segunda aba antes de recarregar e compare as duas cópias.
+checkBuild recebe uma cópia do projeto, gera o documento e monta um ZIP com index.html. A rotina usa uma ordem fixa e não inclui o relógio da máquina no arquivo. A segunda montagem parte de outra cópia dos mesmos dados. O navegador calcula SHA-256 para os dois pacotes.
 
-As gravações são serializadas na aba. O limite por requisição é de 128 MiB. A listagem carrega os projetos completos, incluindo as fotos. Acervos grandes podem consumir memória e demorar para abrir. A restauração do backup é feita item por item e pode deixar cópias parciais se houver falha.
+## O que bloqueia
 
-## Separação entre trabalho e entrega
+Se os resumos diferirem, BUILD impede a entrega verificada. Qualquer erro também desabilita esse botão. Avisos continuam visíveis. O menu de exportação direta permite criar rascunhos sem esse bloqueio. Use o caminho do Tutor para a entrega revisada.
 
-`generate()` retorna CSS, marcação e o documento completo. `viewer()` envolve a página em um visualizador com controles de largura e notas. `zip()` agrupa os arquivos no navegador com CRC-32, sem compressão adicional. O campo interno `client` não entra na página. Tudo que for digitado nas seções públicas será visível.
+## Como conferir no Windows
 
-A lógica de composição está em [index.html](../index.html). O [servidor Python](../servidor.py) serve a interface, controla as gravações e consulta o banco. O processamento usa regras explícitas e o motor de renderização do navegador. Não há modelo de IA ou serviço externo de geração.
+Baixe o JSON e o ZIP da mesma revisão. No PowerShell, na pasta de downloads, execute Get-FileHash .\site-verificado.zip -Algorithm SHA256. Compare a coluna Hash com sha256 do JSON, ignorando maiúsculas. Se diferirem, confirme se você pegou o par correto antes de enviar.
+
+## O que guardar
+
+Arquive a versão editável, o ZIP original e fiscal.json. O relatório inclui engine, htmlBytes, contrast, screens, findings e errors. O hash vincula o relatório àqueles bytes. Duas compilações iguais no mesmo navegador não provam que toda plataforma produzirá o mesmo resultado.
