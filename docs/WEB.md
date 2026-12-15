@@ -1,4 +1,6 @@
-# MirandaARQ Studio 1.0 RC1 · Web e servidor local
+# MirandaARQ 1.0 RC1 · edição anterior de página única
+
+Este guia cobre apenas o HTML portátil e o servidor SQLite da série 1.0. Para sites multipágina e o instalador Windows, use o [Desktop 2.1 RC3](../desktop/README.md).
 
 **Engenharia de páginas web para vibe coders** · 1.0 RC1 · MIT · interface em português
 
@@ -34,7 +36,7 @@ python servidor.py
 
 No Windows, a alternativa é abrir **Iniciar.cmd**. O servidor escuta em [127.0.0.1:8791](http://127.0.0.1:8791/). Encerre a instância anterior antes de iniciar uma nova. Mantenha a pasta gravável e faça backup de Dados/blocavento.sqlite3. O arquivo index.html do repositório é um modelo servido pelo Python.
 
-As duas edições usam armazenamentos independentes. Transfira projetos usando **Salvar editável** e **Importar**. Preserve uma cópia fora da pasta do programa.
+O HTML portátil e o servidor SQLite da série 1.0 usam armazenamentos independentes. Transfira projetos usando **Salvar editável** e **Importar**. Preserve uma cópia fora da pasta do programa.
 
 ## Arquitetura
 
@@ -62,6 +64,6 @@ Revise teclado, foco, links, imagens, dados reais e leitura no aparelho. A verif
 
 ## Desenvolvimento
 
-Leia [Core](CORE.md), [Fiscal](FISCAL.md) e [como reproduzir os testes](TESTES.md). Ao alterar o editor, execute `python build_web.py` e inclua a edição portátil atualizada. Ao [relatar uma falha](https://github.com/Marcoferrera/MirandaARQ/issues/new), informe navegador, edição, passos, resultado esperado e observado. Use dados fictícios.
+Leia [Core](CORE.md), [Fiscal](FISCAL.md) e [como reproduzir os testes](TESTES.md). Ao alterar especificamente a edição 1.0, execute `python build_web.py` e inclua a edição portátil atualizada. Ao [relatar uma falha](https://github.com/Marcoferrera/MirandaARQ/issues/new), informe navegador, edição, passos, resultado esperado e observado. Use dados fictícios.
 
 [Licença MIT](../LICENSE.txt)
