@@ -1,0 +1,15 @@
+Dados/
+*.sqlite*
+*.db
+*.json
+*.zip
+*.exe
+*.spec
+*.log
+*.env
+.env*
+build/
+dist/
+__pycache__/
+.venv/
+node_modules/

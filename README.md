@@ -1,40 +1,64 @@
 # Blocavento
 
-Aplicativo web local em português para criar páginas de serviços, portfólios e apresentações. O editor roda no navegador e guarda os projetos no computador com SQLite. Funciona sem IA, cadastro ou serviço de nuvem.
+**Monte uma página de serviços no navegador, revise o resultado e entregue o site ao cliente.** O editor roda no seu computador e salva os projetos em SQLite. Você pode trabalhar sem internet, conta, IA ou API externa.
 
-## Iniciar o editor
+[**Baixar código ZIP**](https://github.com/Marcoferrera/Blocavento/archive/refs/heads/main.zip) · [Primeiro site](#primeiro-site) · [Motor de criação](docs/CORE.md) · [Fiscal de qualidade](docs/FISCAL.md) · [Testes](docs/TESTES.md) · [Licença MIT](LICENSE.txt)
 
-1. Use **Code → Download ZIP** e extraia o código em uma pasta com permissão de escrita.
-2. Com Python 3.10 ou superior, abra o terminal nessa pasta e execute `python servidor.py`. No Windows também é possível usar `py -3 servidor.py`. Em Linux ou macOS, use `python3 servidor.py`.
-3. O navegador abre em [127.0.0.1:8791](http://127.0.0.1:8791/). Deixe o terminal aberto e use **Encerrar** para sair.
+![Editor com a lista de seções à esquerda, a prévia do site no centro e os campos de edição à direita](docs/editor.jpg)
 
-O servidor usa somente a biblioteca padrão do Python. Não abra o index.html do editor diretamente. A versão para Windows pode ser compilada conforme as instruções abaixo.
+## Como abrir
+
+Você precisa de **[Python 3.10 ou superior](https://www.python.org/downloads/)** e de um navegador moderno. O editor usa a biblioteca padrão do Python. Não é preciso instalar pacotes com pip para criar sites.
+
+1. Baixe o ZIP acima e extraia a pasta inteira em um local onde você possa salvar arquivos.
+2. **Windows** — dê dois cliques em [Iniciar.cmd](Iniciar.cmd). Também pode executar `py -3 servidor.py` no terminal da pasta. **Linux ou macOS** — execute `python3 servidor.py`. O ambiente testado foi Windows com Chrome.
+3. O navegador abre em [127.0.0.1:8791](http://127.0.0.1:8791/). Se a aba não aparecer, abra esse endereço no mesmo computador. Mantenha o terminal aberto.
+4. Espere o indicador **Salvo neste PC** e use **Encerrar** para fechar o servidor.
+
+O arquivo `index.html` deste repositório é a interface do editor e depende do servidor local. Já o HTML que você exportar para o cliente abre sozinho.
 
 ## Primeiro site
 
-Abra **Tutorial → Começar treino separado**. As 26 etapas cobrem planejamento, conteúdo, design, SEO, revisão em várias larguras, aprovação, exportação e publicação manual. O progresso fica salvo por projeto. Você também pode usar o tutorial no projeto atual.
+Clique em **Tutorial → Começar treino separado**. Você vai montar uma página para um eletricista fictício em Barretos. São 26 etapas, do planejamento à entrega. O treino cria um projeto independente. Para continuar depois, abra o mesmo projeto e escolha **Tutorial → Retomar**.
 
-- Monte a página com 18 tipos de seção e seis layouts. Adicione fotos, ajuste a identidade visual e configure o botão de WhatsApp.
-- Use **Fiscal** para detectar problemas comuns. Revise manualmente acessibilidade, conteúdo, direitos de imagem e links.
-- Em **Exportar → Visualizador**, gere um HTML independente para o cliente conferir o site em larguras diferentes e baixar observações em TXT.
-- Em **Exportar → Entrega completa**, gere um ZIP com a página final, o visualizador e instruções. Publique somente o conteúdo de `site/`. O aplicativo não publica automaticamente.
-- **Salvar editável** gera um JSON privado. **Dados** exporta e restaura cópias dos projetos. Proteja a pasta Dados, os backups e os arquivos de clientes.
+![Tutorial aberto na etapa de serviços, com a instrução acima da página e o campo de conteúdo destacado](docs/tutorial.jpg)
 
-## Limites
+| Etapa | O que fazer | Como conferir |
+|---|---|---|
+| Planejar | Defina público, cidade e objetivo da página | O visitante sabe o que pedir? |
+| Montar | Escolha seções, arraste para ordenar e preencha os campos | Nome, fotos, títulos e serviços correspondem ao cliente? |
+| Personalizar | Ajuste o estilo, as cores, a tipografia e os layouts | O conteúdo continua legível no celular? |
+| Revisar | Abra o Fiscal e clique nos alertas de seção | Corrija os problemas e rode a revisão novamente |
+| Aprovar | Exporte o visualizador e peça comentários | O cliente pode devolver um TXT com os ajustes |
+| Entregar | Gere a entrega completa após a aprovação | Abra o HTML final, teste os links e confira o WhatsApp |
 
-O editor produz páginas estáticas únicas. A importação de HTML recupera parte dos textos e links. Use o JSON para reabrir o projeto com fidelidade. Componentes React e Next.js precisam de um projeto já configurado. A análise automática não garante acessibilidade ou aprovação do cliente.
+## Qual arquivo enviar?
 
-O servidor escuta somente em 127.0.0.1 e foi projetado para uso pessoal. Não exponha a porta à internet. Os dados locais não possuem criptografia própria. As etapas do tutorial e o histórico automático ficam no arquivo SQLite e não acompanham o JSON.
+| Opção | Destino | Conteúdo |
+|---|---|---|
+| **Visualizador** | Cliente durante a aprovação | HTML independente com modos celular, tablet e computador. As anotações podem ser baixadas em TXT e enviadas manualmente. |
+| **Entrega completa** | Cliente após aprovação | ZIP com `site/index.html`, visualizador e instruções |
+| **ZIP do site** | Hospedagem | Apenas a página publicável, com imagens incorporadas |
+| **Salvar editável** | Seu arquivo privado | JSON com o projeto, as imagens e o campo interno de cliente |
+| **Dados → Backup** | Seu arquivo privado | Projetos, modelos, versões manuais e blocos |
 
-## Compilação opcional para Windows
+A publicação é manual. Envie à hospedagem apenas o conteúdo da pasta `site`. O visualizador também contém uma cópia do site. Compartilhe-o somente com as pessoas autorizadas.
 
-```powershell
-python -m pip install pyinstaller
-python -m PyInstaller --onefile --name Blocavento --add-data "index.html;." servidor.py
-```
+## Como o aplicativo funciona
 
-O resultado fica em `dist/Blocavento.exe`. Para testar o executável, use Python com Playwright instalado, Chrome e Node.js. Execute `python teste.py`. O teste roda com dados temporários e uma porta dinâmica.
+O [motor](docs/CORE.md) transforma uma lista de seções em HTML e CSS. A prévia e os arquivos exportados usam a mesma função de geração. O [Fiscal](docs/FISCAL.md) examina os dados do projeto e mede a página renderizada em quatro larguras. Cada alerta explica o que revisar.
 
-## Licença
+![Relatório do Fiscal com resultados por largura e botões para acessar as seções](docs/fiscal.jpg)
 
-MIT. Consulte [LICENSE.txt](LICENSE.txt).
+## Dados e limites
+
+- O servidor escuta em `127.0.0.1` para uso pessoal. Não exponha a porta à internet. O banco em `Dados/blocavento.sqlite3` fica sem criptografia própria.
+- Antes de atualizar, faça backup em **Dados**, encerre o programa e guarde uma cópia da pasta Dados. O histórico automático e o progresso do tutorial ficam no banco e não acompanham o backup JSON.
+- O foco são páginas estáticas únicas. Loja, login, pagamentos e processamento de formulários exigem serviços adicionais. WhatsApp e links externos precisam de conexão.
+- A importação de HTML recupera conteúdo parcial. Para continuar editando com fidelidade, use o JSON. Os componentes React e Next.js exigem integração em projetos já configurados.
+
+## Para quem desenvolve
+
+[Interface e geração](index.html) · [Servidor e banco](servidor.py) · [Teste de integração](teste.py) · [Teste do Fiscal](teste_fiscal.py) · [Como reproduzir os testes e gerar o executável](docs/TESTES.md)
+
+Encontrou um problema? [Abra uma issue](https://github.com/Marcoferrera/Blocavento/issues/new) com os passos, o resultado esperado e o observado. Use exemplos fictícios e remova dados privados.
