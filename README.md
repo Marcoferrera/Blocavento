@@ -2,36 +2,28 @@
 
 Crie sites de serviços e portfólios em português, organize as páginas e entregue os arquivos ao cliente. O editor funciona localmente, sem conta e sem IA. A publicação é manual.
 
-**[Manual ilustrado em PDF](docs/MirandaARQ-Manual-2.1-RC3.pdf)** · [Guia em texto](docs/GUIA.md) · [Executar no Windows](desktop/README.md) · [Testes](docs/VALIDACAO.md)
+## Qual edição usar?
+
+| Edição | Quando usar | Onde começar |
+| --- | --- | --- |
+| **Desktop 2.1 RC3 · Windows · pré-lançamento atual** | Criar um site com até 20 páginas, reabrir projetos e preparar a entrega. | [Baixar o instalador e o manual](https://github.com/Marcoferrera/MirandaARQ/releases/tag/v2.1.0-rc.3) · [Guia Desktop](desktop/README.md) |
+| **Portátil 1.0 RC1 · edição anterior** | Experimentar uma página estática, sem instalar. Requer um navegador com armazenamento local permitido. | [Baixar o HTML portátil](https://github.com/Marcoferrera/MirandaARQ/raw/refs/heads/main/MirandaARQ.html) · [Guia da edição anterior](docs/WEB.md) |
+| **Servidor local 1.0 RC1 · edição anterior** | Reabrir um projeto que usava SQLite no editor de página única. | [Guia da versão 1.0 com SQLite](docs/WEB.md#trabalhe-com-sqlite) |
+
+Os projetos e backups das edições não devem ser misturados. Guarde uma cópia do editável antes de experimentar outra edição. Projetos multipágina são para o Desktop 2.1.
+
+## Primeiro site no Desktop
+
+1. Se já usa o editor, exporte um backup em **Dados** e feche o aplicativo.
+2. No [pré-lançamento Desktop 2.1 RC3](https://github.com/Marcoferrera/MirandaARQ/releases/tag/v2.1.0-rc.3), baixe **MirandaARQ-Desktop-2.1-RC3.zip**. Extraia o ZIP antes de abrir **Instalar-MirandaARQ.exe**. O instalador não é assinado; mantenha as proteções do Windows ativas.
+3. Escolha **Instalar ou atualizar** e abra **MirandaARQ Studio 2** pelo menu Iniciar.
+4. Em **Modelos comerciais**, escolha **Estúdio digital**. Edite a capa, os serviços e o contato. Confira as páginas em **Entrega e publicação** e guarde o projeto em **Salvar editável**.
+
+**[Manual ilustrado](docs/MirandaARQ-Manual-2.1-RC3.pdf)** · [Guia em texto](docs/GUIA.md) · [Rodar pelo código-fonte](desktop/README.md#abrir-a-partir-do-código) · [O que foi testado](docs/VALIDACAO.md)
 
 ![Editor do MirandaARQ com páginas à esquerda, prévia de um site de serviços no centro e campos da capa à direita](docs/desktop-2.1.png)
 
-## Escolha a edição
-
-| Quero | Caminho | O que preciso |
-| --- | --- | --- |
-| Criar um site com até 20 páginas | [Desktop 2.1 RC3](desktop/) | Windows, Chrome ou Edge e Python para executar o código-fonte |
-| Experimentar uma página sem instalar | [Baixar o HTML portátil 1.0 RC1](https://github.com/Marcoferrera/MirandaARQ/raw/refs/heads/main/MirandaARQ.html) | Salvar o arquivo e abri-lo no navegador |
-| Usar a versão anterior com SQLite | [Guia da versão 1.0](docs/WEB.md) | Python e os arquivos da raiz |
-
-As duas edições são candidatas a lançamento. A pasta **desktop** contém a versão multipágina. Os arquivos na raiz mantêm a compatibilidade da edição 1.0. Guarde uma cópia do projeto antes de migrar e abra projetos multipágina somente na versão 2.1.
-
-## Primeiro site no Windows
-
-1. [Baixe o código do projeto](https://github.com/Marcoferrera/MirandaARQ/archive/refs/heads/main.zip) e extraia o ZIP em uma pasta gravável.
-2. Com Python instalado, abra o terminal na pasta extraída que contém este README e execute o comando abaixo.
-
-~~~powershell
-python desktop/servidor.py
-~~~
-
-3. Escolha **Modelos comerciais → Estúdio digital**. Edite a capa, os serviços e o contato.
-4. Em **Páginas**, aplique o telefone comercial autorizado. Em **Entrega e publicação**, confira todas as páginas e corrija os erros.
-5. Use **Visualizador** para aprovação e **Salvar editável** para guardar uma cópia privada. Ao terminar, clique em **Encerrar**.
-
-O instalador pode ser [compilado a partir dos fontes](desktop/README.md). Os executáveis, bancos locais e dados de clientes ficam fora do Git.
-
-## O que o editor gera
+## O que o Desktop gera
 
 | Saída | Finalidade |
 | --- | --- |
