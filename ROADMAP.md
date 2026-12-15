@@ -1,21 +1,13 @@
-# MirandaARQ | Marcos de desenvolvimento
+# Próximos passos
 
-A ordem indica prioridade. Os marcos futuros não têm data de lançamento definida.
+A prioridade é validar a candidata Desktop 2.1 RC3. Não há data de lançamento estável definida.
 
-| Marco | Escopo | Critério de saída |
+| Prioridade | Trabalho | Critério de conclusão |
 | --- | --- | --- |
-| 1.0 Web · candidata | Editor, Tutor, Fiscal, SQLite, HTML portátil e ZIP | Manter as três suítes passando no Chrome, validar reabertura nas duas edições, conferir o ZIP e testar teclado e celular |
-| 1.1 Web | Cobertura do Fiscal e inspeção visual | Casos positivos e negativos por regra, comparação com valores de referência e testes de foco |
-| 1.2 Web | Projetos com várias páginas | Validar rotas, links internos e colisões de nomes, exportar duas vezes com bytes iguais |
-| 2.0 PC | Aplicativo instalável para Windows | Instalar em máquina limpa sem Python, migrar projetos, restaurar backup e testar atualização |
-| 2.1 Android | Edição por toque e arquivos locais | Criar, reabrir e compartilhar ZIP offline em aparelhos reais, testar rotação e restauração |
- 
-PC e Android dependem de separar as operações de arquivo, persistência e interface da lógica de projeto. O compartilhamento de código será decidido após os protótipos.
+| 1 | Instalação em Windows limpo | Instalar sem Python, iniciar pelo menu e reabrir um projeto com Chrome e Edge |
+| 2 | Migração e recuperação | Importar uma cópia da 1.0 e restaurar um backup multipágina após atualização |
+| 3 | Acessibilidade | Percorrer o editor e um site exportado com teclado, leitor de tela, zoom e celular real |
+| 4 | Publicação de teste | Validar rotas, 404, HTTPS e consultas D1 em um ambiente autorizado |
+| 5 | Manutenção | Reduzir duplicação entre Web e Desktop preservando os testes e o HTML portátil |
 
-
-## Evolução proposta para o Fiscal
-
-1. **Linguagem de regras.** Definir uma gramática, gerar uma árvore sintática e avaliar as restrições sobre o modelo e as caixas renderizadas. Detectar limites incompatíveis antes da execução.
-2. **Correções de custo mínimo.** Buscar edições reversíveis em um conjunto finito de valores. Comparar com busca exaustiva em casos pequenos e reavaliar cada mudança nas quatro larguras.
-
-Metas propostas para um conjunto rotulado independente incluem detectar pelo menos 95% dos defeitos e sinalizar menos de 5% dos casos válidos. Os 12 casos da RC1 são testes de regressão e não estimam essas taxas.
+A edição Android permanece como proposta futura. [Testes atuais](docs/VALIDACAO.md) · [Histórico](CHANGELOG.md)

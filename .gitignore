@@ -13,3 +13,11 @@ dist/
 __pycache__/
 .venv/
 node_modules/
+!desktop/MirandaARQ.spec
+/desktop/Perfil-*/
+/desktop/checkAstro/
+/desktop/checkD1/
+/desktop/teste-porta.txt
+/desktop/preview.png
+/desktop/tutorial.png
+*.bak

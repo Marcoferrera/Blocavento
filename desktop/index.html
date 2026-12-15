@@ -1,0 +1,401 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MirandaARQ Studio 2.1 RC3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121417;color:#f0f2f6;font:14px/1.45 'Segoe UI',sans-serif;color-scheme:dark}button,input,textarea,select{color:inherit;background:#202329;border:1px solid #363940;border-radius:7px;padding:8px 10px;font:inherit;min-width:0}button,summary,select{cursor:pointer}button:hover,.active,button:focus-visible{background:#313047;border-color:#ad9cff;color:#e1dbff}button:disabled{opacity:.4}button.primary{background:#beafff;color:#15122b;font-weight:650}header,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:12px 16px;border-bottom:1px solid #2b2e35}header b{font-size:19px;letter-spacing:-.7px;margin-right:12px}header b:before{content:'◩';color:#bcafff;margin-right:8px}small{margin-right:auto;color:#9fdcc4}main{display:grid;grid-template-columns:232px minmax(300px,1fr) 290px;height:calc(100dvh - 65px)}aside{overflow:auto;padding:15px;scrollbar-width:thin}article{background:radial-gradient(#36383f 1px,transparent 1px) 0 0/16px 16px,#1b1d22;overflow:auto;padding:0 14px 14px}nav{justify-content:center;padding:12px 0}iframe{border:0;display:block;margin:auto;background:white;border-radius:8px;height:calc(100dvh - 155px);width:100%}h3{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#a7abba;margin:18px 0 8px}label{display:block;font-size:13px;color:#bcbfce;margin:8px 0}input,select,textarea{display:block;width:100%;color:#f1effa;margin:3px 0}textarea{resize:vertical}input[type=color]{height:35px;padding:4px}aside>button,#layers button,details>button{width:100%;margin:3px 0}#layers button{text-align:left;cursor:grab}#layers span{color:#b4a5f8;margin-right:8px;font-size:12px}p{color:#bac0cb;font-size:13px}details{border-top:1px solid #32353b;padding:12px 0}summary{color:#c9bdff;font-weight:600}dialog{width:540px;max-height:85vh;border:1px solid #434550;border-radius:14px;padding:22px;background:#17191f;color:white;overflow-wrap:anywhere}dialog::backdrop{background:#000a}dialog h2{margin:0 0 10px}dialog button{margin:3px}dialog .close{float:right}#report{font-size:13px}.warn{color:#ffcc99}.pass{color:#9fe1c7}#guide{background:#262338;padding:10px;border-radius:8px}#guide:empty{display:none}.row label{flex:1}a{color:#d0bfff}@media(max-width:990px){main{grid-template-columns:190px 1fr 235px}aside{padding:8px}header{font-size:12px}}@media(max-width:740px){main{display:flex;flex-direction:column;height:auto}aside{overflow:visible}article{order:-1}iframe{height:48vh}header{padding:8px}}
+#course:not([hidden]){display:grid;grid-template-columns:212px 1fr 270px;gap:20px;align-items:center;padding:14px 18px;border-block:1px solid #51496b;background:linear-gradient(110deg,#272238,#1c1c27);font-size:13px}#course strong{font-size:11px;color:#cabcff;letter-spacing:.07em}#course b{font-size:17px}#course select{margin:8px 0}#course p{margin:4px 0;color:#eeeaf7}#course .hint{color:#beb5dc}#course progress{width:100%;accent-color:#ac9aff}#course .row{margin-top:6px}#course button{padding:7px 9px}#condition{font-size:12px}.spot{outline:2px solid #b5a2ff;outline-offset:2px;scroll-margin:10px}
+@media(min-width:741px){main{height:calc(100dvh - var(--top,65px));min-height:370px}iframe{height:max(296px,calc(100dvh - var(--top,65px) - 84px))}}
+@media(max-width:970px){#course:not([hidden]){grid-template-columns:1fr;gap:6px}}
+header b{color:#72edca}button.primary{background:#305cd5;color:white}#message{overflow-wrap:anywhere}.finding{border-top:1px solid #40485a;padding:12px 0}.finding small,#message strong{color:#72edca}#message form label{display:block;margin:12px 0}
+@media(max-width:740px){body{min-width:0;overflow:auto}header{position:static;flex-wrap:wrap}main{display:flex;flex-direction:column;height:auto}main>*{min-width:0;width:100%;box-sizing:border-box}aside{max-height:none;overflow:visible}nav{flex-wrap:wrap}dialog{max-width:94vw;box-sizing:border-box}button,input,select{min-height:44px}article{overflow:auto}}
+#pageBar{display:grid;gap:6px;padding:0 0 12px;margin-bottom:10px;border-bottom:1px solid #383c48}#pageBar>*{width:100%;margin:0}#pageBar button:first-child{font-weight:bold;text-align:left;color:#adfbe4;background:#192f30;border-color:#396661}#pageBar select{font-weight:600}#pageBar button:hover{border-color:#adfbe4}#message .finding{overflow-wrap:anywhere}#message button{margin:3px 2px}
+</style>
+<header><b>MirandaARQ <i style="font:12px Segoe UI;color:#b6a7ff">STUDIO</i></b><small id="state">Abrindo…</small>
+<button onclick="library()">Projetos</button><button onclick="pick.click()">Importar</button><input id="pick" type=file accept=".html,.htm,.json" hidden style="display:none">
+<button onclick="undo(-1)" title="Desfazer" id="prev">↶</button><button onclick="undo(1)" title="Refazer" id="next">↷</button>
+<button class="active" onclick="guide()">Tutorial</button><button onclick="mentor()">Dúvidas</button><button onclick="review()">Fiscal</button><button onclick="download('projeto.bv.json',JSON.stringify(p))">Salvar editável</button><button class=primary onclick="exportsMenu()">Exportar ↗</button><button onclick="settings()">Dados</button><button onclick="stopApp()">Encerrar</button></header><section hidden id=course></section>
+<main inert><aside><div id="pageBar"></div><button class=primary onclick="studio()">＋ Projeto web</button><button onclick="inspectSite()">Tutor · Verificar entrega</button><button onclick="sourceBlock()">Código do bloco</button><button onclick="launchDesk()" style="background:#22443e;color:#adfbe4">Entrega e publicação</button><div id=guideBox></div><label>Nome do projeto<input id=brand onchange="set('name',this.value,true)"></label>
+<button onclick="library('Modelo')">Modelos e versões</button>
+<h3>Estrutura</h3><div id=layers></div><select aria-label="Adicionar seção" id=add onchange="insert(make(this.value))"></select>
+<button onclick="library('Bloco')">Meus componentes</button>
+<h3>Identidade visual</h3><select id=theme aria-label="Combinação visual" onchange="palette(this.value)"></select><div class=row id=colors></div>
+<select id=font aria-label="Tipografia" onchange="set('font',this.value,true)"></select>
+<details><summary>Cliente e SEO</summary><div id=meta></div></details>
+<details><summary>CSS do site</summary><p>Use seletores como .bv h2. Regras com links ou importações são descartadas.</p><textarea aria-label="CSS" id=custom rows=6 onchange="set('css',this.value,true)"></textarea></details></aside>
+<article><nav><button class=active onclick="size(this,0)">Ajustar</button><button onclick="size(this,1280)">Desktop</button><button onclick="size(this,768)">Tablet</button><button onclick="size(this,390)">Celular</button><button onclick="size(this,320)">320 px</button></nav><iframe title="Prévia" sandbox="allow-same-origin"></iframe></article>
+<aside><div id=guide></div><div id=inspector></div><details open><summary id=score></summary><div id=report></div><button onclick="review()">Revisão completa</button></details></aside></main>
+<dialog id=modal><button class=close onclick="modal.close()">Fechar</button><div id=message></div></dialog>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),frame=$('iframe'), E=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),id=()=>crypto.randomUUID()
+const groups={
+ Capa:['Espaços feitos para viver.','Arquitetura e interiores residenciais em São Paulo.','Apresente a principal entrega e a região atendida. Use uma única capa.'],
+ Serviços:['O que fazemos','Arquitetura residencial\nDesign de interiores\nReformas','Liste um serviço por linha. Priorize o que seus clientes mais procuram.'],
+ Sobre:['Nosso estúdio','Começamos pela sua rotina e desenhamos cada ambiente a partir dela.','Explique quem realiza o trabalho e por que confiar na equipe.'],
+ Portfólio:['Projetos selecionados','','Escolha uma foto autorizada e descreva o resultado. Duplique o bloco para outro trabalho.'],
+ Benefícios:['Por que escolher nosso serviço?','','Liste um benefício concreto por linha e evite promessas sem comprovação.'],
+ Processo:['Como funciona','Conversa inicial\nProposta\nExecução','Escreva uma etapa por linha, na ordem em que acontece.'],
+ Depoimento:['Relato de cliente','','Transcreva um relato autorizado. Use o título para identificar a fonte.'],
+ Equipe:['Quem faz','','Inclua a função e a experiência de cada profissional.'],
+ Planos:['Opções e preços','','Use uma linha por opção com preço, prazo e limites.'],
+ Perguntas:['Como começar?','Envie uma mensagem contando o que você precisa.','Escreva a pergunta no título e a resposta no texto. Duplique para novas dúvidas.'],
+ Contato:['Vamos conversar?','Conte um pouco sobre seu projeto.','Use o número com país e DDD. Teste a conversa no site exportado.'],
+ Localização:['Onde estamos','','Informe endereço ou cidades atendidas. Acrescente um link do mapa se desejar.'],
+ Horários:['Atendimento','','Escreva dias, horários e exceções, um por linha.'],
+ Destaque:['Conheça o projeto','','Destaque uma novidade e direcione o leitor para o próximo passo.'],
+ Agenda:['Próximas datas','','Uma linha por evento, com dia, horário e local.'],
+ Links:['Encontre a gente','','Digite uma linha por link no formato Nome | https://exemplo.com.'],
+ HTML:['Conteúdo livre','','HTML local limitado a texto, listas, links, destaques e títulos secundários. Scripts e estilos embutidos são removidos.'],
+ Rodapé:['Estúdio Forma','São Paulo · SP','Identifique o responsável e inclua um canal de atendimento.']
+}
+const themes={Argila:['#f6f1e7','#253b30','#ac482c','Georgia'],Noite:['#10111b','#f9faff','#ac9fff','Arial'],Oceano:['#eef7fe','#142e4c','#115dcc','Verdana'],Floresta:['#113c32','#f3f2d9','#dac474','Georgia'],Papel:['#fff','#161616','#bc2546','Arial'].map(x=>x==='#fff'?'#ffffff':x)}
+const fonts=['Georgia','Arial','Verdana','Tahoma','Trebuchet MS','Courier New','Times New Roman','Segoe UI'],icons=['','✦','✧','●','■','◆','↗','☼','★','✚','✓','♫','⌂','✉','♥','◈','◒','➜','⚑','◎'],layouts=['Clássico','Central','Colunas','Cartão','Faixa invertida','Editorial'],motions=['Sem animação','Aparecer','Subir','Deslizar']
+function make(type){return {type,title:groups[type][0],body:groups[type][1],photo:'',alt:'',phone:'',button:type==='Contato'?'Pedir orçamento':'',link:'',icon:'',layout:0,motion:0,pad:6,art:type==='Capa'}}
+function fresh(){return {version:2,id:id(),name:'Estúdio Forma',client:'',seo:'',description:'',css:'',bg:'#f6f1e7',ink:'#253b30',accent:'#ac482c',font:'Georgia',blocks:['Capa','Serviços','Sobre','Contato'].map(make)}}
+function starter(n){
+let o=fresh()
+if(n===0){o.name='';o.blocks=[make('Capa')];Object.assign(o.blocks[0],{title:'',body:'',art:false})}
+if(n>1){let [name,title,body,types,style]=[
+['Ateliê Norte','Design independente','Identidade visual e projetos gráficos.',['Portfólio','Processo','Contato'],'Noite'],
+['Casa do Pão','Pães de fermentação natural','Fornada do dia e encomendas.',['Planos','Horários','Localização','Contato'],'Floresta'],
+['Som Local','Música ao vivo','Shows e lançamentos.',['Agenda','Links','Contato'],'Noite'],
+['Oficina Azul','Manutenção residencial','Atendimento com hora marcada.',['Serviços','Perguntas','Contato'],'Oceano']][n-2]
+o.name=name;o.blocks=['Capa',...types].map(make);Object.assign(o.blocks[0],{title,body,art:false,layout:1});o.blocks.filter(b=>b.type==='Serviços').forEach(b=>b.body='Reparos\nInstalação\nManutenção');[o.bg,o.ink,o.accent,o.font]=themes[style]}
+return o}
+function normalize(o){
+if(![1,2].includes(o?.version)||!Array.isArray(o.blocks)||!o.blocks.length||!fonts.includes(o.font)||!['ink','bg','accent'].every(k=>typeof o[k]==='string'&&/^#[a-f0-9]{6}$/i.test(o[k])))throw Error()
+let r=fresh()
+if(validDomain(o.origin))r.origin=o.origin
+if(Array.isArray(o.checked))r.checked=checklist.map((_,i)=>i).filter(i=>o.checked.includes(i))
+for(let k of ['name','client','seo','description','css','bg','ink','accent','font'])if(typeof o[k]==='string')r[k]=o[k]
+r.blocks=o.blocks.map(b=>{
+if(typeof b?.type!=='string'||!Object.hasOwn(groups,b.type))throw Error()
+let a=make(b.type)
+for(let k of Object.keys(a))if(typeof b[k]===typeof a[k])a[k]=b[k]
+if(a.photo&&!/^data:image\/webp;base64,[a-zA-Z0-9+/=]+$/.test(a.photo))throw Error()
+if(o.version===1){a.art=false;a.layout=b.center?1:0}
+if(![a.layout,a.motion,a.pad].every(Number.isInteger)||!layouts[a.layout]||!motions[a.motion]||a.pad<1||a.pad>16||!icons.includes(a.icon))throw Error()
+return a})
+readSheets(o,r);return r}
+let p=fresh(),at=0,past=[],future=[],db,records=[],revision=0
+const current=()=>p.blocks[at]
+function commit(fn,partial=false){past.push([p,at]);if(past.length>50)past.shift();future=[];p={...p,checked:[],blocks:p.blocks.map(b=>({...b}))};fn();draw(partial);persist()}
+function undo(d){let [a,b]=d<0?[past,future]:[future,past];if(a.length){b.push([p,at]);[p,at]=a.pop();draw();persist()}}
+function set(k,v,global=false){commit(()=>{(global?p:current())[k]=v},typeof v==='string'&&!['photo','font','icon'].includes(k))}
+function insert(b){commit(()=>p.blocks.splice(++at,0,{...b}))}
+function move(i,j){commit(()=>{p.blocks.splice(j,0,p.blocks.splice(i,1)[0]);at=j})}
+function palette(key){if(themes[key])commit(()=>{[p.bg,p.ink,p.accent,p.font]=themes[key]})}
+function size(btn,w){frame.style.width=w?w+'px':'100%';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',btn===b))}
+function notify(t){$('#state').textContent=t}
+function show(html){$('#message').innerHTML=html;if(!modal.open)modal.showModal()}
+let queue=Promise.resolve(),pending=0,failed=false,versions=new Map()
+async function api(path,obj={}){
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Blocavento':'__KEY__'},body:JSON.stringify(obj)})
+ if(!r.ok)throw Error(r.status===409?'Outra aba alterou o projeto. Salve o editável.':r.status===413?'Arquivo acima de 128 MB.':'Servidor indisponível. Salve o editável.')
+ return r.json()
+}
+function put(row){
+ pending++
+ const task=queue.then(async()=>{
+  row.rev=versions.get(row.id)||0
+  let x=await api('salvar',row)
+  versions.set(row.id,x.rev)
+  if(row.kind==='Projeto')failed=false
+ }).catch(e=>{failed=true;throw e}).finally(()=>pending--)
+ queue=task.catch(()=>{})
+ return task
+}
+window.addEventListener('beforeunload',e=>{if(pending||failed){e.preventDefault();e.returnValue=true}})
+async function settings(){
+ await queue
+ show(`<h2>Dados locais</h2><p>Os projetos ficam em Dados/blocavento.sqlite3 junto do programa. Guarde uma cópia fora dessa pasta.</p>
+ <button class=primary onclick="backupAll()">Baixar backup completo</button>
+ <label>Restaurar backup como cópias<input id=backupInput type=file accept=".json" onchange="recover(this.files[0])"></label>
+ <p>Inclui projetos, fotos, clientes, modelos, versões manuais e componentes. Para abrir um projeto individual da versão 1.0, use Importar.</p>
+ <h3>Recuperação do projeto atual</h3><div id=historyList>Carregando…</div>`)
+ try{
+ let h=await api('historico',{id:p.id})
+ $('#historyList').innerHTML=h.length?h.map((x,i)=>'<button>Antes de '+(i+1)+' alteração(ões) • '+E(x.name)+'</button>').join(''):'Sem alterações anteriores.'
+ $('#historyList').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>switchTo(normalize(h[i])))
+ }catch(e){notify(e.message)}
+}
+async function backupAll(){
+ try{await queue;if(failed)throw Error('Resolva o erro de gravação antes do backup.')
+ let rows=await api('itens')
+ download('MirandaARQ-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'BV2',rows}))
+ }catch(e){alert(e.message)}
+}
+async function recover(file){
+ if(!file)return
+ try{
+ let v=JSON.parse(await file.text())
+ if(v.format!=='BV2'||!Array.isArray(v.rows)||!v.rows.length)throw Error('Backup inválido.')
+ let rows=v.rows.reverse().map(x=>{
+ if(!['Modelo','Versão','Projeto','Bloco'].includes(x.kind))throw Error('Tipo inválido.')
+ let data=normalize(x.data)
+ return {id:data.id,kind:x.kind,data}})
+ if(!confirm('Adicionar '+rows.length+' cópias sem substituir os dados existentes?'))return
+ await queue
+ for(const row of rows)await api('restaurar',[row])
+ await library()
+ }catch(e){alert('Não foi possível concluir. Confira as cópias já importadas. '+e.message)}
+}
+async function stopApp(){
+ if(!confirm('Encerrar o MirandaARQ neste computador? Todas as abas perderão a conexão.'))return
+ await queue
+ if(failed){alert('Salve uma cópia editável antes de fechar.');return}
+ try{await courseQueue;await api('encerrar');document.body.innerHTML='<main style="display:block;padding:10%"><h1>MirandaARQ encerrado</h1><p>Pode fechar esta aba. Para voltar, abra MirandaARQ.exe.</p></main>'}catch(e){notify(e.message)}
+}
+async function persist(kind='Projeto'){
+let token=++revision
+try{notify('Salvando…');await put({id:kind==='Projeto'?p.id:id(),kind,date:Date.now(),data:kind==='Bloco'?{...p,blocks:[current()]}:p});if(token===revision)notify(kind==='Projeto'?'Salvo neste PC':kind+' salvo')}
+catch(e){notify(e.message)}}
+function switchTo(o){if(failed){alert("Salve o editável e recarregue antes de trocar de projeto.");return}closeLesson();at=0;past=[];future=[];p=o;modal.close();draw();persist()}
+async function library(kind='Projeto'){
+try{await queue;records=await api('itens')}catch(e){notify(e.message);return}
+show('<h2>Biblioteca</h2>'+['Projeto','Modelo','Versão','Bloco'].map(k=>`<button class="${kind===k?'active':''}" onclick="this.closest('dialog').inert=true;library('${k}').finally(()=>modal.inert=false)">${k}s</button>`.replace('Versãos','Versões')).join('')+
+(kind==='Projeto'?'<h3>Novo projeto</h3>'+['Em branco','Arquitetura','Portfólio','Gastronomia','Música','Serviços locais'].map((n,i)=>`<button onclick="switchTo(starter(${i}))">${n}</button>`).join(''):`<p><button class=primary onclick="modal.inert=true;persist('${kind}').then(()=>library('${kind}')).finally(()=>modal.inert=false)">Guardar ${kind==='Bloco'?'seção selecionada':'projeto atual'}</button></p>`)+
+'<h3>Salvos neste computador</h3>'+records.map((r,i)=>r.kind!==kind?'':`<p><button onclick="restore(${i})">${E(kind==='Bloco'?r.data.blocks[0].title:r.data.name||'Sem nome')}</button> ${E(r.data.client)} · ${new Date(r.date).toLocaleString('pt-BR')} ${kind==='Projeto'?'<button onclick="restore('+i+',true)">Duplicar</button>':''}</p>`).join('')+'<p>Guarde um arquivo editável antes de trocar de computador ou mover a pasta Dados. Modelos e versões abrem como novos projetos.</p>')}
+function restore(i,copy=false){let r=records[i],o=normalize(r.data);if(!copy&&r.id!==p.id)versions.set(r.id,r.rev);if(r.kind==='Bloco'){insert(o.blocks[0]);modal.close();return}if(r.kind==='Projeto'&&!copy)o.id=r.id;if(copy)o.name+=' (cópia)';switchTo(o)}
+const url=s=>/^(https?:\/\/[^\s<>"']+|mailto:[^\s<>"']+|tel:\+?[0-9-]+)$/i.test(s)?s:''
+const phone=b=>b.phone.replace(/\D/g,''),validPhone=b=>/^[1-9]\d{9,14}$/.test(phone(b))
+function safeCSS(s){return /[<@\\]|url\s*\(|image\s*\(|image-set|\/\*|expression\s*\(/i.test(s)?'':s}
+function parse(text){let t=document.createElement('template');t.innerHTML=text;t.content.querySelectorAll('script,style,iframe,object,svg,form,noscript,template,embed').forEach(n=>n.remove());return t.content}
+function clean(s){
+function walk(n){if(n.nodeType===3)return E(n.textContent);let tag=n.localName,body=Array.from(n.childNodes,walk).join('');if(tag==='a'&&url(n.getAttribute('href')||''))return '<a href="'+E(n.getAttribute('href'))+'">'+body+'</a>';return tag==='br'?'<br>':/^(p|h[2-4]|ul|ol|li|b|i|em|strong|blockquote|code|span)$/.test(tag)?'<'+tag+'>'+body+'</'+tag+'>':body}
+return walk(parse(s))}
+function lum(hex){return hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
+function ratio(a,b){let x=(lum(a)+.05)/(lum(b)+.05);return Math.max(x,1/x)}
+const art=`<svg aria-hidden="true" viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg"><path fill="#ddd7c4" d="M0 0h480v420H0z"/><circle cx="332" cy="110" r="66" fill="var(--a)"/><path fill="#9ea592" d="M0 238L105 126l182 148 193-101v247H0z"/><path fill="#b9a086" d="M100 420V128l180-60v352"/><path fill="#faf0d4" d="M280 68l82 53v299h-82"/><path fill="#2a4038" d="M0 282l250-84v222H0z"/><path fill="#6d7766" d="M250 198l230 79v143H250z"/><path fill="#1d302b" d="M145 420v-90a50 50 0 01100 0v90"/><path fill="#e6d5b9" d="M156 420l158-60 166 41v19"/><path stroke="#e6d5b9" stroke-width="7" d="M320 222v156m20-153v152m20-146v150m20-142v148m20-140v140"/></svg>`
+/*ENGINE*/
+function notes(a){return a.map(([s,i])=>'<p>'+(i>=0?'<button onclick="modal.close();selectBlock('+i+')">Seção '+(i+1)+'</button> ':'')+E(s)+'</p>').join('')||'<p class=pass>Nenhum alerta nas regras básicas.</p>'}
+async function review(){
+let html=generate().full,rows=[]
+show('<h2>Fiscal de qualidade</h2><p>Medindo a página…</p>')
+for(let w of [320,390,768,1280]){
+let f=document.createElement('iframe');f.sandbox='allow-same-origin';f.style.cssText='position:fixed;left:-5000px;top:0;width:'+w+'px;height:850px;visibility:hidden';let loaded=new Promise(r=>f.onload=r);f.srcdoc=html;document.body.append(f);await loaded
+let doc=f.contentDocument,issues=[]
+if(doc.documentElement.scrollWidth>w+1)issues.push('largura excedida')
+if([...doc.querySelectorAll('a,summary')].some(el=>el.getBoundingClientRect().height<24))issues.push('alvo de toque pequeno')
+if([...doc.querySelectorAll('p,li')].some(el=>parseFloat(f.contentWindow.getComputedStyle(el).fontSize)<14))issues.push('texto pequeno')
+rows.push(w+' px • '+(issues.join(', ')||'sem alerta de layout'));f.remove()}
+if(!modal.open)return;let checks=audit()
+show('<h2>Fiscal de qualidade</h2><p>'+rows.join('<br>')+'</p><p>HTML • '+Math.round(new Blob([html]).size/1024)+' KB</p>'+notes(checks)+'<h3>Verificação manual</h3><p>Teste teclado, links, WhatsApp e leitura no celular. Confirme direitos das fotos, dados reais, promessas e contraste após CSS personalizado. O fiscal não valida destinos externos.</p><button id=saveReport>Baixar relatório</button>')
+$('#saveReport').onclick=()=>download('revisao.txt',$('#message').innerText)}
+function selectBlock(i){at=i;draw()}
+function choices(arr,v){return arr.map((s,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+E(s||'Sem ícone')+'</option>').join('')}
+function draw(partial=false){refreshPages();
+$('#prev').disabled=!past.length;$('#next').disabled=!future.length
+if(!partial){
+$('#brand').value=p.name;$('#custom').value=p.css
+$('#layers').innerHTML=p.blocks.map((b,i)=>`<button draggable=true class="${i===at?'active':''}" onclick="selectBlock(${i})" ondragstart="event.dataTransfer.setData('text/plain','bv'+${i})" ondragover="event.preventDefault()" ondrop="dropBlock(event,${i})"><span>${String(i+1).padStart(2,'0')}</span>${b.type}</button>`).join('')
+$('#add').innerHTML='<option value="" disabled selected>＋ Adicionar seção</option>'+Object.keys(groups).map(s=>'<option>'+s+'</option>').join('')
+$('#theme').innerHTML='<option disabled selected>Aplicar estilo</option>'+Object.keys(themes).map(s=>'<option>'+s+'</option>').join('')
+$('#colors').innerHTML=['bg','ink','accent'].map((k,i)=>`<label>${['Fundo','Texto','Botão'][i]}<input type=color value="${p[k]}" onchange="set('${k}',this.value,true)"></label>`).join('')
+$('#font').innerHTML=fonts.map(s=>'<option>'+s+'</option>').join('');$('#font').value=p.font
+let b=current()
+const field=(k,label,g=false)=>`<label>${label}<input data-field="${k}" onchange="set('${k}',this.value,${g})" value="${E((g?p:b)[k])}"></label>`
+$('#meta').innerHTML=field('client','Cliente • uso interno',true)+field('seo','Título nos buscadores',true)+field('description','Descrição do site',true)
+$('#inspector').innerHTML=`<b>${b.type}</b><p>${groups[b.type][2]}</p>
+<div class=row><button title="Subir" ${at?'':'disabled'} onclick="move(at,at-1)">↑</button><button title="Descer" ${at<p.blocks.length-1?'':'disabled'} onclick="move(at,at+1)">↓</button><button onclick="insert(current())">Duplicar</button><button title="Remover" ${p.blocks.length===1?'disabled':''} onclick="commit(()=>{p.blocks.splice(at,1);at=Math.max(0,at-1)})">×</button></div>
+<label>Layout<select id=layout onchange="set('layout',+this.value)">${choices(layouts,b.layout)}</select></label>
+${field('title','Título')}<label>${b.type==='HTML'?'HTML permitido':'Conteúdo'}<textarea id=bodyText rows=4 onchange="set('body',this.value)">${E(b.body)}</textarea></label>
+${b.type==='Contato'?field('phone','WhatsApp • país + DDD + número')+field('button','Rótulo do botão'):'<details '+(b.link||b.button?'open':'')+'><summary>Botão opcional</summary>'+field('button','Rótulo')+field('link','URL com https://')+'</details>'}
+<details ${b.photo?'open':''}><summary>Imagem e ícone</summary><label>Importar e comprimir<input id=picture type=file accept="image/png,image/jpeg,image/webp" onchange="photo(this.files[0])"></label>
+${b.photo?field('alt','Descrição da foto')+'<button onclick="set(\'photo\',\'\')">Remover imagem</button>':b.type==='Capa'?'<button onclick="set(\'art\',!current().art)">'+(b.art?'Ocultar':'Mostrar')+' ilustração</button>':''}
+<label>Ícone<select onchange="set('icon',icons[+this.value])">${choices(icons,icons.indexOf(b.icon))}</select></label></details>
+<details><summary>Espaçamento e movimento</summary><label>Margem interna vertical<input type=range min=1 max=16 value=${b.pad} onchange="set('pad',+this.value)"></label><label>Animação<select onchange="set('motion',+this.value)">${choices(motions,b.motion)}</select></label></details>`
+}
+let a=audit();$('#score').textContent='Fiscal • '+a.length+' alerta(s)';$('#report').innerHTML=notes(a.slice(0,3))
+frame.onload=()=>{let d=frame.contentDocument;if(!d)return;d.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();if(e.target.closest('nav a'))return changeSheet(e.target.closest('a').getAttribute('href').slice(0,-5));let n=e.target.closest('section,footer');if(n&&n.parentNode.classList.contains('bv')&&!e.target.closest('summary')){let i=[...n.parentNode.children].indexOf(n);if(i!==at)selectBlock(i)}});d.querySelector('.bv')?.children[at]?.scrollIntoView({block:'nearest'})}
+frame.srcdoc=projectHtml(p);lessonCheck()}
+function dropBlock(e,j){e.preventDefault();let v=e.dataTransfer.getData('text/plain');if(/^bv\d+$/.test(v)&&+v.slice(2)<p.blocks.length)move(+v.slice(2),j)}
+async function photo(file){if(!file)return;let target=current();try{let img=await createImageBitmap(file),c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(img.width,img.height));c.width=Math.max(1,img.width*scale);c.height=Math.max(1,img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();if(target===current())set('photo',c.toDataURL('image/webp',.84));else alert('Selecione novamente na seção desejada.')}catch{alert('Imagem inválida.')}}
+// Os textos do curso são locais. Os exemplos não substituem conteúdo já escrito.
+const lessons=[
+['Planejamento','Defina o resultado','Antes de escolher cores, pense em quem vai chegar à página e no que essa pessoa precisa fazer. Anote público, região e ação principal.','Exemplo: moradores de Barretos precisam de reparos e vão pedir orçamento pelo WhatsApp. Para começar do zero, use o projeto de treino.'],
+['Planejamento','Reúna o material','Separe em uma pasta a marca, três serviços, região, fotos autorizadas, horário e contato confirmado. Anote o que ainda falta. Não use depoimentos inventados.','Use uma pasta privada para o material e outra para a entrega. Você pode treinar sem fotos e sem número real.'],
+['Estrutura','Conheça o editor','À esquerda ficam as seções e o estilo. O centro mostra a página. À direita você altera a seção selecionada. Clique fora de cada campo para gravar.','O botão abaixo localiza a capa. Use as setas do topo para desfazer ou refazer. Projetos abre modelos e páginas salvas.','Capa','#layers'],
+['Estrutura','Identifique o negócio','Digite o nome que o visitante deve reconhecer. Abra Cliente e SEO para registrar a referência interna do cliente. O nome do negócio aparece na capa.','Exemplo fictício: Elétrica Barretos. O campo Cliente é privado e não aparece na entrega.',null,'#brand',()=>!!p.name.trim()],
+['Estrutura','Escreva a capa','Selecione Capa. Em Título diga o serviço e a cidade. Em Conteúdo explique quando procurar o negócio. A primeira tela deve responder “Estou no lugar certo?”.','Exemplo: Eletricista residencial em Barretos. Texto: Instalações, manutenção e pequenos reparos com horário agendado.','Capa','[data-field=title]',()=>hasText('Capa')],
+['Estrutura','Liste os serviços','Use Adicionar seção ou o atalho abaixo. No campo Conteúdo, pressione Enter entre os serviços. Uma linha vira um item. Substitua qualquer texto do modelo.','Exemplo: Instalação de luminárias • Troca de tomadas • Manutenção residencial. Escreva em três linhas.','Serviços','#bodyText',()=>linesIn('Serviços')>=2],
+['Estrutura','Explique o atendimento','Adicione Processo. Escreva as etapas na ordem real. Isso ajuda o visitante a entender o que acontece depois do primeiro contato.','Exemplo: Envie a descrição do serviço • Combine a visita • Receba a proposta. Uma etapa por linha.','Processo','#bodyText',()=>linesIn('Processo')>=2],
+['Estrutura','Apresente o responsável','Em Sobre, conte quem presta o serviço e onde atende. Use dados que possa comprovar. Troque o título e o texto padrão.','Exemplo: Quem atende você. Texto: Atendo residências em Barretos e combino o horário de cada visita por mensagem.','Sobre','[data-field=title]',()=>hasText('Sobre')],
+['Conteúdo','Mostre um trabalho','Se tiver uma foto autorizada, adicione Portfólio. Abra Imagem e ícone, escolha a foto e preencha a descrição para quem usa leitor de tela. Duplique para outro trabalho.','Exemplo de descrição: três luminárias pendentes instaladas sobre a bancada. Sem foto? Pule esta etapa e evite deixar o bloco vazio.','Portfólio','#picture',()=>p.blocks.some(b=>b.type==='Portfólio'&&b.photo&&b.alt.trim())],
+['Conteúdo','Responda dúvidas','Em Perguntas, o título é a pergunta. O conteúdo aparece ao clicar nela. Teste no centro. Use Duplicar para uma segunda dúvida.','Exemplo: Quais bairros você atende? Responda apenas com a região confirmada.','Perguntas','[data-field=title]',()=>hasText('Perguntas')],
+['Conteúdo','Configure o WhatsApp','Em Contato, digite o número autorizado com 55, DDD e número, sem o zero de operadora. Escolha um texto curto para o botão. O editor bloqueia a navegação da prévia.','Exemplo de botão: Pedir orçamento. No treino, pule se não tiver um número autorizado. O formato não comprova o destinatário.','Contato','[data-field=phone]',()=>p.blocks.some(b=>b.type==='Contato'&&validPhone(b)&&b.button.trim())],
+['Conteúdo','Finalize com o rodapé','Use o nome do negócio como título e a cidade ou o horário no conteúdo. Evite endereço residencial e dados pessoais desnecessários.','Exemplo: Elétrica Barretos • Barretos, SP. Mantenha esta seção no fim.','Rodapé','[data-field=title]',()=>p.blocks.at(-1).type==='Rodapé'&&hasText('Rodapé')],
+['Design','Organize a leitura','Arraste os nomes na lista à esquerda ou use as setas à direita. Confira se o visitante vê primeiro a oferta e encontra o contato depois de entender os serviços.','Ordem sugerida: Capa, Serviços, Processo, Sobre, Portfólio, Perguntas, Contato, Rodapé. Retire seções vazias com ×.',null,'#layers',()=>p.blocks[0].type==='Capa'&&p.blocks.at(-1).type==='Rodapé'],
+['Design','Combine cores e fontes','Em Aplicar estilo, experimente Oceano. Mude Fundo, Texto e Botão se desejar. Use uma fonte de fácil leitura. Confira o contraste antes de continuar.','O contraste mede a diferença entre texto e fundo. Busque pelo menos 4,5 para 1 no texto comum.',null,'#theme',()=>ratio(p.bg,p.ink)>=4.5],
+['Design','Ajuste a composição','Experimente Central e Colunas em Layout. Abra Imagem e ícone e depois Espaçamento e movimento. Verifique se o título continua legível e evite animações excessivas.','Uma foto da capa pode ocupar uma coluna e o título a outra. Sem foto, teste Central. HTML e CSS são opcionais para ajustes avançados.','Capa','#layout'],
+['Revisão','Prepare o título de busca','Em Cliente e SEO, preencha Título nos buscadores e Descrição do site. SEO ajuda os buscadores a entender a página. Descreva a oferta e o local com linguagem natural.','Exemplo: Eletricista em Barretos | Elétrica Barretos. Descrição: Conheça os serviços de manutenção elétrica residencial em Barretos e solicite orçamento pelo WhatsApp.',null,'[data-field=seo]',()=>p.seo.trim()&&p.description.trim().length>=50],
+['Revisão','Confira em telas diferentes','Alterne entre 320 px, Celular, Tablet e Desktop. Role até o fim em cada tamanho. Procure palavras cortadas, imagens deformadas e botões difíceis de tocar.','Clique em Ajustar para voltar à largura disponível. A moldura do editor pode ter rolagem quando a prévia é maior que o seu monitor.',null,'nav'],
+['Revisão','Use o fiscal','Abra o Fiscal. Leia os avisos e clique no número da seção para corrigi-la. Repita a análise depois de editar. Baixar relatório guarda uma lista para sua revisão.','Verifique também se o conteúdo é verdadeiro, se a navegação por Tab funciona e se as imagens podem ser publicadas.',null,null,null,'Fiscal',()=>review()],
+['Revisão','Guarde uma versão','Em Modelos e versões, clique em Versões e Guardar projeto atual. Isso cria um ponto de retorno antes da aprovação. Em Modelos você pode guardar a estrutura para outro cliente.','Meus componentes permite reaproveitar apenas a seção selecionada. Retire fotos e dados do cliente ao reutilizar conteúdo.',null,null,null,'Abrir versões',()=>library('Versão')],
+['Entrega','Salve o arquivo editável','Clique em Salvar editável. Guarde o JSON na pasta privada. Com Importar você pode retomar a edição em outra instalação. Dados permite fazer um backup geral.','O JSON inclui dados do cliente. Mantenha-o separado dos arquivos de publicação.',null,null,null,'Salvar editável',()=>download('projeto.bv.json',JSON.stringify(p))],
+['Entrega','Teste o site real','Baixe index.html e abra o arquivo com dois cliques. Teste os links e confira o número do WhatsApp antes de enviar qualquer mensagem. O botão precisa de internet para abrir a conversa.','Confira o nome da empresa, a região, a ortografia e cada foto. O HTML salvo é uma cópia da versão atual.',null,null,null,'Baixar HTML',()=>sendFile(0)],
+['Entrega','Peça aprovação','Gere o visualizador e abra o HTML no navegador. Teste as larguras e baixe uma cópia para o cliente. Ele pode anotar pedidos de ajuste e devolver um TXT.','O visualizador contém o site completo. Compartilhe somente se autorizado. As notas ficam na aba até serem baixadas.',null,null,null,'Gerar visualizador',()=>sendFile(5)],
+['Entrega','Aplique as correções','Volte ao projeto, confira os pedidos de ajuste e edite as seções. Rode o Fiscal novamente, salve outro JSON e gere uma nova prévia. Peça confirmação da versão final.','Arquivos baixados antes das mudanças não se atualizam. Combine por escrito o que foi aprovado e o que falta.'],
+['Entrega','Monte o pacote do cliente','Baixe a entrega e extraia o ZIP. Abra site/index.html e confira a versão final. O pacote inclui instruções e visualizador. Para hospedagem use somente o conteúdo da pasta site.','O ZIP do site é a alternativa com apenas index.html. React e Next.js são componentes para projetos de programação já configurados.',null,null,null,'Baixar entrega',()=>sendFile(6)],
+['Publicação','Publique se autorizado','Esta etapa é opcional. Com internet e autorização, entre na conta de hospedagem do responsável. No Netlify Drop, arraste somente a pasta site contendo index.html. O envio torna a página pública.','Confira condições e limites do provedor. Nunca envie a pasta Dados, o backup ou o projeto JSON. Se o cliente publicar, entregue o ZIP e pule esta etapa.'],
+['Publicação','Valide e entregue','Abra o endereço público no celular e no computador. Confira fotos, WhatsApp, títulos e leitura. Entregue o link e o pacote aprovado. Registre a data, o responsável pela hospedagem e como solicitar mudanças.','Sem publicação, faça a conferência com o HTML local e informe ao cliente que falta hospedar. Guarde o backup privado.',null,null,null,'Abrir Dados',()=>settings()]
+]
+const hasText=t=>p.blocks.some(b=>b.type===t&&b.title.trim()&&b.body.trim()&&b.body!==groups[t][1])
+const linesIn=t=>p.blocks.find(b=>b.type===t)?.body.split('\n').filter(x=>x.trim()).length||0
+let course=null,courseQueue=Promise.resolve()
+function persistLesson(){
+ if(!course)return
+ const data={id:p.id,progress:{...course,done:[...course.done]}}
+ courseQueue=courseQueue.then(()=>api('curso',data)).catch(()=>notify('Progresso do tutorial não salvo'))
+}
+function closeLesson(){
+ course=null;$('#course').hidden=true
+ document.querySelectorAll('.spot').forEach(el=>el.classList.remove('spot'))
+ fit()
+}
+function fit(){if(!$("header")||!$("#course"))return;document.documentElement.style.setProperty('--top',($('header').offsetHeight+$('#course').offsetHeight)+'px')}
+new ResizeObserver(fit).observe($('#course'))
+new ResizeObserver(fit).observe($('header'))
+async function guide(){
+ await courseQueue
+ let saved
+ try{saved=await api('curso',{id:p.id})}catch{notify('Servidor indisponível');return}
+ const resume=saved&&Number.isInteger(saved.i)&&lessons[saved.i]&&Array.isArray(saved.done)
+ show('<h2>Meu primeiro site</h2><p>Monte uma página para pedir orçamentos, do planejamento à entrega. São '+lessons.length+' etapas com o exemplo de um eletricista. O guia fica junto do editor.</p><p><b>'+E(p.name||'Projeto sem nome')+'</b></p><button id=resume class=primary>'+(resume?'Retomar etapa '+(saved.i+1):'Usar projeto atual')+'</button><button id=practice>Começar treino separado</button><p>O treino começa com uma capa em branco e mantém o seu projeto intacto. Retome depois em Projetos → Treino → Tutorial.</p><p>Cada etapa pode ser marcada como feita ou pulada. O progresso fica neste computador, separado do site.</p>')
+ $('#resume').onclick=()=>{modal.close();course=resume?saved:{i:0,done:[]};renderLesson();persistLesson()}
+ $('#practice').onclick=async()=>{await queue;if(failed)return alert('Antes de continuar, salve uma cópia editável e resolva a falha de gravação.')
+ let o=starter(0);o.name='Treino';o.client='Meu primeiro site';switchTo(o);course={i:0,done:[]};renderLesson();persistLesson()}
+}
+function goLesson(i,done=false){
+ if(done&&!course.done.includes(course.i))course.done.push(course.i)
+ if(i>=lessons.length){
+ persistLesson()
+ let missing=lessons.map((l,j)=>course.done.includes(j)?'':'<button onclick="modal.close();goLesson('+j+')">'+(j+1)+' · '+l[1]+'</button>').join('')
+ show('<h2>'+course.done.length+' de '+lessons.length+' etapas marcadas</h2><p>'+(missing?'Retome o que ficou pendente ou encerre o treino.':'Percurso concluído. Confira se você guardou o editável e testou a entrega.')+'</p>'+missing+'<p>As marcações são suas. A aprovação e a publicação dependem de você.</p><button onclick="modal.close();closeLesson()">Encerrar tutorial</button>');return}
+ course.i=i;persistLesson();renderLesson()
+}
+function markTarget(el){
+ document.querySelectorAll('.spot').forEach(a=>a.classList.remove('spot'))
+ if(!el)return
+ let detail=el.closest('details');if(detail)detail.open=true
+ el.classList.add('spot');el.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function lessonAction(){
+ let [,,, ,type,selector,,label,run]=lessons[course.i]
+ if(run)return run()
+ if(type){
+ let i=p.blocks.findIndex(b=>b.type===type)
+ if(i<0){let b=make(type);b.title=type;b.body='';b.art=false
+ commit(()=>{at=type==='Capa'?0:type==='Rodapé'?p.blocks.length:p.blocks.at(-1).type==='Rodapé'?p.blocks.length-1:p.blocks.length;p.blocks.splice(at,0,b)})}
+ else selectBlock(i)
+ }
+ if(selector)markTarget($(selector))
+}
+function lessonCheck(highlight=false){
+ if(!course)return
+ const [,,,,type,selector,test,label]=lessons[course.i],exists=p.blocks.some(b=>b.type===type)
+ $('#lessonAction').textContent=label||(type?(exists?'Mostrar ':'Adicionar ')+type:'Mostrar no editor')
+ $('#lessonAction').hidden=!selector&&!label
+ $('#condition').innerText=test?(test()?'✓ Campos básicos preenchidos':'Confira os campos indicados'):'Conferência manual'
+ $('#condition').className=test&&test()?'pass':''
+ if(highlight&&selector&&(!type||current().type===type))markTarget($(selector))
+}
+function renderLesson(){
+ const {i,done}=course,[phase,title,body,example]=lessons[i]
+ const panel=$('#course');panel.hidden=false
+ panel.innerHTML=`<div><strong>MEU PRIMEIRO SITE · ${i+1}/${lessons.length}</strong><select aria-label="Ir para a etapa" onchange="goLesson(+this.value)">${lessons.map((l,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+(done.includes(j)?'✓ ':'')+(j+1)+' · '+l[1]+'</option>').join('')}</select><progress value="${done.length}" max="${lessons.length}"></progress><small>${done.length} concluídas • ${phase}</small></div><div><b>${title}</b><p>${body}</p><p class=hint>${example}${i===24?' <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Abrir Netlify Drop</a>':''}</p></div><div><span id=condition></span><div class=row><button id=lessonAction onclick="lessonAction()"></button><button id=done class=primary onclick="goLesson(${i+1},true)">Feito ✓</button></div><div class=row><button onclick="goLesson(${i-1})" ${i?'':'disabled'}>Voltar</button><button id=skip onclick="goLesson(${i+1})">${i===lessons.length-1?'Resumo':'Pular'}</button><button onclick="closeLesson()">Pausar</button></div></div>`
+ markTarget(null);lessonCheck(true);fit()
+}
+function viewer(full){
+ return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisão • ${E(p.name)}</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#1a1c24;color:white;font:14px system-ui}header{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:12px}b{margin-right:auto;overflow-wrap:anywhere}button{background:#323440;color:white;border:1px solid #676a87;border-radius:7px;padding:9px;cursor:pointer}button.active{background:#d1c5ff;color:#20192b}main{overflow:auto;height:calc(100dvh - var(--h,100px));padding:8px}iframe{display:block;margin:auto;background:white;height:98%;width:100%;border:none;border-radius:6px}dialog{max-width:92vw;border:none;border-radius:12px}textarea{display:block;width:min(440px,75vw);height:180px;margin:12px 0;font:16px system-ui}</style>
+<header><b>${E(p.name)} • Para aprovação</b>${reviewPicker()}<button class=active onclick="sizeView(this,0)">Ajustar</button><button onclick="sizeView(this,1280)">Computador</button><button onclick="sizeView(this,768)">Tablet</button><button onclick="sizeView(this,390)">Celular</button><button onclick="document.querySelector('dialog').showModal()">Anotar ajustes</button></header>
+<main><iframe title="Site para revisão" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="${E(full.replace('<head>','<head><base target="_blank">'))}"></iframe></main>
+<dialog><b>Observações para quem criou o site</b><p>Indique a seção e o ajuste desejado. Baixe o TXT antes de fechar a página e envie por conta própria.</p><textarea aria-label="Ajustes" placeholder="Capa — alterar o título para…"></textarea><button onclick="notesFile()">Baixar TXT</button> <button onclick="this.closest('dialog').close()">Voltar</button></dialog>
+<script>const bar=document.querySelector('header');new ResizeObserver(()=>document.body.style.setProperty('--h',bar.offsetHeight+'px')).observe(bar)
+function sizeView(b,w){document.querySelector('iframe').style.width=w?w+'px':'100%';bar.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))}
+function notesFile(){let a=document.createElement('a');a.download='ajustes.txt';a.href=URL.createObjectURL(new Blob([document.title,String.fromCharCode(10),document.querySelector('textarea').value],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+<\/script></html>`
+}
+
+
+$('#pick').onchange=async e=>{
+let f=e.target.files[0];if(!f)return
+try{let text=await f.text()
+if(/\.json$/i.test(f.name))switchTo(normalize(JSON.parse(text)))
+else{let doc=parse(text),o=starter(0),nodes=[...doc.querySelectorAll('section,footer,article')].filter(n=>!n.querySelector('section,footer,article'))
+o.name=doc.querySelector('title')?.textContent||f.name;o.blocks=(nodes.length?nodes:[doc]).map((n,i)=>{let b=make(i===0?'Capa':n.localName==='footer'?'Rodapé':'Sobre');b.art=false;b.title=n.querySelector('h1,h2,h3,summary')?.textContent||o.name;b.body=Array.from(n.querySelectorAll('p,li,blockquote'),v=>v.textContent.trim()).join('\n')||n.textContent.trim();let a=n.querySelector('a[href]');if(a&&url(a.getAttribute('href'))){b.link=a.getAttribute('href');b.button=a.textContent}return b})
+switchTo(o);show('<h2>Conteúdo importado</h2><p>Confira títulos, parágrafos e o primeiro link por seção. Imagens, estilos, scripts e interações do HTML original não foram importados. Para fidelidade completa, abra o JSON editável.</p>')}}
+catch{alert('Arquivo inválido ou incompatível.')}e.target.value=''}
+function download(name,data){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+// ZIP sem compressão, com CRC-32 por arquivo.
+function zip(files){
+let data=[],directory=[],offset=0,encoder=new TextEncoder()
+const u16=x=>[x&255,x>>>8&255],u32=x=>[...u16(x),...u16(x>>>16)]
+for(let [name,s] of Object.entries(files)){
+let n=encoder.encode(name),v=encoder.encode(s),crc=-1
+for(let x of v){crc^=x;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+let common=[...u16(20),...u16(2048),0,0,0,0,33,0,...u32(~crc),...u32(v.length),...u32(v.length),...u16(n.length),0,0]
+let h=new Uint8Array([80,75,3,4,...common,...n]);data.push(h,v)
+directory.push(80,75,1,2,20,0,...common,0,0,0,0,0,0,0,0,0,0,...u32(offset),...n);offset+=h.length+v.length}
+let count=Object.keys(files).length
+return new Blob([...data,new Uint8Array(directory),new Uint8Array([80,75,5,6,0,0,0,0,...u16(count),...u16(count),...u32(directory.length),...u32(offset),0,0])])}
+function astroFiles(){
+ const full=generate().full
+ return {
+ 'package.json':JSON.stringify({name:'site',private:true,type:'module',scripts:{dev:'astro dev',build:'astro build'},dependencies:{astro:'5.18.2'}},null,2),
+ 'src/pages/index.astro':'---\nimport pagina from "../pagina.html?raw";\n---\n<Fragment set:html={pagina} />',
+ 'src/pagina.html':full,
+ 'README.md':'Edite src/pagina.html. Com Node 22 e internet, execute npm install, npm run dev e depois npm run build. Confira dist/index.html. Publique apenas dist. A página é estática e usa um único modelo HTML.'}
+}
+function astroPack(){modal.close();download('astro.zip',zip(astroSite()))
+}
+var localTopics=[
+['Início • briefing e arquitetura','Defina público, cidade e ação principal. Para um serviço local, organize promessa, serviços, prova e contato. Exemplo de título: Sites para pequenos negócios em Barretos. Confirme cada afirmação com o cliente.'],
+['HTML • conteúdo e SEO','HTML organiza o conteúdo. Use um título principal (h1) e subtítulos por seção (h2). Preencha a descrição com o serviço e a região. Abra Código e procure por description para conferir.'],
+['CSS • cores, celular e layout','CSS controla a aparência. Se o texto sair da tela, procure largura fixa em px. Teste max-width: 100% em imagens e confira a prévia em 320 px.'],
+['JavaScript • frontend e botões','Um link com href já abre o WhatsApp. JavaScript serve para comportamentos como alternar um menu. Teste cada botão no celular e confira o destinatário antes de enviar.'],
+['Backend • formulário, login e API','O site exportado é estático. Para armazenar pedidos, planeje um serviço que receba e valide os campos e devolva confirmação. Sem esse serviço, prefira contato direto pelo WhatsApp.'],
+['Banco de dados • SQL e segurança','Para pedidos, separe identificador, contato e status. Restrinja a leitura por usuário no servidor. Use consultas parametrizadas. Nunca coloque senhas ou tokens no HTML ou no JavaScript público.'],
+['Astro • código e build','O arquivo index.astro importa pagina.html como texto. Edite esse HTML no projeto extraído. npm run build gera a pasta dist. Se aparecer astro não encontrado, confira se executou npm install na pasta com package.json.'],
+['Cloudflare Pages • publicação e erro 404','Para envio direto, extraia o ZIP do site e envie a pasta com index.html na raiz. No Astro, envie dist após o build. Se a página inicial der 404, confira se há uma pasta extra acima do index.html.'],
+['Entrega • fiscal e revisão','Abra o Fiscal. Revise os avisos e teste links, teclado, contraste, fotos autorizadas e celular. Salve o editável separadamente. Confira o endereço publicado antes de entregar.']
+]
+addTopics();newTopics()
+function mentor(q=""){
+ show('<h2>Tutor local</h2><p>Busque por assunto ou erro. A busca usa textos cadastrados.</p><input id="ask" placeholder="Ex. Como publicar no Cloudflare?" style="width:100%"><div id="answers"></div>')
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ const run=()=>{
+ let words=norm($('#ask').value).match(/[a-z0-9]{3,}/g)||[]
+ words=words.filter(w=>!["como","para","que","uma","site","fazer","qual","meu","onde"].includes(w))
+ let rows=localTopics.map(([title,body])=>({title,body,n:words.reduce((a,w)=>a+(norm(title).includes(w)?4:norm(body).includes(w)?1:0),0)})).filter(x=>!words.length||x.n).sort((a,b)=>b.n-a.n)
+ $('#answers').innerHTML=rows.map((x,i)=>'<details '+(i?'':'open')+' style="padding:12px 0"><summary style="cursor:pointer">'+x.title+'</summary><p>'+x.body+'</p></details>').join('')||'Sem resultado. Tente HTML, CSS, banco ou 404.'
+ }
+ $('#ask').value=q;$('#ask').oninput=run;run()
+}
+function sourceView(){
+ show('<h2>Código do site</h2><button onclick="sourcePart(0)">Página completa</button><button onclick="sourcePart(1)">HTML</button><button onclick="sourcePart(2)">CSS</button><button onclick="sourcePart(3)">React</button><button onclick="sourcePart(4)">Next.js</button><button onclick="sourcePart(5)">Astro</button><button onclick="sourcePart(6)">package.json</button><button onclick="sourcePart(7)">_headers</button><p id="codeHint"></p><textarea readonly id="codeView"  style="width:100%;height:50vh;font:14px monospace"></textarea>');sourcePart(0)
+}
+function sourcePart(i){let s=generate();$('#codeHint').textContent=['' + pageData(p).slug + '.html no ZIP do site','Estrutura inserida no corpo da página','Estilos compartilhados pelas seções','Site.jsx para React','page.jsx para App Router','src/pages/' + pageData(p).slug + '.astro importa a página completa','Dependências e comandos do Astro','Regras para o pacote Pages'][i];$('#codeView').value=i<3?[projectHtml(p),s.html,s.css][i]:i<5?sendFile(i,true):i<7?astroSite()[i===5?'src/pages/'+pageData(p).slug+'.astro':'package.json']:completePages(p)._headers}
+
+function exportsMenu(){show(`<h2>Exportar</h2><p>ZIP do site, Projeto Astro, Visualizador, Entrega completa e Cloudflare Pages incluem todas as páginas. Os demais formatos abaixo usam a página ativa.</p><button onclick="dynamicPack()">Catálogo D1</button><button class="primary" onclick="launchDesk()">Cloudflare Pages</button><button onclick="astroPack()">Projeto Astro</button><button onclick="sourceView()">Código do site</button><button class=primary onclick="inspectSite()">Verificar e gerar ZIP com relatório</button><h3>Exportações diretas · sem bloqueio</h3><p>${audit().length} alerta(s) no fiscal. O arquivo editável é separado para preservar as informações do cliente.</p>
+<button onclick="sendFile(0)">HTML</button><button onclick="sendFile(1)">ZIP do site</button><button onclick="sendFile(2)">Prévia para aprovação</button>
+<h3>Entrega ao cliente</h3><button onclick="sendFile(5)">Visualizador</button><button class=primary onclick="sendFile(6)">Entrega completa</button><p>O visualizador abre sem o editor e permite baixar observações. O pacote inclui site/index.html, visualizador e instruções. Mantenha o JSON privado.</p><h3>Componentes para desenvolvimento</h3><button onclick="sendFile(3)">React</button><button onclick="sendFile(4)">Next.js</button><p>Use em um projeto já configurado. O CSS personalizado pode afetar outras páginas.</p>
+<h3>Publicação manual</h3><p>Para hospedagem estática, extraia o ZIP e envie o index.html à raiz do serviço escolhido. Uma opção para avaliar é <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>. Confira as condições de uso e o acesso público antes de publicar. O aplicativo não envia arquivos.</p>`)}
+function sendFile(n,readOnly=false){
+let s=generate(),jsx='import React from "react";\n'+(n===4?'export const metadata = '+JSON.stringify({title:p.seo||p.name,description:p.description})+';\n':'')+'export default function Site(){return React.createElement("div",{lang:"pt-BR"},React.createElement("style",null,'+JSON.stringify(s.css)+'),React.createElement("div",{dangerouslySetInnerHTML:{__html:'+JSON.stringify(s.html)+'}}));}\n'
+if(readOnly)return jsx
+if(n===5)download('visualizador.html',viewer(s.full))
+else if(n===6)download('entrega-cliente.zip',zip({...deliverySite(),'visualizador.html':viewer(s.full),'LEIA-ME.txt':'Abra visualizador.html para conferir os tamanhos e baixar observações. Para publicar, envie somente o conteúdo da pasta site para a hospedagem. O arquivo site/index.html também abre localmente. Teste contatos e links com internet. Guarde uma cópia deste pacote.'}))
+else if(n===1)download('site.zip',zip(multiFiles(p)))
+else if(n===2)download('aprovacao.html',s.full.replace('<body>','<body><aside style="background:#171820;color:white;padding:12px;text-align:center;font:14px Arial">Prévia para aprovação • Confira textos, fotos e contatos</aside>'))
+else if(n===0)download('index.html',s.full)
+else download(n===3?'Site.jsx':'page.jsx',jsx)
+modal.close()}
+async function start(){
+try{
+ let rows=await api('itens'),last=rows.find(x=>x.kind==='Projeto')
+ if(last){p=normalize(last.data);p.id=last.id;versions.set(last.id,last.rev);notify('Salvo neste PC')}else await persist()
+ draw();$('main').inert=false
+}catch{notify('Abra pelo MirandaARQ.exe');show('<h2>Conexão local indisponível</h2><p>Inicie o MirandaARQ.exe e use a aba aberta pelo aplicativo.</p>')}
+}
+start()
+</script></html>
