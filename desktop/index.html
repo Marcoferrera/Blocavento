@@ -1,18 +1,19 @@
-<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MirandaARQ Studio 2.1 RC3</title>
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MirandaARQ Studio 2.2.0-rc.1</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#121417;color:#f0f2f6;font:14px/1.45 'Segoe UI',sans-serif;color-scheme:dark}button,input,textarea,select{color:inherit;background:#202329;border:1px solid #363940;border-radius:7px;padding:8px 10px;font:inherit;min-width:0}button,summary,select{cursor:pointer}button:hover,.active,button:focus-visible{background:#313047;border-color:#ad9cff;color:#e1dbff}button:disabled{opacity:.4}button.primary{background:#beafff;color:#15122b;font-weight:650}header,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:12px 16px;border-bottom:1px solid #2b2e35}header b{font-size:19px;letter-spacing:-.7px;margin-right:12px}header b:before{content:'◩';color:#bcafff;margin-right:8px}small{margin-right:auto;color:#9fdcc4}main{display:grid;grid-template-columns:232px minmax(300px,1fr) 290px;height:calc(100dvh - 65px)}aside{overflow:auto;padding:15px;scrollbar-width:thin}article{background:radial-gradient(#36383f 1px,transparent 1px) 0 0/16px 16px,#1b1d22;overflow:auto;padding:0 14px 14px}nav{justify-content:center;padding:12px 0}iframe{border:0;display:block;margin:auto;background:white;border-radius:8px;height:calc(100dvh - 155px);width:100%}h3{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#a7abba;margin:18px 0 8px}label{display:block;font-size:13px;color:#bcbfce;margin:8px 0}input,select,textarea{display:block;width:100%;color:#f1effa;margin:3px 0}textarea{resize:vertical}input[type=color]{height:35px;padding:4px}aside>button,#layers button,details>button{width:100%;margin:3px 0}#layers button{text-align:left;cursor:grab}#layers span{color:#b4a5f8;margin-right:8px;font-size:12px}p{color:#bac0cb;font-size:13px}details{border-top:1px solid #32353b;padding:12px 0}summary{color:#c9bdff;font-weight:600}dialog{width:540px;max-height:85vh;border:1px solid #434550;border-radius:14px;padding:22px;background:#17191f;color:white;overflow-wrap:anywhere}dialog::backdrop{background:#000a}dialog h2{margin:0 0 10px}dialog button{margin:3px}dialog .close{float:right}#report{font-size:13px}.warn{color:#ffcc99}.pass{color:#9fe1c7}#guide{background:#262338;padding:10px;border-radius:8px}#guide:empty{display:none}.row label{flex:1}a{color:#d0bfff}@media(max-width:990px){main{grid-template-columns:190px 1fr 235px}aside{padding:8px}header{font-size:12px}}@media(max-width:740px){main{display:flex;flex-direction:column;height:auto}aside{overflow:visible}article{order:-1}iframe{height:48vh}header{padding:8px}}
+*{box-sizing:border-box}body{margin:0;background:#121417;color:#f0f2f6;font:14px/1.45 'Segoe UI',sans-serif;color-scheme:dark}button,input,textarea,select{color:inherit;background:#202329;border:1px solid #363940;border-radius:7px;padding:8px 10px;font:inherit;min-width:0}button,summary,select{cursor:pointer}button:hover,.active,button:focus-visible{background:#313047;border-color:#ad9cff;color:#e1dbff}button:disabled{opacity:.4}button.primary{background:#beafff;color:#15122b;font-weight:650}header,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:12px 16px;border-bottom:1px solid #2b2e35}header b{font-size:19px;letter-spacing:-.7px;margin-right:12px}small{margin-right:auto;color:#9fdcc4}main{display:grid;grid-template-columns:232px minmax(300px,1fr) 290px;height:calc(100dvh - 65px)}aside{overflow:auto;padding:15px;scrollbar-width:thin}article{background:radial-gradient(#36383f 1px,transparent 1px) 0 0/16px 16px,#1b1d22;overflow:auto;padding:0 14px 14px}nav{justify-content:center;padding:12px 0}iframe{border:0;display:block;margin:auto;background:white;border-radius:8px;height:calc(100dvh - 155px);width:100%}h3{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#a7abba;margin:18px 0 8px}label{display:block;font-size:13px;color:#bcbfce;margin:8px 0}input,select,textarea{display:block;width:100%;color:#f1effa;margin:3px 0}textarea{resize:vertical}input[type=color]{height:35px;padding:4px}aside>button,#layers button,details>button{width:100%;margin:3px 0}#layers button{text-align:left;cursor:grab}#layers span{color:#b4a5f8;margin-right:8px;font-size:12px}p{color:#bac0cb;font-size:13px}details{border-top:1px solid #32353b;padding:12px 0}summary{color:#c9bdff;font-weight:600}dialog{width:540px;max-height:85vh;border:1px solid #434550;border-radius:14px;padding:22px;background:#17191f;color:white;overflow-wrap:anywhere}dialog::backdrop{background:#000a}dialog h2{margin:0 0 10px}dialog button{margin:3px}dialog .close{float:right}#report{font-size:13px}.warn{color:#ffcc99}.pass{color:#9fe1c7}#guide{background:#262338;padding:10px;border-radius:8px}#guide:empty{display:none}.row label{flex:1}a{color:#d0bfff}@media(max-width:990px){main{grid-template-columns:190px 1fr 235px}aside{padding:8px}header{font-size:12px}}@media(max-width:740px){main{display:flex;flex-direction:column;height:auto}aside{overflow:visible}article{order:-1}iframe{height:48vh}header{padding:8px}}
 #course:not([hidden]){display:grid;grid-template-columns:212px 1fr 270px;gap:20px;align-items:center;padding:14px 18px;border-block:1px solid #51496b;background:linear-gradient(110deg,#272238,#1c1c27);font-size:13px}#course strong{font-size:11px;color:#cabcff;letter-spacing:.07em}#course b{font-size:17px}#course select{margin:8px 0}#course p{margin:4px 0;color:#eeeaf7}#course .hint{color:#beb5dc}#course progress{width:100%;accent-color:#ac9aff}#course .row{margin-top:6px}#course button{padding:7px 9px}#condition{font-size:12px}.spot{outline:2px solid #b5a2ff;outline-offset:2px;scroll-margin:10px}
 @media(min-width:741px){main{height:calc(100dvh - var(--top,65px));min-height:370px}iframe{height:max(296px,calc(100dvh - var(--top,65px) - 84px))}}
 @media(max-width:970px){#course:not([hidden]){grid-template-columns:1fr;gap:6px}}
 header b{color:#72edca}button.primary{background:#305cd5;color:white}#message{overflow-wrap:anywhere}.finding{border-top:1px solid #40485a;padding:12px 0}.finding small,#message strong{color:#72edca}#message form label{display:block;margin:12px 0}
 @media(max-width:740px){body{min-width:0;overflow:auto}header{position:static;flex-wrap:wrap}main{display:flex;flex-direction:column;height:auto}main>*{min-width:0;width:100%;box-sizing:border-box}aside{max-height:none;overflow:visible}nav{flex-wrap:wrap}dialog{max-width:94vw;box-sizing:border-box}button,input,select{min-height:44px}article{overflow:auto}}
 #pageBar{display:grid;gap:6px;padding:0 0 12px;margin-bottom:10px;border-bottom:1px solid #383c48}#pageBar>*{width:100%;margin:0}#pageBar button:first-child{font-weight:bold;text-align:left;color:#adfbe4;background:#192f30;border-color:#396661}#pageBar select{font-weight:600}#pageBar button:hover{border-color:#adfbe4}#message .finding{overflow-wrap:anywhere}#message button{margin:3px 2px}
+header{flex-wrap:wrap;gap:5px;padding:7px 12px}header button{padding:8px}#vaultLabel{max-width:135px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gate{width:min(440px,95vw);border:1px solid #434952;padding:30px;background:linear-gradient(150deg,#202833,#13161c)}#gate::backdrop{background:radial-gradient(ellipse at 45% 5%,#293445,#0c0e13 75%)}#gate button{margin:4px 0}#gate h2{font-size:24px;margin:16px 0}#gate input,#gate select{padding:12px}#gate p,.soft{color:#bfc9d6;line-height:1.5}.pairs{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.spot{outline:3px solid #69baff!important;outline-offset:3px;box-shadow:0 0 0 7px #438ffc44!important;scroll-margin:16px}#hint22{position:fixed;pointer-events:none;z-index:99;padding:7px 10px;max-width:270px;color:white;background:#174992;border-radius:6px;font-size:13px}#message details{padding:12px 0;line-height:1.5}#message summary{cursor:pointer}#message p{line-height:1.5}button:focus-visible{outline:3px solid #65baff}#message textarea{min-height:74px}
 </style>
-<header><b>MirandaARQ <i style="font:12px Segoe UI;color:#b6a7ff">STUDIO</i></b><small id="state">Abrindo…</small>
-<button onclick="library()">Projetos</button><button onclick="pick.click()">Importar</button><input id="pick" type=file accept=".html,.htm,.json" hidden style="display:none">
+<header inert><img src="/favicon.ico" width="38" height="38" alt="MirandaARQ"><b id="vaultLabel">ARQ STUDIO</b><small id="state">Abrindo…</small>
+<button onclick="library()">Projetos</button><button onclick="pick.click()">Importar</button><input id="pick" type=file accept=".html,.htm,.json,.arq" hidden style="display:none">
 <button onclick="undo(-1)" title="Desfazer" id="prev">↶</button><button onclick="undo(1)" title="Refazer" id="next">↷</button>
-<button class="active" onclick="guide()">Tutorial</button><button onclick="mentor()">Dúvidas</button><button onclick="review()">Fiscal</button><button onclick="download('projeto.bv.json',JSON.stringify(p))">Salvar editável</button><button class=primary onclick="exportsMenu()">Exportar ↗</button><button onclick="settings()">Dados</button><button onclick="stopApp()">Encerrar</button></header><section hidden id=course></section>
-<main inert><aside><div id="pageBar"></div><button class=primary onclick="studio()">＋ Projeto web</button><button onclick="inspectSite()">Tutor · Verificar entrega</button><button onclick="sourceBlock()">Código do bloco</button><button onclick="launchDesk()" style="background:#22443e;color:#adfbe4">Entrega e publicação</button><div id=guideBox></div><label>Nome do projeto<input id=brand onchange="set('name',this.value,true)"></label>
+<button id="book" onclick="notebook()">Caderno</button><button class="active" onclick="guide()">Tutorial</button><button onclick="mentor()">Dúvidas</button><button onclick="review()">Fiscal</button><button onclick="protectCopy(false)">Salvar editável</button><button class=primary onclick="exportsMenu()">Exportar ↗</button><button onclick="settings()">Dados</button><button onclick="lockNow(true)" title="Trocar de cliente">Bloquear</button><button onclick="stopApp()">Encerrar</button></header><section hidden id=course></section>
+<main inert><aside><div id="pageBar"></div><button class=primary onclick="studio()">＋ Projeto web</button><button onclick="inspectSite()">Tutor · Verificar entrega</button><button onclick="sourceBlock()">Código do bloco</button><button onclick="launchDesk()" style="background:#22443e;color:#adfbe4">Entrega e publicação</button><div id=guideBox></div><label>Nome do projeto • público<input id=brand onchange="set('name',this.value,true)"></label>
 <button onclick="library('Modelo')">Modelos e versões</button>
 <h3>Estrutura</h3><div id=layers></div><select aria-label="Adicionar seção" id=add onchange="insert(make(this.value))"></select>
 <button onclick="library('Bloco')">Meus componentes</button>
@@ -74,11 +75,11 @@ if(a.photo&&!/^data:image\/webp;base64,[a-zA-Z0-9+/=]+$/.test(a.photo))throw Err
 if(o.version===1){a.art=false;a.layout=b.center?1:0}
 if(![a.layout,a.motion,a.pad].every(Number.isInteger)||!layouts[a.layout]||!motions[a.motion]||a.pad<1||a.pad>16||!icons.includes(a.icon))throw Error()
 return a})
-readSheets(o,r);return r}
+readSheets(o,r);r.approvedPhone=typeof o.approvedPhone==='string'?o.approvedPhone:'';r.book=cleanBook(o.book);return r}
 let p=fresh(),at=0,past=[],future=[],db,records=[],revision=0
 const current=()=>p.blocks[at]
 function commit(fn,partial=false){past.push([p,at]);if(past.length>50)past.shift();future=[];p={...p,checked:[],blocks:p.blocks.map(b=>({...b}))};fn();draw(partial);persist()}
-function undo(d){let [a,b]=d<0?[past,future]:[future,past];if(a.length){b.push([p,at]);[p,at]=a.pop();draw();persist()}}
+function undo(d){let [a,b]=d<0?[past,future]:[future,past];if(a.length){b.push([p,at]);const book=p.book;[p,at]=a.pop();p={...p,book};draw();persist()}}
 function set(k,v,global=false){commit(()=>{(global?p:current())[k]=v},typeof v==='string'&&!['photo','font','icon'].includes(k))}
 function insert(b){commit(()=>p.blocks.splice(++at,0,{...b}))}
 function move(i,j){commit(()=>{p.blocks.splice(j,0,p.blocks.splice(i,1)[0]);at=j})}
@@ -88,7 +89,8 @@ function notify(t){$('#state').textContent=t}
 function show(html){$('#message').innerHTML=html;if(!modal.open)modal.showModal()}
 let queue=Promise.resolve(),pending=0,failed=false,versions=new Map()
 async function api(path,obj={}){
- const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Blocavento':'__KEY__'},body:JSON.stringify(obj)})
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Miranda':launchKey,'X-Session':session},body:JSON.stringify(obj)})
+ if(r.status===401){location.reload();throw Error('Bloqueado')}
  if(!r.ok)throw Error(r.status===409?'Outra aba alterou o projeto. Salve o editável.':r.status===413?'Arquivo acima de 128 MB.':'Servidor indisponível. Salve o editável.')
  return r.json()
 }
@@ -106,10 +108,9 @@ function put(row){
 window.addEventListener('beforeunload',e=>{if(pending||failed){e.preventDefault();e.returnValue=true}})
 async function settings(){
  await queue
- show(`<h2>Dados locais</h2><p>Os projetos ficam em Dados/blocavento.sqlite3 junto do programa. Guarde uma cópia fora dessa pasta.</p>
- <button class=primary onclick="backupAll()">Baixar backup completo</button>
- <label>Restaurar backup como cópias<input id=backupInput type=file accept=".json" onchange="recover(this.files[0])"></label>
- <p>Inclui projetos, fotos, clientes, modelos, versões manuais e componentes. Para abrir um projeto individual da versão 1.0, use Importar.</p>
+ show(`<h2>Dados locais</h2><p>Um cofre por cliente. A senha e o perfil do Windows protegem os dados locais. Guarde uma cópia .arq fora do computador.</p>
+ <button class=primary onclick="protectCopy(true)">Backup deste cofre</button>
+ <p>Use Importar para restaurar cópias. Inclui projetos, modelos, versões manuais e componentes. Exclui histórico automático e progresso do tutorial.</p>
  <h3>Recuperação do projeto atual</h3><div id=historyList>Carregando…</div>`)
  try{
  let h=await api('historico',{id:p.id})
@@ -117,43 +118,22 @@ async function settings(){
  $('#historyList').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>switchTo(normalize(h[i])))
  }catch(e){notify(e.message)}
 }
-async function backupAll(){
- try{await queue;if(failed)throw Error('Resolva o erro de gravação antes do backup.')
- let rows=await api('itens')
- download('MirandaARQ-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'BV2',rows}))
- }catch(e){alert(e.message)}
-}
-async function recover(file){
- if(!file)return
- try{
- let v=JSON.parse(await file.text())
- if(v.format!=='BV2'||!Array.isArray(v.rows)||!v.rows.length)throw Error('Backup inválido.')
- let rows=v.rows.reverse().map(x=>{
- if(!['Modelo','Versão','Projeto','Bloco'].includes(x.kind))throw Error('Tipo inválido.')
- let data=normalize(x.data)
- return {id:data.id,kind:x.kind,data}})
- if(!confirm('Adicionar '+rows.length+' cópias sem substituir os dados existentes?'))return
- await queue
- for(const row of rows)await api('restaurar',[row])
- await library()
- }catch(e){alert('Não foi possível concluir. Confira as cópias já importadas. '+e.message)}
-}
 async function stopApp(){
  if(!confirm('Encerrar o MirandaARQ neste computador? Todas as abas perderão a conexão.'))return
  await queue
- if(failed){alert('Salve uma cópia editável antes de fechar.');return}
+ if(failed&&!confirm('Há alterações sem salvar. Volte e salve o .arq ou confirme para sair sem elas.'))return
  try{await courseQueue;await api('encerrar');document.body.innerHTML='<main style="display:block;padding:10%"><h1>MirandaARQ encerrado</h1><p>Pode fechar esta aba. Para voltar, abra MirandaARQ.exe.</p></main>'}catch(e){notify(e.message)}
 }
 async function persist(kind='Projeto'){
 let token=++revision
 try{notify('Salvando…');await put({id:kind==='Projeto'?p.id:id(),kind,date:Date.now(),data:kind==='Bloco'?{...p,blocks:[current()]}:p});if(token===revision)notify(kind==='Projeto'?'Salvo neste PC':kind+' salvo')}
 catch(e){notify(e.message)}}
-function switchTo(o){if(failed){alert("Salve o editável e recarregue antes de trocar de projeto.");return}closeLesson();at=0;past=[];future=[];p=o;modal.close();draw();persist()}
+function switchTo(o){if(failed){alert("Salve o editável e recarregue antes de trocar de projeto.");return}closeLesson();at=0;past=[];future=[];p=o;records=[];modal.close();$('#message').replaceChildren();draw();persist()}
 async function library(kind='Projeto'){
 try{await queue;records=await api('itens')}catch(e){notify(e.message);return}
 show('<h2>Biblioteca</h2>'+['Projeto','Modelo','Versão','Bloco'].map(k=>`<button class="${kind===k?'active':''}" onclick="this.closest('dialog').inert=true;library('${k}').finally(()=>modal.inert=false)">${k}s</button>`.replace('Versãos','Versões')).join('')+
 (kind==='Projeto'?'<h3>Novo projeto</h3>'+['Em branco','Arquitetura','Portfólio','Gastronomia','Música','Serviços locais'].map((n,i)=>`<button onclick="switchTo(starter(${i}))">${n}</button>`).join(''):`<p><button class=primary onclick="modal.inert=true;persist('${kind}').then(()=>library('${kind}')).finally(()=>modal.inert=false)">Guardar ${kind==='Bloco'?'seção selecionada':'projeto atual'}</button></p>`)+
-'<h3>Salvos neste computador</h3>'+records.map((r,i)=>r.kind!==kind?'':`<p><button onclick="restore(${i})">${E(kind==='Bloco'?r.data.blocks[0].title:r.data.name||'Sem nome')}</button> ${E(r.data.client)} · ${new Date(r.date).toLocaleString('pt-BR')} ${kind==='Projeto'?'<button onclick="restore('+i+',true)">Duplicar</button>':''}</p>`).join('')+'<p>Guarde um arquivo editável antes de trocar de computador ou mover a pasta Dados. Modelos e versões abrem como novos projetos.</p>')}
+'<h3>Salvos neste cofre</h3>'+records.map((r,i)=>r.kind!==kind?'':`<p><button onclick="restore(${i})">${E(kind==='Bloco'?r.data.blocks[0].title:r.data.name||'Sem nome')}</button> ${E(r.data.client)} · ${new Date(r.date).toLocaleString('pt-BR')} ${kind==='Projeto'?'<button onclick="restore('+i+',true)" >Duplicar</button><button onclick="designOnly('+i+')">Só design</button><button onclick="designOnly('+i+',true)">Levar design</button>':''}</p>`).join('')+'<p>Duplicar mantém o conteúdo. Só design cria uma cópia neutra. Levar design gera um JSON neutro para importar em outro cofre. Modelos e versões abrem como novos projetos.</p>')}
 function restore(i,copy=false){let r=records[i],o=normalize(r.data);if(!copy&&r.id!==p.id)versions.set(r.id,r.rev);if(r.kind==='Bloco'){insert(o.blocks[0]);modal.close();return}if(r.kind==='Projeto'&&!copy)o.id=r.id;if(copy)o.name+=' (cópia)';switchTo(o)}
 const url=s=>/^(https?:\/\/[^\s<>"']+|mailto:[^\s<>"']+|tel:\+?[0-9-]+)$/i.test(s)?s:''
 const phone=b=>b.phone.replace(/\D/g,''),validPhone=b=>/^[1-9]\d{9,14}$/.test(phone(b))
@@ -230,12 +210,12 @@ const lessons=[
 ['Revisão','Confira em telas diferentes','Alterne entre 320 px, Celular, Tablet e Desktop. Role até o fim em cada tamanho. Procure palavras cortadas, imagens deformadas e botões difíceis de tocar.','Clique em Ajustar para voltar à largura disponível. A moldura do editor pode ter rolagem quando a prévia é maior que o seu monitor.',null,'nav'],
 ['Revisão','Use o fiscal','Abra o Fiscal. Leia os avisos e clique no número da seção para corrigi-la. Repita a análise depois de editar. Baixar relatório guarda uma lista para sua revisão.','Verifique também se o conteúdo é verdadeiro, se a navegação por Tab funciona e se as imagens podem ser publicadas.',null,null,null,'Fiscal',()=>review()],
 ['Revisão','Guarde uma versão','Em Modelos e versões, clique em Versões e Guardar projeto atual. Isso cria um ponto de retorno antes da aprovação. Em Modelos você pode guardar a estrutura para outro cliente.','Meus componentes permite reaproveitar apenas a seção selecionada. Retire fotos e dados do cliente ao reutilizar conteúdo.',null,null,null,'Abrir versões',()=>library('Versão')],
-['Entrega','Salve o arquivo editável','Clique em Salvar editável. Guarde o JSON na pasta privada. Com Importar você pode retomar a edição em outra instalação. Dados permite fazer um backup geral.','O JSON inclui dados do cliente. Mantenha-o separado dos arquivos de publicação.',null,null,null,'Salvar editável',()=>download('projeto.bv.json',JSON.stringify(p))],
+['Entrega','Salve o arquivo editável','Clique em Salvar editável. Guarde o .arq na pasta privada. Com Importar você pode retomar a edição em outra instalação. Dados permite fazer um backup geral.','O arquivo .arq inclui dados do cliente. Mantenha-o separado dos arquivos de publicação.',null,null,null,'Salvar editável',()=>protectCopy(false)],
 ['Entrega','Teste o site real','Baixe index.html e abra o arquivo com dois cliques. Teste os links e confira o número do WhatsApp antes de enviar qualquer mensagem. O botão precisa de internet para abrir a conversa.','Confira o nome da empresa, a região, a ortografia e cada foto. O HTML salvo é uma cópia da versão atual.',null,null,null,'Baixar HTML',()=>sendFile(0)],
 ['Entrega','Peça aprovação','Gere o visualizador e abra o HTML no navegador. Teste as larguras e baixe uma cópia para o cliente. Ele pode anotar pedidos de ajuste e devolver um TXT.','O visualizador contém o site completo. Compartilhe somente se autorizado. As notas ficam na aba até serem baixadas.',null,null,null,'Gerar visualizador',()=>sendFile(5)],
-['Entrega','Aplique as correções','Volte ao projeto, confira os pedidos de ajuste e edite as seções. Rode o Fiscal novamente, salve outro JSON e gere uma nova prévia. Peça confirmação da versão final.','Arquivos baixados antes das mudanças não se atualizam. Combine por escrito o que foi aprovado e o que falta.'],
-['Entrega','Monte o pacote do cliente','Baixe a entrega e extraia o ZIP. Abra site/index.html e confira a versão final. O pacote inclui instruções e visualizador. Para hospedagem use somente o conteúdo da pasta site.','O ZIP do site é a alternativa com apenas index.html. React e Next.js são componentes para projetos de programação já configurados.',null,null,null,'Baixar entrega',()=>sendFile(6)],
-['Publicação','Publique se autorizado','Esta etapa é opcional. Com internet e autorização, entre na conta de hospedagem do responsável. No Netlify Drop, arraste somente a pasta site contendo index.html. O envio torna a página pública.','Confira condições e limites do provedor. Nunca envie a pasta Dados, o backup ou o projeto JSON. Se o cliente publicar, entregue o ZIP e pule esta etapa.'],
+['Entrega','Aplique as correções','Volte ao projeto, confira os pedidos de ajuste e edite as seções. Rode o Fiscal novamente, salve outro .arq e gere uma nova prévia. Peça confirmação da versão final.','Arquivos baixados antes das mudanças não se atualizam. Combine por escrito o que foi aprovado e o que falta.'],
+['Entrega','Monte o pacote do cliente','Baixe a entrega e extraia o ZIP. Abra site/index.html e confira a versão final. O pacote inclui instruções e visualizador. Para hospedagem use somente o conteúdo da pasta site.','O ZIP do site contém as páginas HTML. React e Next.js são componentes para projetos de programação já configurados.',null,null,null,'Baixar entrega',()=>sendFile(6)],
+['Publicação','Publique se autorizado','Esta etapa é opcional. Com internet e autorização, entre na conta de hospedagem do responsável. No Netlify Drop, arraste somente a pasta site contendo index.html. O envio torna a página pública.','Confira condições e limites do provedor. Nunca envie a pasta Dados, o backup ou o projeto editável. Se o cliente publicar, entregue o ZIP e pule esta etapa.'],
 ['Publicação','Valide e entregue','Abra o endereço público no celular e no computador. Confira fotos, WhatsApp, títulos e leitura. Entregue o link e o pacote aprovado. Registre a data, o responsável pela hospedagem e como solicitar mudanças.','Sem publicação, faça a conferência com o HTML local e informe ao cliente que falta hospedar. Guarde o backup privado.',null,null,null,'Abrir Dados',()=>settings()]
 ]
 const hasText=t=>p.blocks.some(b=>b.type===t&&b.title.trim()&&b.body.trim()&&b.body!==groups[t][1])
@@ -247,12 +227,14 @@ function persistLesson(){
  courseQueue=courseQueue.then(()=>api('curso',data)).catch(()=>notify('Progresso do tutorial não salvo'))
 }
 function closeLesson(){
+ markTarget(null)
  course=null;$('#course').hidden=true
  document.querySelectorAll('.spot').forEach(el=>el.classList.remove('spot'))
  fit()
 }
 function fit(){if(!$("header")||!$("#course"))return;document.documentElement.style.setProperty('--top',($('header').offsetHeight+$('#course').offsetHeight)+'px')}
 new ResizeObserver(fit).observe($('#course'))
+new ResizeObserver(fit).observe($('header'))
 new ResizeObserver(fit).observe($('header'))
 async function guide(){
  await courseQueue
@@ -265,18 +247,13 @@ async function guide(){
  let o=starter(0);o.name='Treino';o.client='Meu primeiro site';switchTo(o);course={i:0,done:[]};renderLesson();persistLesson()}
 }
 function goLesson(i,done=false){
+ if(done&&course.i===0&&!bookReady())return notebook()
  if(done&&!course.done.includes(course.i))course.done.push(course.i)
  if(i>=lessons.length){
  persistLesson()
  let missing=lessons.map((l,j)=>course.done.includes(j)?'':'<button onclick="modal.close();goLesson('+j+')">'+(j+1)+' · '+l[1]+'</button>').join('')
  show('<h2>'+course.done.length+' de '+lessons.length+' etapas marcadas</h2><p>'+(missing?'Retome o que ficou pendente ou encerre o treino.':'Percurso concluído. Confira se você guardou o editável e testou a entrega.')+'</p>'+missing+'<p>As marcações são suas. A aprovação e a publicação dependem de você.</p><button onclick="modal.close();closeLesson()">Encerrar tutorial</button>');return}
  course.i=i;persistLesson();renderLesson()
-}
-function markTarget(el){
- document.querySelectorAll('.spot').forEach(a=>a.classList.remove('spot'))
- if(!el)return
- let detail=el.closest('details');if(detail)detail.open=true
- el.classList.add('spot');el.scrollIntoView({block:'nearest',inline:'nearest'})
 }
 function lessonAction(){
  let [,,, ,type,selector,,label,run]=lessons[course.i]
@@ -301,7 +278,7 @@ function lessonCheck(highlight=false){
 function renderLesson(){
  const {i,done}=course,[phase,title,body,example]=lessons[i]
  const panel=$('#course');panel.hidden=false
- panel.innerHTML=`<div><strong>MEU PRIMEIRO SITE · ${i+1}/${lessons.length}</strong><select aria-label="Ir para a etapa" onchange="goLesson(+this.value)">${lessons.map((l,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+(done.includes(j)?'✓ ':'')+(j+1)+' · '+l[1]+'</option>').join('')}</select><progress value="${done.length}" max="${lessons.length}"></progress><small>${done.length} concluídas • ${phase}</small></div><div><b>${title}</b><p>${body}</p><p class=hint>${example}${i===24?' <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Abrir Netlify Drop</a>':''}</p></div><div><span id=condition></span><div class=row><button id=lessonAction onclick="lessonAction()"></button><button id=done class=primary onclick="goLesson(${i+1},true)">Feito ✓</button></div><div class=row><button onclick="goLesson(${i-1})" ${i?'':'disabled'}>Voltar</button><button id=skip onclick="goLesson(${i+1})">${i===lessons.length-1?'Resumo':'Pular'}</button><button onclick="closeLesson()">Pausar</button></div></div>`
+ panel.innerHTML=`<div><strong>MEU PRIMEIRO SITE · ${i+1}/${lessons.length}</strong><select aria-label="Ir para a etapa" onchange="goLesson(+this.value)">${lessons.map((l,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+(done.includes(j)?'✓ ':'')+(j+1)+' · '+l[1]+'</option>').join('')}</select><progress value="${done.length}" max="${lessons.length}"></progress><small>${done.length} concluídas • ${phase}</small></div><div><b>${title}</b> <small>· ${place(i)}</small><p>${body}</p><p class=hint>${example}${i===24?' <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Abrir Netlify Drop</a>':''}</p></div><div><span role=status id=condition></span><div class=row><button id=lessonAction onclick="lessonAction()"></button><button id=done class=primary onclick="goLesson(${i+1},true)">Feito ✓</button></div><div class=row><button onclick="goLesson(${i-1})" ${i?'':'disabled'}>Voltar</button><button id=skip onclick="goLesson(${i+1})">${i===lessons.length-1?'Resumo':'Pular'}</button><button onclick="closeLesson()">Pausar</button></div></div>`
  markTarget(null);lessonCheck(true);fit()
 }
 function viewer(full){
@@ -320,12 +297,19 @@ function notesFile(){let a=document.createElement('a');a.download='ajustes.txt';
 $('#pick').onchange=async e=>{
 let f=e.target.files[0];if(!f)return
 try{let text=await f.text()
-if(/\.json$/i.test(f.name))switchTo(normalize(JSON.parse(text)))
+if(/\.arq$/i.test(f.name))return readCopy(text)
+if(/\.json$/i.test(f.name)){
+ let imported=JSON.parse(text)
+ if(imported.format==='BV2'&&Array.isArray(imported.rows)){
+  records=imported.rows.map(r=>({kind:r.kind,data:normalize(r.data)}))
+  show('<h2>Backup antigo</h2><p>Selecione um único projeto deste cliente. O arquivo original permanece sem alterações.</p>'+records.map((r,i)=>'<button onclick="switchTo(records['+i+'].data)">'+E(r.kind)+' · '+E(r.data.name)+'</button>').join(''))
+ }else switchTo(normalize(imported))
+}
 else{let doc=parse(text),o=starter(0),nodes=[...doc.querySelectorAll('section,footer,article')].filter(n=>!n.querySelector('section,footer,article'))
 o.name=doc.querySelector('title')?.textContent||f.name;o.blocks=(nodes.length?nodes:[doc]).map((n,i)=>{let b=make(i===0?'Capa':n.localName==='footer'?'Rodapé':'Sobre');b.art=false;b.title=n.querySelector('h1,h2,h3,summary')?.textContent||o.name;b.body=Array.from(n.querySelectorAll('p,li,blockquote'),v=>v.textContent.trim()).join('\n')||n.textContent.trim();let a=n.querySelector('a[href]');if(a&&url(a.getAttribute('href'))){b.link=a.getAttribute('href');b.button=a.textContent}return b})
-switchTo(o);show('<h2>Conteúdo importado</h2><p>Confira títulos, parágrafos e o primeiro link por seção. Imagens, estilos, scripts e interações do HTML original não foram importados. Para fidelidade completa, abra o JSON editável.</p>')}}
+switchTo(o);show('<h2>Conteúdo importado</h2><p>Confira títulos, parágrafos e o primeiro link por seção. Imagens, estilos, scripts e interações do HTML original não foram importados. Para fidelidade completa, importe o .arq.</p>')}}
 catch{alert('Arquivo inválido ou incompatível.')}e.target.value=''}
-function download(name,data){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function saveFile(name,data){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 // ZIP sem compressão, com CRC-32 por arquivo.
 function zip(files){
 let data=[],directory=[],offset=0,encoder=new TextEncoder()
@@ -360,17 +344,6 @@ var localTopics=[
 ['Entrega • fiscal e revisão','Abra o Fiscal. Revise os avisos e teste links, teclado, contraste, fotos autorizadas e celular. Salve o editável separadamente. Confira o endereço publicado antes de entregar.']
 ]
 addTopics();newTopics()
-function mentor(q=""){
- show('<h2>Tutor local</h2><p>Busque por assunto ou erro. A busca usa textos cadastrados.</p><input id="ask" placeholder="Ex. Como publicar no Cloudflare?" style="width:100%"><div id="answers"></div>')
- const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
- const run=()=>{
- let words=norm($('#ask').value).match(/[a-z0-9]{3,}/g)||[]
- words=words.filter(w=>!["como","para","que","uma","site","fazer","qual","meu","onde"].includes(w))
- let rows=localTopics.map(([title,body])=>({title,body,n:words.reduce((a,w)=>a+(norm(title).includes(w)?4:norm(body).includes(w)?1:0),0)})).filter(x=>!words.length||x.n).sort((a,b)=>b.n-a.n)
- $('#answers').innerHTML=rows.map((x,i)=>'<details '+(i?'':'open')+' style="padding:12px 0"><summary style="cursor:pointer">'+x.title+'</summary><p>'+x.body+'</p></details>').join('')||'Sem resultado. Tente HTML, CSS, banco ou 404.'
- }
- $('#ask').value=q;$('#ask').oninput=run;run()
-}
 function sourceView(){
  show('<h2>Código do site</h2><button onclick="sourcePart(0)">Página completa</button><button onclick="sourcePart(1)">HTML</button><button onclick="sourcePart(2)">CSS</button><button onclick="sourcePart(3)">React</button><button onclick="sourcePart(4)">Next.js</button><button onclick="sourcePart(5)">Astro</button><button onclick="sourcePart(6)">package.json</button><button onclick="sourcePart(7)">_headers</button><p id="codeHint"></p><textarea readonly id="codeView"  style="width:100%;height:50vh;font:14px monospace"></textarea>');sourcePart(0)
 }
@@ -378,7 +351,7 @@ function sourcePart(i){let s=generate();$('#codeHint').textContent=['' + pageDat
 
 function exportsMenu(){show(`<h2>Exportar</h2><p>ZIP do site, Projeto Astro, Visualizador, Entrega completa e Cloudflare Pages incluem todas as páginas. Os demais formatos abaixo usam a página ativa.</p><button onclick="dynamicPack()">Catálogo D1</button><button class="primary" onclick="launchDesk()">Cloudflare Pages</button><button onclick="astroPack()">Projeto Astro</button><button onclick="sourceView()">Código do site</button><button class=primary onclick="inspectSite()">Verificar e gerar ZIP com relatório</button><h3>Exportações diretas · sem bloqueio</h3><p>${audit().length} alerta(s) no fiscal. O arquivo editável é separado para preservar as informações do cliente.</p>
 <button onclick="sendFile(0)">HTML</button><button onclick="sendFile(1)">ZIP do site</button><button onclick="sendFile(2)">Prévia para aprovação</button>
-<h3>Entrega ao cliente</h3><button onclick="sendFile(5)">Visualizador</button><button class=primary onclick="sendFile(6)">Entrega completa</button><p>O visualizador abre sem o editor e permite baixar observações. O pacote inclui site/index.html, visualizador e instruções. Mantenha o JSON privado.</p><h3>Componentes para desenvolvimento</h3><button onclick="sendFile(3)">React</button><button onclick="sendFile(4)">Next.js</button><p>Use em um projeto já configurado. O CSS personalizado pode afetar outras páginas.</p>
+<h3>Entrega ao cliente</h3><button onclick="sendFile(5)">Visualizador</button><button class=primary onclick="sendFile(6)">Entrega completa</button><p>O visualizador abre sem o editor e permite baixar observações. O pacote inclui site/index.html, visualizador e instruções. Mantenha o .arq privado.</p><h3>Componentes para desenvolvimento</h3><button onclick="sendFile(3)">React</button><button onclick="sendFile(4)">Next.js</button><p>Use em um projeto já configurado. O CSS personalizado pode afetar outras páginas.</p>
 <h3>Publicação manual</h3><p>Para hospedagem estática, extraia o ZIP e envie o index.html à raiz do serviço escolhido. Uma opção para avaliar é <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>. Confira as condições de uso e o acesso público antes de publicar. O aplicativo não envia arquivos.</p>`)}
 function sendFile(n,readOnly=false){
 let s=generate(),jsx='import React from "react";\n'+(n===4?'export const metadata = '+JSON.stringify({title:p.seo||p.name,description:p.description})+';\n':'')+'export default function Site(){return React.createElement("div",{lang:"pt-BR"},React.createElement("style",null,'+JSON.stringify(s.css)+'),React.createElement("div",{dangerouslySetInnerHTML:{__html:'+JSON.stringify(s.html)+'}}));}\n'
@@ -397,5 +370,5 @@ try{
  draw();$('main').inert=false
 }catch{notify('Abra pelo MirandaARQ.exe');show('<h2>Conexão local indisponível</h2><p>Inicie o MirandaARQ.exe e use a aba aberta pelo aplicativo.</p>')}
 }
-start()
+/*STUDIO22*/
 </script></html>

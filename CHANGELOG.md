@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Desktop 2.2.0-rc.1
+
+[Notas e migração](docs/RELEASE-2.2.0.md) · Cofres, caderno, tutor contextual, revisão da entrega e identidade visual.
+
 ## Desktop 2.1 RC3
 
 - Projetos com até 20 páginas, identidade compartilhada e navegação entre páginas.
