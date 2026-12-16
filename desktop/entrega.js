@@ -21,6 +21,7 @@ function publicationFiles(model){
 function validDomain(x){return typeof x==='string'&&x.length<265&&/^https:\/\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(x)}
 function destinations(model){return [...parse(generate(model).html).querySelectorAll('a')].map(a=>[a.textContent.trim(),a.getAttribute('href')||''])}
 function extraChecks(model,warn){
+ for(const name of sampleBrands(model))warn('BRAND','Revise a marca de exemplo “'+name+'” nos textos e no título de busca.')
  for(const [label,href] of destinations(model)){
  try{
  let u=new URL(href)

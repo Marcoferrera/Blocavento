@@ -34,7 +34,7 @@ class Setup {
   }
   Application.EnableVisualStyles();
   var f=new Form{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath),Text="MirandaARQ  •  Instalação",ClientSize=new Size(560,310),StartPosition=FormStartPosition.CenterScreen,MaximizeBox=false,FormBorderStyle=FormBorderStyle.FixedDialog,BackColor=Color.FromArgb(23,27,36),ForeColor=Color.White,Font=new Font("Segoe UI",10)};
-  f.Controls.Add(new Label{Text="MirandaARQ   /   Studio 2.2.0-rc.1",Font=new Font("Segoe UI",19,FontStyle.Bold),Bounds=new Rectangle(26,22,510,48)});
+  f.Controls.Add(new Label{Text="MirandaARQ   /   Studio 2.2.0-rc.2",Font=new Font("Segoe UI",19,FontStyle.Bold),Bounds=new Rectangle(26,22,510,48)});
   f.Controls.Add(new Label{Text="Editor local de sites para Windows   •   Chrome ou Edge\n\nO instalador cria um atalho no menu Iniciar. Para remover o programa, abra este instalador novamente. Projetos e perfil local serão preservados.\n\n"+dir,Bounds=new Rectangle(29,83,510,148)});
   var install=new Button{Text="Instalar ou atualizar",BackColor=Color.FromArgb(158,243,214),ForeColor=Color.Black,FlatStyle=FlatStyle.Flat,Bounds=new Rectangle(29,245,225,40)};
   var remove=new Button{Text="Remover aplicativo",FlatStyle=FlatStyle.Flat,Bounds=new Rectangle(267,245,225,40),Enabled=File.Exists(exe)};

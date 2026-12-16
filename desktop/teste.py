@@ -13,7 +13,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as w:
  else:
   appdir=Path(tmp)/'app'
   appdir.mkdir()
-  for name in ['index.html','servidor.py','cofre.py','arq.ico','studio22.js','core.js','studio.js','entrega.js','paginas.js']:
+  for name in ['index.html','servidor.py','cofre.py','arq.ico','studio22.js','guiado.js','core.js','studio.js','entrega.js','paginas.js']:
    shutil.copy(root/name,appdir)
   command=[sys.executable,str(appdir/'servidor.py')]
  def boot():
@@ -50,7 +50,9 @@ with TemporaryDirectory() as tmp, sync_playwright() as w:
    t.click('#copyForm button')
   if 'preview' in sys.argv:t.screenshot(path=str(root/'gate.png'))
   login(create=True)
-  def click(s):t.get_by_text(s,exact=True).first.click()
+  def click(s):
+   if s in ('Dados','Salvar editável','Encerrar'):t.get_by_text('Arquivo',exact=True).first.click()
+   t.get_by_text(s,exact=True).first.click()
   def save(s,name):
    with t.expect_download() as dl: t.get_by_role('button',name=s,exact=True).click()
    path=Path(tmp)/name;dl.value.save_as(path);return path
@@ -97,7 +99,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as w:
    assert len(z.namelist())==5 and b'https://studio.com.br/' in z.read('sitemap.xml') and b'canonical' in z.read('index.html')
   click('Fechar');t.evaluate('undo(-1)')
   for i in range(6):
-   click('Modelos comerciais');t.locator('#message button').filter(has_text=['Estúdio digital','Café e padaria','Banda independente','Reformas','Fotografia','Oficina'][i]).first.click()
+   click('Modelos comerciais');t.locator('[data-demo]').nth(i).click()
    assert t.evaluate('sheets().length===3')
    t.evaluate('pageDesk()');t.fill('#allPhone','5511999999999');click('Aplicar a todos os contatos');click('Fechar')
    assert t.evaluate('wholeCheck(p).then(x=>x.report.errors)')==0
@@ -142,6 +144,8 @@ with TemporaryDirectory() as tmp, sync_playwright() as w:
   if '--sample' in sys.argv:
    with ZipFile(astroMulti) as z:z.extractall(root/'checkAstro')
   print('MULTI OK',flush=True)
+  from teste_guiado import verificar
+  verificar(t,click,save,login,ready,root,'preview' in sys.argv)
   t.evaluate('switchTo(fresh())')
   click('Tutorial');click('Começar treino separado')
   assert t.input_value('#brand')=='Treino'
@@ -180,7 +184,12 @@ with TemporaryDirectory() as tmp, sync_playwright() as w:
    if i in [20,21,23]:
     with t.expect_download() as d:t.click('#lessonAction')
     assert d.value.suggested_filename
-   t.click('#done')
+   if i==10:
+    t.click('#done')
+    assert t.evaluate('course.i===10 && !course.done.includes(10)')
+    fill('phone','5511999999999')
+   if t.evaluate('!!lessons[course.i][6]&&!lessons[course.i][6]()'):t.click('#skip')
+   else:t.click('#done')
   click('Encerrar tutorial')
   assert t.evaluate('p.blocks.length')==8
   assert t.evaluate("async()=> (await api('itens')).some(r=>r.data.name==='Estúdio Forma')")

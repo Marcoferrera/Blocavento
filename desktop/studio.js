@@ -80,7 +80,7 @@ async function checkBuild(model){
  const archive=zip({'index.html':html})
  const sha256=await fingerprint(archive)
  if(sha256!==await fingerprint(zip({'index.html':projectHtml(structuredClone(model))})))findings.push({id:'BUILD',level:'erro',index:-1,message:'Os dois ZIPs divergiram.'})
- return {archive,report:{engine:'MirandaARQ 2.2.0-rc.1',sha256,htmlBytes:new Blob([html]).size,contrast:ratio(model.bg,model.ink),screens,findings,errors:findings.filter(f=>f.level==='erro').length}}
+ return {archive,report:{engine:'MirandaARQ 2.2.0-rc.2',sha256,htmlBytes:new Blob([html]).size,contrast:ratio(model.bg,model.ink),screens,findings,errors:findings.filter(f=>f.level==='erro').length}}
 }
 let inspection=0
 async function inspectSite(){

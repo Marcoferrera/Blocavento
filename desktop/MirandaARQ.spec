@@ -5,7 +5,7 @@ a = Analysis(
     ['servidor.py'],
     pathex=[],
     binaries=[],
-    datas=[('studio22.js','.'),('arq.ico','.'),('index.html', '.'), ('core.js', '.'), ('entrega.js','.'),('paginas.js','.'), ('studio.js', '.')],
+    datas=[('guiado.js','.'),('studio22.js','.'),('arq.ico','.'),('index.html', '.'), ('core.js', '.'), ('entrega.js','.'),('paginas.js','.'), ('studio.js', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

@@ -46,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply({},403)
         if urlsplit(self.path).path=='/':
             if hasattr(self.server,'opened'): self.server.opened.set()
-            return self.reply((ROOT/'index.html').read_bytes().replace(b'/*ENGINE*/', (ROOT/'core.js').read_bytes()+b'\n'+(ROOT/'studio.js').read_bytes()+b'\n'+(ROOT/'entrega.js').read_bytes()+b'\n'+(ROOT/'paginas.js').read_bytes()).replace(b'/*STUDIO22*/',(ROOT/'studio22.js').read_bytes()))
+            return self.reply((ROOT/'index.html').read_bytes().replace(b'/*ENGINE*/', (ROOT/'core.js').read_bytes()+b'\n'+(ROOT/'studio.js').read_bytes()+b'\n'+(ROOT/'entrega.js').read_bytes()+b'\n'+(ROOT/'paginas.js').read_bytes()).replace(b'/*STUDIO22*/',(ROOT/'studio22.js').read_bytes()+b'\n'+(ROOT/'guiado.js').read_bytes()))
         if self.path=='/favicon.ico':
             data=(ROOT/'arq.ico').read_bytes()
             self.send_response(200)

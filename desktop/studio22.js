@@ -6,7 +6,7 @@ const gate=document.createElement('dialog')
 gate.id='gate'
 document.body.append(gate)
 gate.oncancel=e=>e.preventDefault()
-gate.innerHTML='<img src="/favicon.ico" width="72" alt="M ARQ Studio"><h2>MirandaARQ Studio <small>2.2</small></h2><p>Um cofre por cliente. Use um código sem dados pessoais. Anote o código e guarde a senha em local seguro.</p><form autocomplete="off" id="login"><label>Ação<select id="mode"><option value="open">Abrir cofre</option><option value="new">Criar cofre</option></select></label><label>Código do cofre<input id="alias22" required pattern="[a-z0-9_\\-]{1,35}" placeholder="ex. treino-01"></label><label>Senha de 12 a 256 caracteres<input type="password" id="pass22" maxlength="256" minlength="12" required autocomplete="off"></label><label hidden id="repeatLabel">Confirme a senha<input type="password" id="repeat22" autocomplete="new-password"></label><p id="gateError" role="alert" class="warn"></p><button class="primary" style="width:100%">Continuar</button></form><button id="quit22">Encerrar</button><small> Sem recuperação de senha. Faça backup em Dados.</small>'
+gate.innerHTML='<img src="/favicon.ico" width="72" alt="M ARQ Studio"><h2>MirandaARQ Studio <small>2.2 RC2</small></h2><p>Um cofre por cliente. Use um código sem dados pessoais. Anote o código e guarde a senha em local seguro.</p><form autocomplete="off" id="login"><label>Ação<select id="mode"><option value="open">Abrir cofre</option><option value="new">Criar cofre</option></select></label><label>Código do cofre<input id="alias22" required pattern="[a-z0-9_\\-]{1,35}" placeholder="ex. treino-01"></label><label>Senha de 12 a 256 caracteres<input type="password" id="pass22" maxlength="256" minlength="12" required autocomplete="off"></label><label hidden id="repeatLabel">Confirme a senha<input type="password" id="repeat22" autocomplete="new-password"></label><p id="gateError" role="alert" class="warn"></p><button class="primary" style="width:100%">Continuar</button></form><button id="quit22">Encerrar</button><small> Sem recuperação de senha. Backup em Arquivo → Dados.</small>'
 gate.showModal()
 addEventListener('visibilitychange',()=>{if(session&&!document.hidden&&Date.now()-lastActivity>=900000)lockNow()})
 $('#quit22').onclick=async()=>{await api('encerrar');gate.textContent='Encerrado. Pode fechar a janela.'}
@@ -32,7 +32,7 @@ $('#login').onsubmit=async e=>{
 async function lockNow(manual=false){
  if(locking||!session)return
  document.activeElement?.blur()
- if(manual===true){await queue;if(failed)return alert('Não foi possível salvar. Use Salvar editável antes de bloquear.')}
+ if(manual===true){await queue;if(failed)return alert('Não foi possível salvar. Use Arquivo → Salvar editável antes de bloquear.')}
  locking=true
  document.body.style.visibility='hidden';markTarget(null)
  modal.close()
@@ -98,6 +98,8 @@ function notebook(target='goal'){
   status.textContent='Salvando…';lessonCheck();await persist()
   status.textContent=failed?'Falha ao salvar. Guarde um .arq.':pending?'Salvando…':'Salvo no cofre'
  }
+ $('#finishNotes').insertAdjacentHTML('afterend','<button id="fromNotes">Criar site com este plano</button>')
+ $('#fromNotes').onclick=async()=>{await queue;if(!failed)guided(true)}
  $('#finishNotes').onclick=async()=>{await queue;if(!failed)modal.close()}
  $('#nb-'+target).focus()
 }
@@ -130,6 +132,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open){markTarget(null
 // Todos os downloads públicos passam por aqui. Os ZIPs do editor usam armazenamento sem compressão.
 function risks(text){
  const warnings=new Set(),links=new Set()
+ for(const page of sheets())if(sampleBrands({...p,...page}).length)warnings.add('Há uma marca de exemplo em '+page.label+'. Revise títulos, descrição e conteúdo.')
  const numbers=[...new Set(sheets().flatMap(x=>x.blocks.filter(b=>b.type==='Contato'&&validPhone(b)).map(phone)))]
  if(numbers.length>1||numbers.some(n=>p.approvedPhone&&p.approvedPhone!==n))warnings.add('WhatsApp divergente. Em Páginas, aplique o número autorizado a todos os contatos.')
  for(const match of text.matchAll(/wa\.me\/(\d+)/gi))if(p.approvedPhone&&match[1]!==p.approvedPhone)warnings.add('Destino diferente do WhatsApp de referência.')
@@ -181,7 +184,7 @@ const academy=[
  ['Banco SQL D1 • catálogo vazio 503','O catálogo público exige configurar o banco. Não use dados pessoais.','O SQL cria as ofertas. A função consulta o banco pelo vínculo DB.','Confira /api/catalogo, a tabela e o vínculo no ambiente correto. Um teste local não comprova o funcionamento na nuvem.','export'],
  ['Backend • API login formulário pagamento','O editor não fornece autenticação de visitantes nem checkout.','Operações privadas exigem servidor que valide cada solicitação.','Separe autorização, validação, armazenamento e auditoria. Nunca inclua chaves privadas no frontend.','export'],
  ['LGPD privacidade • cliente dados sigilo','Use um cofre para cada cliente. Publique só material aprovado.','Dados de contato comerciais também precisam de revisão. Registre finalidade e autorização.','Revise a coleta de terceiros, prazos de retenção, registros e descarte. Busque orientação especializada quando necessário.','[data-field=client]'],
- ['Backup senha recuperação restaurar','Abra Dados e faça um backup .arq. Guarde a senha separada.','O arquivo protegido permite restaurar cópias em outro cofre.','Teste Importar em um cofre vazio. Perder a senha do arquivo impede a restauração desse backup.','data'],
+ ['Backup senha recuperação restaurar','Abra Arquivo → Dados e faça um backup .arq. Guarde a senha separada.','O arquivo protegido permite restaurar cópias em outro cofre.','Teste Importar em um cofre vazio. Perder a senha do arquivo impede a restauração desse backup.','data'],
  ['Entrega aprovação manutenção • cliente','Peça aprovação no Visualizador e revise os contatos.','O pacote de entrega é público. O editável é privado.','Registre versão aprovada, domínio, responsável, data e procedimento de reversão.','desk']
 ]
 function openTopic(target){

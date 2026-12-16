@@ -82,7 +82,9 @@ function syncPhone(){
  $('#phoneStatus').textContent='Número de referência salvo. Confira o destinatário no arquivo final.'
 }
 function gallery(){
- show('<small>NOVO PROJETO</small><h2>Modelos comerciais</h2><p>Textos ilustrativos. Revise o conteúdo e cadastre o WhatsApp antes da entrega. Cada modelo cria três páginas em um projeto separado.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px">'+concepts.map(([title,name,headline,,,,,,bg,fg,accent,,font],i)=>`<button style="text-align:left;padding:18px;background:${bg};color:${fg};border-top:5px solid ${accent}" onclick="commercial(${i})"><small>${title}</small><div style="font: bold 23px/1.1 ${font};margin:14px 0">${headline}</div>${name} →</button>`).join('')+'</div>')
+ show('<h2>Modelos comerciais</h2><p>Aplicar estilo preserva páginas, textos, caderno e tutorial. Abrir exemplo cria um novo projeto com dados fictícios.</p>'+concepts.map(([title,,,,,,,,bg,fg,accent],i)=>'<div class="finding"><b style="display:inline-block;background:'+bg+';color:'+fg+';padding:10px;border-left:6px solid '+accent+'">'+E(title)+'</b> <button data-style="'+i+'">Aplicar estilo</button><button data-demo="'+i+'">Abrir exemplo</button></div>').join(''))
+ for(const el of $('#message').querySelectorAll('[data-style]'))el.onclick=()=>applyLook(+el.dataset.style)
+ for(const el of $('#message').querySelectorAll('[data-demo]'))el.onclick=()=>commercial(+el.dataset.demo)
 }
 function commercial(i){
  const [type,name,title,body,list,sub,steps,kind,bg,ink,accent,layout,font]=concepts[i]
@@ -137,7 +139,7 @@ async function wholeCheck(m){
  screens.push({page:x.slug,screens:report.screens})
  if(sheets(m).filter(z=>z.seo&&z.seo===x.seo).length>1)findings.push({page:x.slug,level:'aviso',message:x.label+' • Diferencie o título nos buscadores.'})
  }
- return {report:{engine:'MirandaARQ 2.1',screens,findings,errors:findings.filter(f=>f.level==='erro').length}}
+ return {report:{engine:releaseName,screens,findings,errors:findings.filter(f=>f.level==='erro').length}}
 }
 function astroSite(){
  const files=astroFiles()

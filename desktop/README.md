@@ -1,6 +1,6 @@
-# MirandaARQ Studio 2.2.0-rc.1 para Windows x64
+# MirandaARQ Studio 2.2.0-rc.2 para Windows x64
 
-> **Primeira candidata à versão 2.2.0.** Esta branch é para testes. A [2.1 RC3](https://github.com/Marcoferrera/MirandaARQ/releases/tag/v2.1.0-rc.3) continua disponível. Os PDFs usam o número da versão-alvo.
+> **Segunda candidata à versão 2.2.0.** Esta branch é para testes. A [2.1 RC3](https://github.com/Marcoferrera/MirandaARQ/releases/tag/v2.1.0-rc.3) continua disponível. O documento de arquitetura descreve a base 2.2.0.
 
 Use um código neutro por cliente e uma senha exclusiva. Os cofres ficam em Cofres, junto ao executável instalado. As cópias portáteis .arq usam uma senha própria. Não publique dados de clientes.
 
@@ -37,6 +37,7 @@ O teste --sample gera checkD1 e checkAstro. O teste do D1 usa SQLite em memória
 - servidor.py recebe requisições locais e controla as transações.
 - cofre.py cifra e autentica o conteúdo dos registros.
 - index.html contém a interface, o editor, a serialização e o tutorial.
+- guiado.js cria as páginas a partir do questionário, aplica estilos e organiza a aprovação.
 - studio22.js integra o acesso, o caderno, o tutor, o controle de entregas e as cópias.
 - core.js e studio.js geram o site e fazem verificações.
 - paginas.js e entrega.js organizam páginas, catálogo e publicação.
