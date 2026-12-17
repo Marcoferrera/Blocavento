@@ -72,4 +72,6 @@ def verificar(t, click, ready, login, save):
     t.unroute('**/salvar')
     t.evaluate('persist()')
     assert not t.evaluate('failed')
+    # Dois pedidos de troca num mesmo ciclo são concluídos em sequência.
+    assert t.evaluate("async()=>{const first=fresh(),second=fresh();first.name='Fila A';second.name='Fila B';const results=await Promise.all([switchTo(first),switchTo(second)]);return results.every(Boolean)&&p.id===second.id&&(await api('itens')).some(x=>x.id===first.id)}")
     print('ESTAVEL OK',flush=True)

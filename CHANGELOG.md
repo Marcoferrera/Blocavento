@@ -2,7 +2,7 @@
 
 ## Desktop 2.2.0-rc.3
 
-Rascunho sem WhatsApp autorizado; orientação de entrega com Fiscal sem alertas; árvore de arquivos e cópia de código; visualizador multipágina com links externos protegidos contra abertura acidental; inspeção de imagens, laudos privados e verificação da reprodução do ZIP Pages; validação HTTP mais rigorosa, transações e cópias; instalador por usuário com teste de preservação de dados.
+Rascunho sem WhatsApp autorizado; orientação de entrega com Fiscal sem alertas; árvore de arquivos e cópia de código; visualizador multipágina com links externos protegidos contra abertura acidental; inspeção de imagens, laudos privados e verificação da reprodução do ZIP Pages; validação HTTP mais rigorosa, transações e cópias; instalador por usuário com teste de preservação de dados; atualização e auditoria do Astro exportado.
 
 [Escopo, validação e pontos pendentes](docs/ESTABILIZACAO-2.2.0.md).
 

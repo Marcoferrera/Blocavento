@@ -42,6 +42,8 @@ jobs:
           npm.cmd install --ignore-scripts --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm.cmd run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm.cmd audit --omit=dev --audit-level=high
       - name: Navegar no Astro e simular D1 e WhatsApp
         run: python -X utf8 validate.py
       - name: Compilar executável

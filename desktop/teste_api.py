@@ -33,7 +33,8 @@ class Integration(unittest.TestCase):
                     req=Request(base+'/'+route,data=json.dumps(data if data is not None else {}).encode(),headers={**headers,'X-Session':token,**(extra or {})})
                     try:
                         with urlopen(req,timeout=20) as r: status=r.status;payload=r.read()
-                    except HTTPError as r:status=r.code;payload=r.read()
+                    except HTTPError as r:
+                        with r:status=r.code;payload=r.read()
                     self.assertEqual(status,expected,(route,payload[:200]))
                     return json.loads(payload)
                 call('existem',expected=403,extra={'Origin':'https://example.invalid'})
