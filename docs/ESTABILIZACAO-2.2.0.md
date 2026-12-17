@@ -24,16 +24,30 @@ Em ambiente Linux com Chromium, Python 3.12 e Node 24 e cópia descartável com 
 - Astro: exportador atualizado para 7.5.2 após auditoria da versão anterior. Compilação local de três páginas e navegação; D1: SQL em SQLite e API/requisições simuladas; WhatsApp: inspeção do endereço com navegação interceptada.
 - A execução não enviou mensagem, não publicou site, não usou dados reais e não instalou no PC de Marcos.
 
-O workflow Windows da candidata prepara testes da API, DPAPI, Chromium/Chrome, EXE, instalador e Edge. Observe os resultados de execução na aba Actions; a existência do workflow não comprova que o Windows passou.
+### Windows - execução registrada em 17/12/2026
+
+- [Execução completa bem-sucedida (GitHub Actions)](https://github.com/Marcoferrera/MirandaARQ/actions/runs/50186535029).
+- Commit de código testado: `5fbd613b78e0c31a45e6b19718a6388ce77f190f`.
+- Windows hospedado no GitHub, Python 3.14, Node 24: testes do cofre com DPAPI real, API local, editor Chrome, SQL/API D1 simulados, Astro 7.5.2, navegação, geração Windows x64 com PyInstaller, suíte no executável, instalador temporário e compatibilidade Edge passaram.
+- A primeira tentativa encontrou uma corrida na importação consecutiva em Windows. A correção serializou as trocas, adicionou regressão, e a segunda execução concluiu todas as etapas.
+- Ensaio adicional local: exportação .arq a partir do código RC2 e restauração na RC3 com dados sintéticos; nomes, três páginas e nota privada preservados, revisão manual reiniciada. O ensaio usou DPAPI simulada apenas no Linux. Os cofres reais do Windows de Marcos não foram acessados.
+- ZIP produzido e baixado, com CRC dos arquivos e SHA-256 verificados localmente. [Pacote na execução do GitHub](https://github.com/Marcoferrera/MirandaARQ/actions/runs/50186535029/artifacts/17176349707) (artefato disponível até 24/12/2026; login pode ser exigido). A cópia do instalador e do pacote não possui assinatura digital.
+
+| Arquivo | SHA-256 |
+| --- | --- |
+| MirandaARQ-Desktop-2.2.0-rc.3-Windows-x64.zip | `074372147582fc4329186ac76de58fbdfe6ab4d0dd47bf3624780cbd141ee9bf` |
+| Instalar-MirandaARQ.exe | `ad0b39fa217d5099d651df270c7ed05f1ed237e296ace3e360d1ee3f7a98075c` |
+
+O instalador foi testado em pasta temporária para instalar, atualizar, recusar operação concorrente e remover mantendo os dados sintéticos. A abertura automatizada do EXE passou. A instalação habitual no menu Iniciar de um PC real, a migração de cofres reais e a homologação em celular físico ainda dependem de ensaio de aceitação.
 
 ## Critérios para promover a versão 2.2.0 estável
 
 | Critério | Condição |
 | --- | --- |
-| Regressões automatizadas | Verifique toda a suíte e o hash do pacote no commit candidato. |
-| Windows | Compilar e executar o EXE, testar instalar/atualizar/remover em pasta temporária e repetir em PC/VM Windows limpo. |
-| Migração e dados | Backup por cofre, restaurar .arq de RC2 num cofre de treino, conferir páginas, modelos e imagens; não usar originais como amostra. |
-| Uso por iniciante | Criar site pelo briefing até exportação, sem ajuda externa obrigatória, inclusive com zero alertas. |
+| Regressões automatizadas | Concluído no commit acima. Acompanhe novos commits. |
+| Windows | Build, EXE e teste de instalador em pasta temporária concluídos. Pendente instalação habitual e abertura via menu Iniciar em PC/VM limpa. |
+| Migração e dados | Concluída restauração sintética RC2 → RC3. Pendente validar backup e retorno de cópias dos projetos reais do usuário. |
+| Uso por iniciante | Fluxo automatizado concluído; falta ensaio de aceitação do usuário. |
 | Contato e celular | Conferir destinatário real autorizado, teclado, zoom e dispositivo físico. |
 | Cloudflare | Ensaio manual após autorização, usando conteúdo de teste aprovado. Um ZIP válido não garante implantação ou domínio. |
 | Segurança e procedência | Documentar riscos residuais, SHA-256, permissões, assinatura ou ausência e limites de proteção. |

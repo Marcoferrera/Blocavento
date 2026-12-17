@@ -47,4 +47,4 @@ O teste --sample gera checkD1 e checkAstro. O teste do D1 usa SQLite em memória
 
 O código do cofre e alguns metadados ficam visíveis no disco. Não renomeie os arquivos. Para mudar de PC ou conta do Windows use a cópia .arq. Não use dados confidenciais antes da validação apropriada ao risco.
 
-O script package.ps1 testa o instalador em pasta temporária e gera ZIP e SHA-256 em build/release. Veja LEIA-ME-WINDOWS.txt e docs/ESTABILIZACAO-2.2.0.md. A condição de candidata permanece até validar os testes no Windows e a instalação no ambiente de uso.
+O script package.ps1 testa o instalador em pasta temporária e gera ZIP e SHA-256 em build/release. Veja LEIA-ME-WINDOWS.txt e docs/ESTABILIZACAO-2.2.0.md. A execução automatizada Windows do commit candidato passou. A condição de candidata permanece até validar a instalação habitual e a aceitação no ambiente de uso.

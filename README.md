@@ -20,7 +20,7 @@ Preserve o código e a senha do cofre. Use Arquivo → Dados para gerar cópias 
 
 ## Compatibilidade
 
-As versões anteriores foram testadas no Chrome em Windows. A validação Windows da RC3 depende dos resultados da nova suíte e da instalação real. O Edge ainda requer confirmação. O instalador é distribuído sem assinatura digital. A edição Web 1.0 na raiz e a documentação 2.1 são históricas e não oferecem os novos cofres. Consulte [o histórico](CHANGELOG.md).
+A [execução Windows da RC3](https://github.com/Marcoferrera/MirandaARQ/actions/runs/50186535029) passou nos testes do Chrome, Edge, EXE e instalador temporário. Confira as [evidências e limites](docs/ESTABILIZACAO-2.2.0.md): a aceitação em PC real permanece pendente. O instalador é distribuído sem assinatura digital. A edição Web 1.0 na raiz e a documentação 2.1 são históricas e não oferecem os novos cofres. Consulte [o histórico](CHANGELOG.md).
 
 ## Qual edição usar?
 
