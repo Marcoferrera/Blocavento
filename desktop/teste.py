@@ -128,7 +128,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as w:
    assert len(z.namelist())==5
    z.extractall(Path(tmp)/'client')
   view=b.new_page();view.goto((Path(tmp)/'client'/'visualizador.html').as_uri())
-  view.select_option('select',label='Contato')
+  view.frame_locator('iframe').get_by_role('link',name='Contato',exact=True).click()
   view.frame_locator('iframe').get_by_role('heading',name='Vamos conversar?').wait_for(timeout=4000)
   view.close()
   t.evaluate('exportsMenu()');click('Catálogo D1');t.fill('#catalogRows',"Pão d'água | 15,99 | sim")
@@ -292,6 +292,8 @@ with TemporaryDirectory() as tmp, sync_playwright() as w:
   t.wait_for_selector('#login')
   login('outra');ready()
   print('BLOQUEIO OK')
+  from teste_estavel import verificar as verificar_estavel
+  verificar_estavel(t,click,ready,lambda:login('outra'),save)
   click('Encerrar')
   assert proc.wait(timeout=12)==0
   t.goto((Path(tmp)/'index.html').as_uri())

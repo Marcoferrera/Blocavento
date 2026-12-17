@@ -6,7 +6,7 @@ const gate=document.createElement('dialog')
 gate.id='gate'
 document.body.append(gate)
 gate.oncancel=e=>e.preventDefault()
-gate.innerHTML='<img src="/favicon.ico" width="72" alt="M ARQ Studio"><h2>MirandaARQ Studio <small>2.2 RC2</small></h2><p>Um cofre por cliente. Use um código sem dados pessoais. Anote o código e guarde a senha em local seguro.</p><form autocomplete="off" id="login"><label>Ação<select id="mode"><option value="open">Abrir cofre</option><option value="new">Criar cofre</option></select></label><label>Código do cofre<input id="alias22" required pattern="[a-z0-9_\\-]{1,35}" placeholder="ex. treino-01"></label><label>Senha de 12 a 256 caracteres<input type="password" id="pass22" maxlength="256" minlength="12" required autocomplete="off"></label><label hidden id="repeatLabel">Confirme a senha<input type="password" id="repeat22" autocomplete="new-password"></label><p id="gateError" role="alert" class="warn"></p><button class="primary" style="width:100%">Continuar</button></form><button id="quit22">Encerrar</button><small> Sem recuperação de senha. Backup em Arquivo → Dados.</small>'
+gate.innerHTML='<img src="/favicon.ico" width="72" alt="M ARQ Studio"><h2>MirandaARQ Studio <small>2.2 RC3</small></h2><p>Um cofre por cliente. Use um código sem dados pessoais. Anote o código e guarde a senha em local seguro.</p><form autocomplete="off" id="login"><label>Ação<select id="mode"><option value="open">Abrir cofre</option><option value="new">Criar cofre</option></select></label><label>Código do cofre<input id="alias22" required pattern="[a-z0-9_\\-]{1,35}" placeholder="ex. treino-01"></label><label>Senha de 12 a 256 caracteres<input type="password" id="pass22" maxlength="256" minlength="12" required autocomplete="off"></label><label hidden id="repeatLabel">Confirme a senha<input type="password" id="repeat22" autocomplete="new-password"></label><p id="gateError" role="alert" class="warn"></p><button class="primary" style="width:100%">Continuar</button></form><button id="quit22">Encerrar</button><small> Sem recuperação de senha. Backup em Arquivo → Dados.</small>'
 gate.showModal()
 addEventListener('visibilitychange',()=>{if(session&&!document.hidden&&Date.now()-lastActivity>=900000)lockNow()})
 $('#quit22').onclick=async()=>{await api('encerrar');gate.textContent='Encerrado. Pode fechar a janela.'}
@@ -73,7 +73,7 @@ function readCopy(payload){
  copyDialog(true,async password=>{
   const data=await api('ler',{password,payload})
   if(data.format!=='ARQ22'||!data.rows.length)throw Error()
-  const rows=data.rows.map(r=>{let o=normalize(r.data);return {data:o,id:o.id,kind:r.kind}})
+  const rows=data.rows.map(r=>{let o=normalize(r.data);o.checked=[];return {data:o,id:o.id,kind:r.kind}})
   await api('restaurar',rows)
   await library()
  })
@@ -84,7 +84,7 @@ function designOnly(i,transfer=false){
  let pages=sheets(src).map((page,n)=>({order:n,slug:page.slug==='index'?'index':'pagina-'+n,label:page.slug==='index'?'Início':'Página '+(n+1),seo:'',description:'',blocks:page.blocks.map(b=>({...make(b.type),layout:b.layout,pad:b.pad,motion:b.motion,icon:b.icon}))}))
  Object.assign(model,pages.find(a=>a.slug==='index'),{others:pages.filter(a=>a.slug!=='index')})
  if(transfer)return saveFile('design-neutro.json',JSON.stringify(model))
- switchTo(model)
+ return switchTo(model)
 }
 const fields22={goal:'Objetivo',audience:'Público',region:'Região',action:'Ação principal',style:'Identidade visual',refs:'Referências',todo:'Pendências',notes:'Notas privadas'}
 function cleanBook(o){return Object.fromEntries(Object.keys(fields22).map(k=>[k,typeof o?.[k]==='string'?o[k]:'']))}
@@ -152,8 +152,17 @@ function risks(text){
  if(/-----BEGIN [\w ]*PRIVATE KEY|(?:senha|password|api[_-]?key|token|secret|chave[_-]?api)\s*["']?\s*[:=]\s*["']?[^\s"'<>]{4,}|(?:ghp_|github_pat_|sk-[a-z])[a-z0-9_-]{15,}|AKIA[A-Z0-9]{16}/i.test(raw))warnings.add('Possível credencial. Remova-a e avalie a troca da chave.')
  if(/(?:file:\/\/\/|[a-z]:\\(?:users|windows|documentos)\\|\/home\/[^/]+\/|<!--)/i.test(raw))warnings.add('Caminho local ou comentário interno.')
  if(/(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)/.test(raw.replace(/wa\.me\/\d+/g,'')))warnings.add('Possível CPF ou número de 11 dígitos. Revise o texto e use código internacional para telefones.')
- for(const v of [p.client,p.book?.notes,p.book?.todo]){
+ for(const v of [p.client,p.book?.notes,p.book?.todo,p.book?.refs]){
   for(const line of (v||'').split('\n'))if(line.trim().length>=8&&[line.trim(),E(line.trim())].some(v=>raw.toLowerCase().includes(v.toLowerCase())))warnings.add('Texto idêntico a uma anotação ou referência privada. Separe o conteúdo interno.')
+ }
+ // Confira também o destino real de cada botão no modelo, independentemente
+ // de escapes do HTML, da embalagem ZIP ou do componente JSX.
+ for(const page of sheets())for(const [,href] of destinations(chooseSheet(p,page.slug))){
+  try{
+   const uri=new URL(href)
+   if(uri.username||uri.password)warnings.add('O endereço contém credenciais. Remova usuário e senha do link.')
+   if(['localhost','127.0.0.1','[::1]','0.0.0.0'].includes(uri.hostname.toLowerCase()))warnings.add('O destino é local. Substitua por um endereço público autorizado.')
+  }catch{warnings.add('Endereço inválido. Corrija e teste o destino do botão.')}
  }
  for(const v of raw.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:https?:\/\/|tel:)[^\s"'<>\\)]+/gi)||[])links.add(v.slice(0,200))
  return {warnings:[...warnings],links:[...links]}
@@ -185,6 +194,9 @@ const academy=[
  ['Backend • API login formulário pagamento','O editor não fornece autenticação de visitantes nem checkout.','Operações privadas exigem servidor que valide cada solicitação.','Separe autorização, validação, armazenamento e auditoria. Nunca inclua chaves privadas no frontend.','export'],
  ['LGPD privacidade • cliente dados sigilo','Use um cofre para cada cliente. Publique só material aprovado.','Dados de contato comerciais também precisam de revisão. Registre finalidade e autorização.','Revise a coleta de terceiros, prazos de retenção, registros e descarte. Busque orientação especializada quando necessário.','[data-field=client]'],
  ['Backup senha recuperação restaurar','Abra Arquivo → Dados e faça um backup .arq. Guarde a senha separada.','O arquivo protegido permite restaurar cópias em outro cofre.','Teste Importar em um cofre vazio. Perder a senha do arquivo impede a restauração desse backup.','data'],
+ ['Fiscal • sem alertas verde zero erros próximo passo agora','Com zero alertas, confira no celular e no teclado, abra cada botão e confirme o destino. Abra Entrega e publicação. Guarde o editável .arq em Arquivo e o laudo separado.','O Fiscal mede regras concretas do HTML e do layout. Ele não confirma autorização, conteúdo, funcionamento externo ou segurança total.','Extraia o ZIP e repita o checklist. Publique manualmente apenas com aprovação.','desk'],
+ ['Formulário • persistência dados cadastro serviço','Para só receber orçamento, use o botão WhatsApp. Um formulário que envia informações requer serviço receptor ou backend.','Login precisa de autenticação e autorização. Dados consultáveis depois exigem armazenamento persistente e controles de acesso.','Valide no servidor, use HTTPS, limites e proteção de segredos. O editor estático não gera ou audita esse sistema.','export'],
+ ['Foto • trocar imagem autorização','Selecione a seção, abra Imagem e ícone e clique Importar e comprimir. Escolha PNG, JPEG ou WebP autorizado. Preencha o texto alternativo.','A foto é redimensionada e inserida no HTML. Confira recorte, texto alternativo, metadados e contraste.','Teste o ZIP final em dispositivo real; guarde a foto original em pasta privada.','#picture'],
  ['Entrega aprovação manutenção • cliente','Peça aprovação no Visualizador e revise os contatos.','O pacote de entrega é público. O editável é privado.','Registre versão aprovada, domínio, responsável, data e procedimento de reversão.','desk']
 ]
 function openTopic(target){
@@ -200,11 +212,12 @@ function openTopic(target){
  markTarget($(target))
 }
 function mentor(q=''){
- show('<small>BASE LOCAL • 2.2 • SEM IA</small><h2>Tutor do projeto</h2><input id="ask" aria-label="Buscar dúvida" placeholder="Ex. Meu WhatsApp não funciona"><label>Profundidade<select id="level22"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></label><div id="answers"></div>')
+ show('<small>BASE LOCAL • 2.2 • SEM IA</small><h2>Tutor do projeto</h2><p>'+E('Página: '+pageData(p).label+' · Seção: '+current().type)+'</p>'+(!audit().length?readySteps():!current().title.trim()?'<p>Preencha o título da seção. Exemplo: Sites para negócios de Barretos.</p>':'<p>Consulte o Fiscal para localizar pendências e a Ajuda desta seção para exemplos.</p>')+'<input id="ask" aria-label="Buscar dúvida" placeholder="Ex. Meu WhatsApp não funciona"><label>Profundidade<select id="level22"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></label><div id="answers"></div>')
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  const run=()=>{
-  const words=norm($('#ask').value).match(/[a-z0-9]{3,}/g)?.filter(w=>!'como para que uma site fazer qual meu onde nao esta quero'.split(' ').includes(w))||[]
-  const rows=[...academy,...localTopics].map((a,i)=>({a,i,n:words.reduce((n,w)=>n+(norm(a[0]).includes(w)?6:norm(a[1]).includes(w)?1:0),0)})).filter(x=>!words.length||x.n).sort((a,b)=>b.n-a.n)
+  const rawQuestion=$('#ask').value.trim()
+  const words=norm(rawQuestion).match(/[a-z0-9]{3,}/g)?.filter(w=>!'como para que uma site fazer qual meu onde nao esta quero'.split(' ').includes(w))||[]
+  const rows=[...academy,...localTopics].map((a,i)=>({a,i,n:words.reduce((n,w)=>n+(norm(a[0]).includes(w)?6:norm(a[1]).includes(w)?1:0),0)})).filter(x=>!rawQuestion||x.n).sort((a,b)=>b.n-a.n)
   const contacts=p.blocks.filter(b=>b.type==='Contato')
   const diagnostic=!contacts.length?'Adicione Contato na página atual.':contacts.some(b=>!validPhone(b))?'Número ausente ou inválido nesta página.':contacts.some(b=>phone(b).length<=11)?'Confira o país. No Brasil inclua 55 antes do DDD.':'Formato básico válido. Confirme o destinatário.'
   $('#answers').innerHTML=rows.map(({a,i},j)=>'<details '+(j?'':'open')+'><summary>'+E(a[0])+'</summary><p>'+a.slice(1,2+$('#level22').selectedIndex).map(E).join(' ')+'</p>'+(a[4]==='Contato'?'<p class="warn">'+diagnostic+'</p>':'')+(a[4]?'<button onclick="openTopic(academy['+i+'][4])">Mostrar no editor</button>':'')+'</details>').join('')||'<p>Não encontrei uma orientação cadastrada. Tente uma palavra como DNS, CSS ou WhatsApp.</p>'

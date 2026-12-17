@@ -42,7 +42,7 @@ def unpack(password,text):
 class Vault:
     def __init__(self,folder):
         self.folder=folder
-        folder.mkdir(exist_ok=True)
+        folder.mkdir(parents=True,exist_ok=True)
         self.guard=threading.RLock()
         self.fail_until=0
         self.lock()
@@ -52,8 +52,9 @@ class Vault:
     def active(self,token):
         if time.monotonic()>=self.deadline:
             self.lock()
-        return bool(self.session and secrets.compare_digest(self.session,token))
+        return bool(self.session and isinstance(token,str) and token.isascii() and secrets.compare_digest(self.session,token))
     def open(self,name,password,create):
+        self.active('')
         if self.key or time.monotonic()<self.fail_until or not re.fullmatch('[a-z0-9_-]{1,35}',name):
             raise ValueError
         path=self.folder/('v-'+name+'.sqlite3')
@@ -73,9 +74,17 @@ class Vault:
                     db.execute('CREATE TABLE items(id TEXT PRIMARY KEY,kind TEXT,stamp INTEGER,data BLOB,rev INTEGER)')
                     db.execute('CREATE TABLE curso(id TEXT PRIMARY KEY,progress BLOB)')
                     db.execute('CREATE TABLE history(id TEXT,rev INTEGER,data BLOB, PRIMARY KEY(id,rev))')
+            except BaseException:
+                db.close()
+                tmp.unlink(missing_ok=True)
+                raise
             finally:
                 db.close()
-            tmp.rename(path)
+            try:
+                tmp.rename(path)
+            except OSError:
+                tmp.unlink(missing_ok=True)
+                raise
         else:
             db=sqlite3.connect(path)
             try:

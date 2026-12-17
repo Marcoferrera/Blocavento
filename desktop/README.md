@@ -1,6 +1,6 @@
-# MirandaARQ Studio 2.2.0-rc.2 para Windows x64
+# MirandaARQ Studio 2.2.0-rc.3 para Windows x64
 
-> **Segunda candidata à versão 2.2.0.** Esta branch é para testes. A [2.1 RC3](https://github.com/Marcoferrera/MirandaARQ/releases/tag/v2.1.0-rc.3) continua disponível. O documento de arquitetura descreve a base 2.2.0.
+> **Terceira candidata à versão 2.2.0.** Esta branch é para testes. A [2.1 RC3](https://github.com/Marcoferrera/MirandaARQ/releases/tag/v2.1.0-rc.3) continua disponível. O documento de arquitetura descreve a base 2.2.0.
 
 Use um código neutro por cliente e uma senha exclusiva. Os cofres ficam em Cofres, junto ao executável instalado. As cópias portáteis .arq usam uma senha própria. Não publique dados de clientes.
 
@@ -18,6 +18,7 @@ Feche o editor. O teste abre um perfil descartável do Chrome e usa apenas dados
 
 ~~~powershell
 .\.venv\Scripts\python.exe teste_cofre.py
+.\.venv\Scripts\python.exe teste_api.py
 .\.venv\Scripts\python.exe teste.py --sample
 .\.venv\Scripts\python.exe -m PyInstaller --noconfirm MirandaARQ.spec
 .\package.ps1
@@ -45,3 +46,5 @@ O teste --sample gera checkD1 e checkAstro. O teste do D1 usa SQLite em memória
 - MirandaARQ.spec e Setup.cs definem o executável e o instalador.
 
 O código do cofre e alguns metadados ficam visíveis no disco. Não renomeie os arquivos. Para mudar de PC ou conta do Windows use a cópia .arq. Não use dados confidenciais antes da validação apropriada ao risco.
+
+O script package.ps1 testa o instalador em pasta temporária e gera ZIP e SHA-256 em build/release. Veja LEIA-ME-WINDOWS.txt e docs/ESTABILIZACAO-2.2.0.md. A condição de candidata permanece até validar os testes no Windows e a instalação no ambiente de uso.

@@ -91,7 +91,7 @@ function commercial(i){
  const section=(type,title,body,layout=0)=>({...make(type),title,body,layout,art:type==='Capa'&&[0,3].includes(i)})
  const offer=i===1?'Cardápio':i===2?'Shows':'Serviços'
  const page=(slug,label,order,hero,intro,block)=>({slug,label,order,seo:hero+' | '+name,description:intro,blocks:[section('Capa',hero,intro,order?2:layout),block,section('Contato','Fale com a equipe','Descreva o que você precisa e combine os próximos passos.',1)]})
- switchTo({...fresh(),name,bg,ink,accent,font,inquiry:true,...page('index','Início',0,title,body,section('Serviços',offer,list,3)),others:[
+ return switchTo({...fresh(),name,bg,ink,accent,font,inquiry:true,...page('index','Início',0,title,body,section('Serviços',offer,list,3)),others:[
  page('servicos',offer,1,offer+' • '+name,body,section(kind,sub,steps,5)),
  page('contato','Contato',2,'Vamos conversar?',steps.split('\n')[0]+'. Combine detalhes e disponibilidade pelo WhatsApp.',section('Perguntas','O que informar no primeiro contato?',list.split('\n').join(', ')+'. Indique a opção desejada e a data que você tem em mente.'))]})
 }
@@ -113,7 +113,7 @@ function multiFiles(m){
 }
 function contextHelp(){
  const b=current(),issues=audit(p).filter(x=>x[1]===at||x[1]===-1)
- show('<small>AJUDA DA SEÇÃO</small><h2>'+E(b.type)+' · '+E(pageData(p).label)+'</h2><p>'+E(groups[b.type][2])+'</p><h3>Exemplo de preenchimento</h3><p>'+E(({Contato:'Botão “Pedir orçamento”. Informe o número comercial autorizado, com 55 e DDD. Em Páginas você pode aplicar o número ao site inteiro.',Capa:'Título “Sites para negócios de Barretos”. Conteúdo “Apresente seus serviços e receba pedidos pelo WhatsApp”.',Serviços:'Uma oferta por linha. Exemplo de primeira linha “Criação de página de orçamento”.',Portfólio:'Mostre uma foto autorizada. Descreva a entrega e o resultado que o cliente confirmou.',Perguntas:'Título “Como pedir orçamento?”. Resposta “Envie o tipo de serviço, o bairro e o prazo pelo WhatsApp”.'})[b.type]||groups[b.type][0]+' — '+(groups[b.type][1]||groups[b.type][2]))+'</p><h3>O que revisar agora</h3>'+ (issues.map(([msg,,id])=>'<div class="finding">'+E(msg)+'<p>'+E(advice[id]||'Confira o resultado na prévia e no arquivo entregue.')+'</p></div>').join('')||'Sem alertas automáticos para esta seção.')+'<p><button onclick="sourceBlock()">Entender o código</button> <button onclick="mentor()">Pesquisar dúvidas</button></p>')
+ show('<small>AJUDA DA SEÇÃO</small><h2>'+E(b.type)+' · '+E(pageData(p).label)+'</h2><p>'+E(groups[b.type][2])+'</p><h3>Exemplo de preenchimento</h3><p>'+E(({Contato:'Botão “Pedir orçamento”. Informe o número comercial autorizado, com 55 e DDD. Em Páginas você pode aplicar o número ao site inteiro.',Capa:'Título “Sites para negócios de Barretos”. Conteúdo “Apresente seus serviços e receba pedidos pelo WhatsApp”.',Serviços:'Uma oferta por linha. Exemplo de primeira linha “Criação de página de orçamento”.',Portfólio:'Mostre uma foto autorizada. Descreva a entrega e o resultado que o cliente confirmou.',Perguntas:'Título “Como pedir orçamento?”. Resposta “Envie o tipo de serviço, o bairro e o prazo pelo WhatsApp”.'})[b.type]||groups[b.type][0]+' — '+(groups[b.type][1]||groups[b.type][2]))+'</p><h3>O que revisar agora</h3>'+ (issues.map(([msg,,id])=>'<div class="finding">'+E(msg)+'<p>'+E(advice[id]||'Confira o resultado na prévia e no arquivo entregue.')+'</p></div>').join('')||'Sem alertas automáticos para esta seção. Confira a prévia, teste os destinos e revise para aprovação.')+'<p><button onclick="sourceBlock()">Entender o código</button> <button onclick="mentor()">Pesquisar dúvidas</button></p>')
 }
 function completePages(m){
  const files=publicationFiles(m)
@@ -137,7 +137,7 @@ async function wholeCheck(m){
  const sub=chooseSheet(m,x.slug),{report}=await checkBuild(sub)
  findings.push(...report.findings.map(f=>({...f,page:x.slug,message:x.label+' • '+f.message})))
  screens.push({page:x.slug,screens:report.screens})
- if(sheets(m).filter(z=>z.seo&&z.seo===x.seo).length>1)findings.push({page:x.slug,level:'aviso',message:x.label+' • Diferencie o título nos buscadores.'})
+ if(sheets(m).filter(z=>z.seo&&z.seo===x.seo).length>1)findings.push({id:'SEO',index:-1,page:x.slug,level:'aviso',message:x.label+' • Diferencie o título nos buscadores.'})
  }
  return {report:{engine:releaseName,screens,findings,errors:findings.filter(f=>f.level==='erro').length}}
 }
@@ -198,7 +198,7 @@ panel.replaceChildren(list)
 }
 function reviewPicker(){
  if(!p.others?.length)return ''
- return '<select aria-label="Página para revisão" style="padding:9px;border-radius:6px" onchange="document.querySelector(\'iframe\').srcdoc=this.value">'+sheets().map(x=>'<option '+(x.slug===pageData(p).slug?'selected':'')+' value="'+E(generate(chooseSheet(p,x.slug)).full.replace('<head>','<head><base target="_blank">'))+'">'+E(x.label)+'</option>').join('')+'</select>'
+ return '<select aria-label="Página para revisão" style="padding:9px;border-radius:6px" onchange="document.querySelector(\'iframe\').srcdoc=this.value">'+sheets().map(x=>'<option data-file="'+x.slug+'.html" '+(x.slug===pageData(p).slug?'selected':'')+' value="'+E(projectHtml(chooseSheet(p,x.slug)))+'">'+E(x.label)+'</option>').join('')+'</select>'
 }
 function deliverySite(){
  return Object.fromEntries(Object.entries(multiFiles(p)).map(([key,v])=>['site/'+key,v]))

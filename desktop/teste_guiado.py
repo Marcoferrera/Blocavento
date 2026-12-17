@@ -84,7 +84,7 @@ def verificar(t, click, save, login, ready, root, screenshot=False):
     click('Verificar pacote Pages')
     t.wait_for_selector('#receipt')
     report=json.loads(save('Baixar laudo','rc2.json').read_text('utf8'))
-    assert report['engine']==t.title() and 'rc.2' in report['engine']
+    assert report['engine']==t.title() and 'rc.3' in report['engine']
     with ZipFile(save('Baixar ZIP Pages','rc2.zip')) as archive:
         for fn in archive.namelist():
             text=archive.read(fn).decode()

@@ -1,12 +1,12 @@
-# MirandaARQ Studio 2.2.0-rc.2
+# MirandaARQ Studio 2.2.0-rc.3
 
-> **Segunda candidata à versão 2.2.0.** Esta branch é para testes. A [2.1 RC3](https://github.com/Marcoferrera/MirandaARQ/releases/tag/v2.1.0-rc.3) continua disponível. O documento de arquitetura descreve a base 2.2.0.
+> **Terceira candidata à versão 2.2.0.** Esta branch é para testes. A [2.1 RC3](https://github.com/Marcoferrera/MirandaARQ/releases/tag/v2.1.0-rc.3) continua disponível. O documento de arquitetura descreve a base 2.2.0.
 
 <img src="desktop/arq.png" alt="M ARQ Studio" width="96">
 
 Editor local para Windows x64 com tutorial em português, projetos de até 20 páginas, caderno privado e um cofre por cliente. O editor funciona sem IA. A publicação é manual.
 
-[Guia rápido e migração](docs/RELEASE-2.2.0.md) · [Manual ilustrado](docs/MirandaARQ-Manual-2.2.0-rc.2.pdf) · [Arquitetura](docs/MirandaARQ-Arquitetura-2.2.0.pdf) · [Compilar e testar](desktop/README.md)
+[Plano de estabilização e instruções RC3](docs/ESTABILIZACAO-2.2.0.md) · [Manual ilustrado RC2](docs/MirandaARQ-Manual-2.2.0-rc.2.pdf) · [Arquitetura](docs/MirandaARQ-Arquitetura-2.2.0.pdf) · [Compilar e testar](desktop/README.md)
 
 ![Editor 2.2 com estrutura, prévia e painel de edição](docs/desktop-2.2.png)
 
@@ -20,13 +20,13 @@ Preserve o código e a senha do cofre. Use Arquivo → Dados para gerar cópias 
 
 ## Compatibilidade
 
-O Chrome foi testado no Windows. O Edge não concluiu a abertura automatizada. O instalador é distribuído sem assinatura digital. A edição Web 1.0 na raiz e a documentação 2.1 são históricas e não oferecem os novos cofres. Consulte [o histórico](CHANGELOG.md).
+As versões anteriores foram testadas no Chrome em Windows. A validação Windows da RC3 depende dos resultados da nova suíte e da instalação real. O Edge ainda requer confirmação. O instalador é distribuído sem assinatura digital. A edição Web 1.0 na raiz e a documentação 2.1 são históricas e não oferecem os novos cofres. Consulte [o histórico](CHANGELOG.md).
 
 ## Qual edição usar?
 
 | Edição | Quando usar | Onde começar |
 | --- | --- | --- |
-| **Desktop 2.2 RC2 · candidata** | Testar cofres e tutorial com dados fictícios. | [Compilar e testar](desktop/README.md) |
+| **Desktop 2.2 RC3 · candidata** | Testar cofres e tutorial com dados fictícios. | [Compilar e testar](desktop/README.md) |
 | **Desktop 2.1 RC3 · Windows · pré-lançamento atual** | Criar um site com até 20 páginas, reabrir projetos e preparar a entrega. | [Baixar o instalador e o manual](https://github.com/Marcoferrera/MirandaARQ/releases/tag/v2.1.0-rc.3) · [Guia 2.1](docs/GUIA.md) |
 | **Portátil 1.0 RC1 · edição anterior** | Experimentar uma página estática, sem instalar. Requer um navegador com armazenamento local permitido. | [Baixar o HTML portátil](https://github.com/Marcoferrera/MirandaARQ/raw/refs/heads/main/MirandaARQ.html) · [Guia da edição anterior](docs/WEB.md) |
 | **Servidor local 1.0 RC1 · edição anterior** | Reabrir um projeto que usava SQLite no editor de página única. | [Guia da versão 1.0 com SQLite](docs/WEB.md#trabalhe-com-sqlite) |
