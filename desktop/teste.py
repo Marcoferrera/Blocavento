@@ -65,7 +65,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as w:
   t.fill('#originUrl','https://studio.com.br');click('Aplicar endereço')
   t.locator('.desk input[type=checkbox]').first.check()
   t.evaluate('queue');t.reload();ready();assert t.evaluate('p.checked.length===1')
-  t.evaluate("commit(()=>{p.blocks=[{...make('Capa'),title:'Meu site'},{...make('Contato'),phone:'5511999999999'}]})")
+  t.evaluate("commit(()=>{p.blocks=[{...make('Capa'),title:'Meu site'},{...make('Contato'),phone:'0000-0000'}]})")
   assert t.evaluate('p.checked.length===0')
   click('Entrega e publicação');click('Verificar pacote Pages');t.wait_for_selector('#receipt')
   print(t.inner_text('#deliveryResult'))
